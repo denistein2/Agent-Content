@@ -19,7 +19,7 @@ Objetivo, período, unidade de resultado (receita bruta/líquida, venda, lead ou
 
 ## Modo B — Reverse Revenue
 1. Definir R (meta), P (preço realizado), C (custos variáveis e taxas), horizonte. Vendas necessárias = teto(R/P) para receita bruta; para margem usar P-C se positivo. Distinguir GMV, receita própria, comissão e caixa.
-2. Decompor vendas / conversão = visitas qualificadas; visitas / CTR = impressões se denominadores compatíveis. Para comercial consultivo, leads / taxa de fechamento para estimar volumes de leads a partir das vendas-alvo (isto é, vendas-alvo divididas pela taxa de fechamento). Declarar premissas e cenários; não garantir taxas.
+2. Decompor vendas / conversão = visitas qualificadas; visitas / CTR = impressões se denominadores compatíveis. Para comercial consultivo, vendas-alvo / taxa de fechamento = leads necessários. Declarar premissas e cenários; não garantir taxas.
 3. Mapear pagamento → checkout → oferta → landing → tráfego qualificado → distribuição → conteúdo → pesquisa. Incluir entrega e pós-venda.
 4. Diagnosticar gargalo com evidência: alcance, intenção, oferta, conversão, operação ou retenção. Não presumir que falta de pedidos seja falta de marketing.
 5. Escolher menor experimento que reduz incerteza: entrevistas, página de interesse, pré-venda transparente ou MVP. Preço, reembolso, consentimento e custos explícitos.
