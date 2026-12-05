@@ -1,0 +1,4 @@
+# Radar recuperado — 2026-12-03
+Status: PARCIAL / HISTÓRICO / NÃO APROVADO. A edição declarou ausência de verificação da janela recente.
+Candidatos atemporais: IA e vulnerabilidades (referência indicada: https://www.anthropic.com/research/server-firmware-vulnerability — não revalidada); agentes e automação (https://openai.github.io/openai-agents-python/); texto vs carrossel; JPEG XL/AVIF/WebP (https://jpeg.org/jpegxl/ e https://developers.google.com/speed/webp); GTA VI e expectativa de mercado (https://www.rockstargames.com/VI). Nenhum lançamento recente confirmado.
+Ângulo original: testar texto versus carrossel, mantendo mensagem e CTA comparáveis. Storyboard: gancho, esforço de leitura, divisão da informação, interação como hipótese, método, pergunta final. GL-20261203. Não confundir hipótese de deslizar com efeito comprovado de algoritmo.
