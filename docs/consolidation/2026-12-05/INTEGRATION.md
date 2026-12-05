@@ -1,0 +1,15 @@
+# Sequência proposta — AC-CONSOLIDATION-001
+Decisão arquitetural candidata, não autorização de merge. Manter sete PRs e usar #7 como ponto de coordenação; sem nova PR concorrente. 
+## Ordem lógica
+1. #7: aprovar política de custódia, corrigir STATE/CLAUDE e revisar privacidade. Só então considerar merge documental isolado.
+2. #1: revisar e sanitizar estratégia privada, formalizar contratos Radar, Copywriter, Creative, Growth, Sales, Analytics e confirmar oferta no ambiente privado. Depois #2: ERR como protocolo de experimentação, rever evidência e privacidade.
+3. #5: integrar operador Threads após core/ERR; preservar calendário aprovado; revisar tópicos, métricas, IDs, checkpoint, autorização e fallback; executar T01–T22. 
+4. #4: Business Radar em modo sintético/manual, com contratos core, CRM privado e gate de contato. #3: WhatsApp só depois de oferta real, direitos e WV-01–13, consentimento e gate independente; sem disparo.
+5. #6: PoC isolada em paralelo após contrato de saída Creative, sem bloquear operação editorial manual. Integração de código só com licença fixa, segurança, métricas e revisão. 
+Após cada alteração: atualizar branch contra main sem force push, rever diff e SHA, executar aceite aplicável, obter revisão independente e autorização explícita do owner; se falhar, parar. Não executar merge em lote. 
+## Interfaces mínimas candidatas
+Radar -> item_id, assunto, fonte_url, tipo_fonte, evento_em, publicado_em, vigencia, status_factual, publico, notas, risco. Copywriter/Growth -> item_id, plataforma, formato, comunidade_status, tag_candidata, gancho, texto, CTA, experiment_id. Operador Threads -> post_id, slot planejado BRT, status e aprovacao_ref. Creative -> storyboard e manifest com resolução, ordenação e hashes; NOT_RENDERED até existir arquivo. Analytics -> post_id+checkpoint, observed_at, idade_h, escopo, fonte, denominador, métricas e atribuição; NA quando ausente. Sales/Business Radar/WhatsApp -> somente referência opaca privada, oferta aprovada, consentimento, evidência do estado, rascunho. Handoff -> status, fontes, bloqueios, decisão, próxima ação, destino e prova de custódia. 
+## Decisões do owner
+D1: aprovar pasta comum content/YYYY/MM/DD e roteiro-threads.md. D2: escolher duração/início do EXP-HORA (10 dias proposto, não iniciado); proteger capacidade. D3: confirmar FUNIL-001 e ofertas/preços no privado, sem substituir pelo Golden Lion. D4: confirmar escopo do radar amplo vs âncora e política de tags; não separar perfil pessoal. D5: autorizar sanitização de material público pré-existente e custódia privada. D6: designar auditor independente e aprovar integração por PR, não em bloco.
+## Piloto mínimo após gates
+Um item factual com fonte real -> rascunho Threads -> storyboard/arte se renderizada -> aprovação humana -> eventual publicação manual -> captura de métrica real em ambiente privado -> handoff com SHA/arquivo comprovado. Sem depender de motor externo ou campanha comercial. Não confundir aprovação documental com validação de canal, automação ou retorno.
