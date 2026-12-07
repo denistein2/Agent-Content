@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Agent Content: planeja o que postar no Threads e acompanha quem demonstrou interesse, do comentário até a proposta. Tu decides o que vai ao ar. Pede uma demo de 10 minutos." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Agent Content — Do post à conversa de venda, sem perder quem comentou" />
+    <meta property="og:description" content="Planeja o que postar no Threads e acompanha quem demonstrou interesse, do comentário até a proposta. Tu decides o que vai ao ar." />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Agent Content — Do post à conversa de venda, sem perder quem comentou" />
+    <meta name="twitter:description" content="Planeja o que postar no Threads e acompanha quem demonstrou interesse, do comentário até a proposta. Tu decides o que vai ao ar." />
+    <link rel="icon" href="data:," />
+    <title>Agent Content — Do post à conversa de venda, sem perder quem comentou</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --blue: #1F5EFF;
+        --blue-dark: #0E3FC4;
+        --ink: #0B0D12;
+        --paper: #FFFFFF;
+        --bg: #FFFFFF;
+        --bg-soft: #F2F4F8;
+        --text: #14171D;
+        --muted: #4A5160;
+        --line: #DFE3EB;
+        --card: #FFFFFF;
+        --ok: #0E7A3D;
+        --warn: #9A6200;
+        --soon: #5B6472;
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0B0D12;
+          --bg-soft: #12151C;
+          --text: #EDF0F5;
+          --muted: #A7AEC0;
+          --line: #262B36;
+          --card: #14171F;
+          --ok: #4CC38A;
+          --warn: #E5B567;
+          --soon: #9AA3B5;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+      h1, h2, h3 { line-height: 1.12; letter-spacing: -0.01em; margin: 0; }
+      h2 { font-size: clamp(1.55rem, 4.6vw, 2.3rem); font-weight: 800; margin-bottom: 12px; }
+      h3 { font-size: 1.08rem; font-weight: 700; }
+      p { margin: 0; }
+      .lead { color: var(--muted); font-size: 1.05rem; max-width: 62ch; }
+      section { padding: 56px 0; }
+      .soft { background: var(--bg-soft); }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+      /* ---------- CTA ---------- */
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+        min-height: 52px; padding: 14px 26px;
+        background: var(--blue); color: #fff; text-decoration: none;
+        font-weight: 700; font-size: 1rem; border-radius: 10px; border: 0;
+        transition: background .15s ease;
+      }
+      .btn:hover, .btn:focus-visible { background: var(--blue-dark); }
+      .btn.ghost {
+        background: transparent; color: inherit;
+        border: 1.5px solid currentColor;
+      }
+      .btn.small { min-height: 44px; padding: 10px 18px; font-size: .95rem; }
+      .cta-note { font-size: .9rem; opacity: .75; margin-top: 12px; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background: var(--ink); color: #fff;
+        padding: 64px 0 56px;
+      }
+      .hero .brand {
+        font-family: "IBM Plex Mono", monospace; font-size: .85rem; font-weight: 600;
+        letter-spacing: .14em; text-transform: uppercase; color: #8FB0FF;
+        margin-bottom: 26px;
+      }
+      .hero h1 {
+        font-size: clamp(2rem, 7.2vw, 3.4rem); font-weight: 800; max-width: 16ch;
+      }
+      .hero h1 .hl { color: #6E97FF; }
+      .hero .sub {
+        margin-top: 20px; font-size: clamp(1.02rem, 3.4vw, 1.22rem);
+        color: #C9D2E4; max-width: 56ch;
+      }
+      .hero .actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+      .hero .cta-note { color: #9AA7C2; }
+      .hero .who {
+        margin-top: 36px; padding-top: 22px; border-top: 1px solid #262C3A;
+        font-size: .95rem; color: #9AA7C2; max-width: 62ch;
+      }
+      .hero .who strong { color: #fff; }
+
+      /* ---------- Demo strip ---------- */
+      .demo { padding: 48px 0 8px; }
+      .demo-tag {
+        display: inline-block; font-family: "IBM Plex Mono", monospace;
+        font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+        border: 1.5px dashed var(--warn); color: var(--warn);
+        padding: 5px 10px; border-radius: 6px; margin-bottom: 18px;
+      }
+      .flow {
+        display: grid; gap: 14px;
+        grid-template-columns: 1fr;
+      }
+      .flow-card {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 18px; position: relative;
+      }
+      .flow-card .step-label {
+        font-family: "IBM Plex Mono", monospace; font-size: .75rem; font-weight: 600;
+        letter-spacing: .1em; text-transform: uppercase; color: var(--blue); margin-bottom: 10px;
+      }
+      .flow-card .who-line { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+      .avatar {
+        width: 34px; height: 34px; border-radius: 50%; flex: none;
+        background: var(--blue); color: #fff; display: flex; align-items: center; justify-content: center;
+        font-weight: 700; font-size: .85rem;
+      }
+      .avatar.grey { background: #8A93A5; }
+      .flow-card .name { font-weight: 700; font-size: .95rem; }
+      .flow-card .handle { color: var(--muted); font-size: .85rem; }
+      .flow-card .body-text { font-size: .95rem; }
+      .keyword {
+        display: inline-block; background: var(--blue); color: #fff; font-weight: 800;
+        padding: 2px 10px; border-radius: 6px; letter-spacing: .04em;
+      }
+      .tag-manual, .tag-auto {
+        display: inline-block; font-size: .75rem; font-weight: 700;
+        padding: 3px 9px; border-radius: 999px; margin-top: 12px;
+      }
+      .tag-auto { background: rgba(31,94,255,.12); color: var(--blue); }
+      .tag-manual { background: rgba(154,98,0,.14); color: var(--warn); }
+      .flow-arrow {
+        text-align: center; color: var(--blue); font-size: 1.3rem; line-height: 1; font-weight: 800;
+      }
+      .stage-chip {
+        display: inline-block; border: 1px solid var(--line); background: var(--bg-soft);
+        border-radius: 999px; padding: 4px 12px; font-size: .85rem; font-weight: 600; margin-top: 10px;
+      }
+      .stage-chip.now { border-color: var(--blue); color: var(--blue); }
+      @media (min-width: 900px) {
+        .flow { grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; align-items: stretch; }
+        .flow-arrow { align-self: center; transform: rotate(-90deg); }
+      }
+
+      /* ---------- Problem ---------- */
+      .pain-list { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 14px; }
+      @media (min-width: 760px) { .pain-list { grid-template-columns: 1fr 1fr; } }
+      .pain-list li {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 18px; font-size: 1rem;
+      }
+      .pain-list li strong { display: block; margin-bottom: 4px; }
+      .pain-list li span { color: var(--muted); font-size: .95rem; }
+
+      /* ---------- Steps ---------- */
+      .steps { list-style: none; padding: 0; margin: 30px 0 0; display: grid; gap: 0; counter-reset: passo; }
+      .steps li {
+        display: grid; grid-template-columns: 52px 1fr; gap: 16px;
+        padding: 20px 0; border-top: 1px solid var(--line);
+      }
+      .steps li:last-child { border-bottom: 1px solid var(--line); }
+      .steps .num {
+        font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 1.5rem; color: var(--blue);
+      }
+      .steps h3 { margin-bottom: 4px; }
+      .steps p { color: var(--muted); font-size: .97rem; max-width: 58ch; }
+      .steps .mode { font-size: .8rem; font-weight: 700; margin-top: 8px; display: inline-block; }
+      .note-box {
+        margin-top: 26px; border: 1px solid var(--line); border-left: 4px solid var(--blue);
+        background: var(--card); border-radius: 8px; padding: 18px;
+      }
+      .note-box p { font-size: .97rem; }
+      .note-box strong { color: var(--blue); }
+
+      /* ---------- Honesty columns ---------- */
+      .honest { display: grid; gap: 14px; margin-top: 28px; }
+      @media (min-width: 860px) { .honest { grid-template-columns: repeat(3, 1fr); } }
+      .honest .col {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px;
+      }
+      .honest .col h3 { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+      .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+      .dot.ok { background: var(--ok); }
+      .dot.warn { background: var(--warn); }
+      .dot.soon { background: var(--soon); }
+      .honest ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: .95rem; display: grid; gap: 8px; }
+
+      /* ---------- Inside / features ---------- */
+      .grid { display: grid; gap: 14px; margin-top: 28px; }
+      @media (min-width: 700px) { .grid { grid-template-columns: 1fr 1fr; } }
+      @media (min-width: 1000px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+      .feature {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px;
+      }
+      .feature h3 { margin-bottom: 6px; }
+      .feature p { color: var(--muted); font-size: .95rem; }
+      .crm-stages { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+      .crm-stages .st {
+        border: 1px solid var(--line); background: var(--card); border-radius: 999px;
+        padding: 7px 14px; font-size: .88rem; font-weight: 600;
+      }
+      .crm-stages .st b { color: var(--blue); font-family: "IBM Plex Mono", monospace; margin-right: 6px; }
+
+      /* ---------- For whom ---------- */
+      .two { display: grid; gap: 14px; margin-top: 28px; }
+      @media (min-width: 800px) { .two { grid-template-columns: 1fr 1fr; } }
+      .panel { border-radius: var(--radius); padding: 24px; border: 1px solid var(--line); background: var(--card); }
+      .panel.yes { border-top: 5px solid var(--blue); }
+      .panel.no { border-top: 5px solid var(--soon); }
+      .panel h3 { margin-bottom: 14px; }
+      .panel ul { margin: 0; padding-left: 20px; display: grid; gap: 10px; color: var(--muted); font-size: .97rem; }
+      .panel ul strong { color: var(--text); }
+
+      /* ---------- Implantation ---------- */
+      .impl { display: grid; gap: 14px; margin-top: 28px; }
+      @media (min-width: 800px) { .impl { grid-template-columns: 1fr 1fr; } }
+      .impl .box { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+      .impl ul { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 9px; color: var(--muted); font-size: .97rem; }
+      .impl ul strong { color: var(--text); }
+
+      /* ---------- Price ---------- */
+      .price {
+        background: var(--ink); color: #fff; border-radius: 18px; padding: 34px 26px; margin-top: 8px;
+      }
+      .price h2 { color: #fff; }
+      .price .big { font-size: clamp(1.4rem, 5vw, 2rem); font-weight: 800; margin: 10px 0 6px; }
+      .price p { color: #C9D2E4; max-width: 58ch; }
+      .price .actions { margin-top: 24px; }
+
+      /* ---------- FAQ ---------- */
+      .faq { margin-top: 24px; display: grid; gap: 10px; }
+      details {
+        background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+      }
+      summary {
+        cursor: pointer; font-weight: 700; padding: 16px 18px; min-height: 52px;
+        display: flex; align-items: center; list-style: none;
+      }
+      summary::-webkit-details-marker { display: none; }
+      summary::after { content: "+"; margin-left: auto; font-size: 1.4rem; color: var(--blue); font-weight: 600; padding-left: 12px; }
+      details[open ] summary::after { content: "–"; }
+      details .answer { padding: 0 18px 18px; color: var(--muted); font-size: .97rem; max-width: 68ch; }
+
+      /* ---------- Final CTA / footer ---------- */
+      .final { background: var(--blue); color: #fff; text-align: left; }
+      .final h2 { color: #fff; max-width: 22ch; }
+      .final p { color: #DCE7FF; max-width: 56ch; margin-bottom: 26px; }
+      .final .btn { background: #fff; color: var(--blue-dark); }
+      .final .btn:hover, .final .btn:focus-visible { background: #E4EBFF; }
+      .final .cta-note { color: #C9D9FF; }
+      footer { padding: 30px 0 40px; color: var(--muted); font-size: .88rem; }
+      footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; }
+    </style>
+  </head>
+  <body>
+
+    <!-- ================= HERO ================= -->
+    <header class="hero">
+      <div class="wrap">
+        <p class="brand">Agent Content · Stein Technology</p>
+        <h1>Do post à conversa de venda, <span class="hl">sem perder quem comentou.</span></h1>
+        <p class="sub">Planeja o que postar no Threads e acompanha quem demonstrou interesse, do comentário até a proposta. Tu decides o que vai ao ar.</p>
+        <div class="actions">
+          <a class="btn" href="https://wa.me/5551986535231?text=Quero%20ver%20uma%20demo%20do%20Agent%20Content" target="_blank" rel="noopener">Ver uma demo de 10 minutos</a>
+          <a class="btn ghost" href="#como-funciona">Ver como funciona</a>
+        </div>
+        <p class="cta-note">A demo é uma conversa no WhatsApp, sem compromisso. Tu vês o fluxo com exemplos e decides se faz sentido pra ti.</p>
+        <p class="who"><strong>Feito pra quem:</strong> prestadores de serviço que já publicam no Threads e vendem no privado — consultores, profissionais liberais, pequenos negócios de serviço. Agência e multiusuário existem como oferta secundária, pra quem atende vários perfis.</p>
+      </div>
+    </header>
+
+    <!-- ================= DEMO STRIP ================= -->
+    <div class="demo">
+      <div class="wrap">
+        <span class="demo-tag">Demonstração · dados fictícios de exemplo</span>
+        <div class="flow" aria-label="Exemplo fictício do fluxo: post, comentário, lead e próximo passo">
+          <div class="flow-card">
+            <p class="step-label">1 · O post</p>
+            <div class="who-line">
+              <div class="avatar">M</div>
+              <div>
+                <p class="name">Marina Duarte</p>
+                <p class="handle">@marina.exemplo · Threads</p>
+              </div>
+            </div>
+            <p class="body-text">“Abri 3 horários de consultoria essa semana. Se tu queres organizar o financeiro da tua empresa, comenta <strong>QUERO</strong> que eu te chamo no privado.”</p>
+            <span class="tag-auto">Publicado após a tua confirmação</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">↓</div>
+          <div class="flow-card">
+            <p class="step-label">2 · O comentário</p>
+            <div class="who-line">
+              <div class="avatar grey">R</div>
+              <div>
+                <p class="name">Rafael (exemplo)</p>
+                <p class="handle">@rafael.exemplo</p>
+              </div>
+            </div>
+            <p class="body-text"><span class="keyword">QUERO</span></p>
+            <p class="body-text" style="margin-top:8px; color: var(--muted); font-size:.9rem;">Comentou a palavra-chave: demonstrou interesse.</p>
+            <span class="tag-manual">Tu chamas no PV — passo manual</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">↓</div>
+          <div class="flow-card">
+            <p class="step-label">3 · O lead no CRM</p>
+            <div class="who-line">
+              <div class="avatar grey">R</div>
+              <div>
+                <p class="name">Rafael (exemplo)</p>
+                <p class="handle">Origem: post de consultoria</p>
+              </div>
+            </div>
+            <p class="body-text">Registrado no funil depois que tu chamaste no privado, com negócio, contato e anotação da conversa.</p>
+            <span class="stage-chip now">Etapa: Chamado no PV</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">↓</div>
+          <div class="flow-card">
+            <p class="step-label">4 · O próximo passo</p>
+            <p class="body-text"><strong>Aguardar a resposta e seguir a conversa.</strong></p>
+            <p class="body-text" style="margin-top:6px; color: var(--muted); font-size:.92rem;">O lead anda pelas etapas do funil conforme a conversa evolui — respondeu, em conversa, demonstração, proposta — até virar cliente ou sair do funil. Nada fica esquecido num comentário antigo.</p>
+            <span class="tag-auto">Funil visível numa tela só</span>
+          </div>
+        </div>
+        <p style="margin-top:16px; color: var(--muted); font-size:.9rem;">Nomes, perfis e textos acima são fictícios, só pra mostrar o caminho. Com os teus dados reais, o caminho é o mesmo.</p>
+      </div>
+    </div>
+
+    <!-- ================= PROBLEMA ================= -->
+    <section>
+      <div class="wrap">
+        <h2>O problema não é postar. É o que acontece depois do post.</h2>
+        <p class="lead">Tu publicas, alguém demonstra interesse — e a conversa some no meio de dezenas de comentários, notificações e privados abertos ao mesmo tempo.</p>
+        <ul class="pain-list">
+          <li><strong>Comentário esquecido</strong><span>Quem comentou pedindo informação fica sem resposta porque o post seguinte empurrou a notificação pra baixo.</span></li>
+          <li><strong>Conversa sem histórico</strong><span>Tu falaste com a pessoa, mas não lembras em que pé ficou, o que foi combinado nem qual era o próximo passo.</span></li>
+          <li><strong>Post sem intenção</strong><span>Publicas o que aparece na hora, sem ligação com o que tu vendes — e o conteúdo não vira conversa de venda.</span></li>
+          <li><strong>Tudo na cabeça</strong><span>Ideia de post, quem chamou, quem respondeu, quem pediu proposta: tudo depende da tua memória no fim do dia.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= COMO FUNCIONA ================= -->
+    <section class="soft" id="como-funciona">
+      <div class="wrap">
+        <h2>Como funciona: do post ao cliente em 7 passos</h2>
+        <p class="lead">É o fluxo de quem vende pelo Threads. Cada passo diz o que o sistema faz e o que continua na tua mão — sem letra miúda.</p>
+        <ol class="steps">
+          <li>
+            <span class="num">01</span>
+            <div>
+              <h3>Tu planejas o que vai postar</h3>
+              <p>Organizas ideias, pilares de conteúdo e a agenda da semana num lugar só, em vez de decidir na hora de publicar.</p>
+              <span class="mode tag-auto">No sistema</span>
+            </div>
+          </li>
+          <li>
+            <span class="num">02</span>
+            <div>
+              <h3>Tu confirmas, e o post vai ao ar no Threads</h3>
+              <p>O post pode ser agendado, mas nada publica sozinho: na hora marcada, tu confirmas — e só então ele sai.</p>
+              <span class="mode tag-manual">Exige a tua confirmação</span>
+            </div>
+          </li>
+          <li>
+            <span class="num">03</span>
+            <div>
+              <h3>Quem tem interesse comenta a palavra-chave</h3>
+              <p>O post convida quem demonstrou interesse a comentar uma palavra (por exemplo, “QUERO”). Não é sobre contar comentários: é sobre identificar quem quer conversar.</p>
+              <span class="mode tag-auto">Acontece no Threads</span>
+            </div>
+          </li>
+          <li>
+            <span class="num">04</span>
+            <div>
+              <h3>Tu chamas a pessoa no privado</h3>
+              <p>A conversa começa contigo, no PV. É um passo manual de propósito: quem vende és tu, não um robô.</p>
+              <span class="mode tag-manual">Passo manual</span>
+            </div>
+          </li>
+          <li>
+            <span class="num">05</span>
+            <div>
+              <h3>Tu registras o lead no CRM</h3>
+              <p>Depois de chamar no PV, tu registras quem demonstrou interesse no funil: negócio, pessoa, contato, origem e anotações da conversa.</p>
+              <span class="mode tag-manual">Passo manual</span>
+            </div>
+          </li>
+          <li>
+            <span class="num">06</span>
+            <div>
+              <h3>Tu acompanhas a conversa por etapas</h3>
+              <p>Cada lead anda pelo funil conforme a conversa evolui. Tu vês, numa tela, quem está parado e qual é o próximo passo de cada um.</p>
+              <span class="mode tag-auto">No sistema</span>
+            </div>
+          </li>
+          <li>
+            <span class="num">07</span>
+            <div>
+              <h3>A conversa chega à proposta sem se perder</h3>
+              <p>Quando faz sentido, o lead avança pra demonstração e proposta — com o histórico da conversa junto, não na tua memória.</p>
+              <span class="mode tag-auto">No sistema</span>
+            </div>
+          </li>
+        </ol>
+        <div class="note-box">
+          <p><strong>Por que 7 passos aqui e 8 etapas no CRM?</strong> São duas visões da mesma coisa. Os 7 passos descrevem a jornada completa, do planejamento do post à proposta. O CRM, por dentro, divide a conversa em 8 etapas mais finas — separa, por exemplo, “comentou” de “chamado no PV” — pra tu enxergares exatamente onde cada lead está. Os números não precisam coincidir: um é o caminho, o outro é o funil.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HONESTIDADE ================= -->
+    <section>
+      <div class="wrap">
+        <h2>O que já funciona, o que é manual e o que está em validação</h2>
+        <p class="lead">Sem prometer automação que não existe. É isto que tu estás a comprar — e o que ainda não estás.</p>
+        <div class="honest">
+          <div class="col">
+            <h3><span class="dot ok"></span>Já funciona</h3>
+            <ul>
+              <li>Planejar posts, ideias e agenda do Threads num painel só</li>
+              <li>Publicar no Threads a partir do painel, com a tua confirmação</li>
+              <li>CRM de leads com funil de 8 etapas e anotações por lead</li>
+              <li>Importar listas de leads que tu já tens (CSV ou texto), sem duplicar</li>
+              <li>Relatórios com os números reais que tu registras no uso</li>
+            </ul>
+          </div>
+          <div class="col">
+            <h3><span class="dot warn"></span>Exige aprovação ou ação tua</h3>
+            <ul>
+              <li>Nada publica sem a tua confirmação — nem post avulso, nem agendado</li>
+              <li>Chamar no PV quem comentou a palavra-chave é um passo manual</li>
+              <li>Registrar o lead no CRM acontece depois desse contato, por ti</li>
+              <li>Texto que depende da tua experiência real só anda com o teu “confirmado por mim”</li>
+            </ul>
+          </div>
+          <div class="col">
+            <h3><span class="dot soon"></span>Ainda em validação</h3>
+            <ul>
+              <li>Instagram entra como apoio editorial — planejar e reaproveitar conteúdo. Publicação direta no Instagram não é prometida, porque não foi demonstrada</li>
+              <li>Modo agência/multiusuário, pra quem atende vários perfis, está em validação como oferta secundária</li>
+              <li>Novos módulos entram a partir do diagnóstico de cada cliente, não como pacote fechado</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= O QUE TEM DENTRO ================= -->
+    <section class="soft">
+      <div class="wrap">
+        <h2>O que tem dentro</h2>
+        <p class="lead">Um painel só, organizado por abas. O que entra no teu espaço é definido no diagnóstico da implantação — tu não pagas por módulo que não vais usar.</p>
+        <div class="grid">
+          <div class="feature">
+            <h3>Agenda e editor de posts</h3>
+            <p>Planeja a semana, escreve e ajusta os textos com contador de caracteres do Threads e do Instagram, e deixa o post pronto antes da hora de publicar.</p>
+          </div>
+          <div class="feature">
+            <h3>Publicação com confirmação</h3>
+            <p>Post pronto pode ser publicado ou agendado. No horário, o sistema te pede confirmação. Sem o teu “sim”, nada vai ao ar.</p>
+          </div>
+          <div class="feature">
+            <h3>CRM de leads</h3>
+            <p>O funil de quem demonstrou interesse: negócio, pessoa, contato, origem e anotações, com contagem por etapa pra tu saberes onde a conversa travou.</p>
+          </div>
+          <div class="feature">
+            <h3>Importação de listas</h3>
+            <p>Tens uma lista de potenciais clientes? Importas em CSV ou texto e ela entra no funil como leads novos, sem duplicar quem já está lá. O volume e a origem da lista são teus — o sistema organiza, não inventa contatos.</p>
+          </div>
+          <div class="feature">
+            <h3>Relatórios</h3>
+            <p>Resumo do período, desempenho por post e o funil de leads. Campo sem número aparece vazio — o relatório só mostra o que foi registrado de verdade.</p>
+          </div>
+          <div class="feature">
+            <h3>Experimentos</h3>
+            <p>Posts fora do teu tema principal entram como experimento, com hipótese e veredito, pra testar assunto novo sem bagunçar a linha editorial.</p>
+          </div>
+        </div>
+        <h3 style="margin-top:36px;">As 8 etapas do funil de leads</h3>
+        <div class="crm-stages" aria-label="Etapas do funil de leads do CRM">
+          <span class="st"><b>1</b>Novo</span>
+          <span class="st"><b>2</b>Comentou</span>
+          <span class="st"><b>3</b>Chamado no PV</span>
+          <span class="st"><b>4</b>Respondeu</span>
+          <span class="st"><b>5</b>Em conversa</span>
+          <span class="st"><b>6</b>Demonstração</span>
+          <span class="st"><b>7</b>Proposta</span>
+          <span class="st"><b>8</b>Cliente</span>
+        </div>
+        <p style="margin-top:14px; color: var(--muted); font-size:.95rem;">Repara nas etapas 2 e 3: comentar e ser chamado no PV são coisas diferentes — e é aí que a maioria perde o lead. O funil separa as duas pra tu veres onde a conversa parou.</p>
+      </div>
+    </section>
+
+    <!-- ================= PRA QUEM É ================= -->
+    <section>
+      <div class="wrap">
+        <h2>Pra quem é — e pra quem não é</h2>
+        <div class="two">
+          <div class="panel yes">
+            <h3>É pra ti se…</h3>
+            <ul>
+              <li><strong>Já publicas no Threads</strong> e vendes (ou queres vender) pela conversa no privado.</li>
+              <li>És <strong>prestador de serviço</strong>: consultor, profissional liberal, pequeno negócio de serviço.</li>
+              <li>Perdes o fio de <strong>quem demonstrou interesse</strong> nos teus posts e queres um funil simples pra acompanhar.</li>
+              <li>Queres <strong>decidir o que vai ao ar</strong> — sistema nenhum publica no teu nome sem tu confirmares.</li>
+              <li>Trabalhas sozinho ou com equipe pequena e precisas de ordem, não de mais uma ferramenta complicada.</li>
+            </ul>
+          </div>
+          <div class="panel no">
+            <h3>Não é pra ti se…</h3>
+            <ul>
+              <li>Queres <strong>automação total</strong>: robô comentando, chamando e vendendo sem tu apareceres. Aqui, a conversa é tua.</li>
+              <li>Esperas <strong>promessa de seguidores ou de vendas</strong>. Não há: o sistema organiza o processo; resultado depende do teu conteúdo e das tuas conversas.</li>
+              <li>A tua rede principal é o <strong>Instagram</strong> e precisas de publicação direta lá. Aqui o Instagram é apoio editorial; o foco é o Threads.</li>
+              <li>Não publicas conteúdo nem pretendes começar. Sem post, não há comentário — e sem comentário, o funil fica vazio.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= IMPLANTAÇÃO ================= -->
+    <section class="soft">
+      <div class="wrap">
+        <h2>O que tu recebes na implantação</h2>
+        <p class="lead">A implantação é o começo do trabalho, não uma entrega de login. Fica claro desde já o que está incluído no arranque e o que, se contratares, é mensal.</p>
+        <div class="impl">
+          <div class="box">
+            <h3>Incluído no arranque</h3>
+            <ul>
+              <li><strong>Diagnóstico do teu perfil:</strong> um questionário inicial pra montar o espaço só com os módulos que fazem sentido pra ti.</li>
+              <li><strong>Espaço configurado:</strong> teus pilares de conteúdo, limites e preferências ajustados ao teu jeito de publicar.</li>
+              <li><strong>Funil montado:</strong> o CRM com as 8 etapas pronto pra receber os teus primeiros leads.</li>
+              <li><strong>Primeiros passos acompanhados:</strong> tu sais da implantação com o primeiro conteúdo planejado e sabendo usar o fluxo inteiro.</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>Mensal, só se contratares</h3>
+            <ul>
+              <li><strong>Suporte contínuo</strong> por canal de chamados (Stein Service Desk), com título, descrição e prioridade — definido na tua proposta.</li>
+              <li><strong>Acompanhamento e ajustes</strong> do espaço conforme o teu uso evolui.</li>
+              <li>Nada é cobrado mensalmente sem estar <strong>escrito na proposta</strong> que tu aprovares antes. Sem taxa surpresa.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PREÇO ================= -->
+    <section>
+      <div class="wrap">
+        <div class="price">
+          <h2>Preço</h2>
+          <p class="big">Investimento sob consulta — cada perfil tem o seu preço.</p>
+          <p>O valor depende do teu perfil, dos módulos que o diagnóstico indicar e do nível de acompanhamento que fizer sentido pra ti. Na demo de 10 minutos, tu entendes o fluxo e recebes a proposta pro teu caso — sem valor inventado numa página genérica.</p>
+          <div class="actions">
+            <a class="btn" href="https://wa.me/5551986535231?text=Quero%20ver%20uma%20demo%20do%20Agent%20Content" target="_blank" rel="noopener">Ver uma demo de 10 minutos</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section style="padding-top:8px;">
+      <div class="wrap">
+        <h2>Perguntas frequentes</h2>
+        <div class="faq">
+          <details open>
+            <summary>O Agent Content publica sozinho no meu Threads?</summary>
+            <p class="answer">Não. Nada vai ao ar sem a tua confirmação. Tu podes deixar o post agendado, mas na hora marcada o sistema pede o teu “sim” antes de publicar. Quem decide o que sai no teu nome és tu.</p>
+          </details>
+          <details>
+            <summary>Quem comenta a palavra-chave entra no CRM automaticamente?</summary>
+            <p class="answer">Não é automático, e é de propósito. O fluxo é: a pessoa comenta, tu chamas ela no privado e, a partir dessa conversa, registras o lead no funil. A etapa de chamar no PV é manual porque a conversa de venda é tua — o sistema organiza o antes e o depois, não substitui o contato.</p>
+          </details>
+          <details>
+            <summary>Funciona pro Instagram também?</summary>
+            <p class="answer">O Instagram entra como apoio editorial: planejar conteúdo, reaproveitar o que funcionou no Threads e respeitar o limite de caracteres de lá. Publicação direta no Instagram não é prometida — não foi demonstrada, então não entra na oferta como recurso garantido.</p>
+          </details>
+          <details>
+            <summary>Preciso já ter uma lista de leads?</summary>
+            <p class="answer">Não. O funil pode começar do zero, com quem demonstrar interesse nos teus posts. Se já tiveres uma lista, dá pra importar em CSV ou texto, sem duplicar quem já está no funil. O sistema não gera contatos do nada nem promete volume diário de leads — ele organiza os que tu tens e os que chegarem.</p>
+          </details>
+          <details>
+            <summary>Isso aumenta meus seguidores ou minhas vendas?</summary>
+            <p class="answer">Nenhuma promessa desse tipo. O Agent Content organiza o caminho entre o post e a conversa de venda pra tu não perderes quem demonstrou interesse. Seguidores e vendas dependem do teu conteúdo, da tua oferta e das tuas conversas.</p>
+          </details>
+          <details>
+            <summary>Quanto custa?</summary>
+            <p class="answer">Sob consulta: cada perfil tem o seu preço, conforme os módulos do diagnóstico e o acompanhamento escolhido. Na demo de 10 minutos tu vês o sistema funcionando com exemplos e recebes a proposta pro teu caso, antes de decidir qualquer coisa.</p>
+          </details>
+          <details>
+            <summary>Como funciona o suporte depois da implantação?</summary>
+            <p class="answer">Por canal de chamados (Stein Service Desk): tu abres o chamado com título, descrição e prioridade, e acompanhas o andamento. O suporte contínuo, quando contratado, é mensal e entra escrito na proposta — sem cobrança que tu não tenhas aprovado.</p>
+          </details>
+          <details>
+            <summary>Sou agência e atendo vários perfis. Serve pra mim?</summary>
+            <p class="answer">Existe o modo multiusuário, pensado pra agência e pra quem gere vários perfis, com o conteúdo separado por cliente. Ele está em validação como oferta secundária — na demo, a gente conversa sobre o teu caso e o que já está pronto pra esse uso.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA FINAL ================= -->
+    <section class="final">
+      <div class="wrap">
+        <h2>Vê o fluxo funcionando antes de decidir qualquer coisa.</h2>
+        <p>Em 10 minutos, tu vês o caminho completo — do post ao lead no funil — com exemplos, fazes as perguntas que quiseres e recebes a proposta pro teu perfil. Sem compromisso.</p>
+        <a class="btn" href="https://wa.me/5551986535231?text=Quero%20ver%20uma%20demo%20do%20Agent%20Content" target="_blank" rel="noopener">Ver uma demo de 10 minutos</a>
+        <p class="cta-note">O botão abre o WhatsApp com a mensagem pronta. É só enviar.</p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <span>Agent Content · Stein Technology</span>
+        <span>Nada publica sem a tua confirmação.</span>
+      </div>
+    </footer>
+
+  </body>
+</html>

@@ -1,0 +1,55 @@
+# Changelog — Agent Content
+
+Regra: toda atualização tem data, descrição do que mudou e o que foi mexido.
+Registro oficial a partir de 07/12/2026.
+
+## 07/12/2026
+
+- **Termômetro do avaliador + trava + corretor automático**: sai o 0–100,
+  entra Ruim / Bom / Excelente (Excelente a partir de 80); post Ruim (<60)
+  não publica; avaliação automática; botão "Corrigir automaticamente"
+  reescreve o post até Excelente.
+- **Correção do botão "Publicar no Threads" + CTA duplicado:** os 6 posts da
+  pauta do Dia 7 foram gravados com canal "Threads" em vez de "threads" e o
+  botão nem aparecia; servidor passou a normalizar o canal. O CTA não é mais
+  anexado de novo quando o fio já termina com ele (prévia, "Copiar texto" e
+  publicação).
+- **Piloto automático de posts:** painel no topo da Agenda — ideia + canal →
+  post completo (gancho, variações, fio, CTA) com avaliador rodado, salvo
+  como rascunho.
+- **Diagnóstico automático de leads:** toda importação e todo lead criado
+  enfileiram a análise de Oportunidades; botão "Analisar todos sem
+  diagnóstico" drena o backlog em rodadas de 30.
+- **Painel Oportunidades no Leads:** diagnóstico por canal (Site, Instagram,
+  Threads, Facebook, Google Maps) com situação e "O que oferecer"; Arte no
+  Doce entrou com o diagnóstico verificado.
+- **Menu em grupos:** Planejar, Criar, Publicar, Vender, Medir, Ajustes.
+- **Follow-up "Precisa cutucar":** leads parados 3+ dias com texto pronto.
+- **Produtos e Serviços, Cadastros, Integrações, Clientes, Financeiro,
+  Piloto + Termo de Piloto, Feedback, Contrato/LGPD, línguas PT/EN/ES.**
+
+## 06/12/2026
+
+- **v2:** botão "Publicar no Threads" (só Pronto, com confirmação por toque),
+  agendamento com confirmação, campeões (1.000+ views) com V2, Experimentos,
+  avaliador pré-post, sugestões de bio e pós-publicação.
+- **Relatórios:** números reais de Threads/Instagram, atualização manual e
+  noturna.
+- **Leads:** funil de 8 estágios, importação em lote (80 leads: 50 docerias,
+  10 restaurantes, 20 lancherias).
+
+## 05/12/2026
+
+- **Criação do Space:** caderno editorial para Threads (principal) e
+  Instagram (reaproveitamento); lembrete diário 11:45 antes da âncora 12:15;
+  fixado nas abas principais.
+
+## Nota sobre o código
+
+O Space não é um site de arquivos HTML/CSS/JS soltos — é um aplicativo
+fullstack (TypeScript, servidor e banco de dados) que roda na plataforma do
+Muse, por isso o código-fonte dele não pode ser exportado nem subido no
+GitHub como está. O caminho para ter o código próprio é o rebuild descrito
+no README deste repositório: mesmo produto, código próprio, hospedagem
+própria. Páginas estáticas (landings, em `landing/`) podem ser exportadas
+como HTML único.
