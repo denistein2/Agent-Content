@@ -1,0 +1,4 @@
+# Radar recuperado — 2026-12-02
+Status: HISTÓRICO / NÃO REVALIDADO / NÃO APROVADO.
+Pautas candidatas da edição: comunidades e descoberta no Threads; AWS e OpenAI; legado de figura do investimento (notícia de falecimento não confirmada aqui, não republicar); GTA VI e direitos autorais no GitHub (quantidades não verificadas); reforma tributária e adaptação do ERP. Não há comprovação recuperada das alegações de atualidade. Não usar referências de citações antigas como URLs.
+Ângulo recuperável: como encontrar público relevante; comunidade vs alcance; gancho "Encontrar o público certo importa mais do que alcançar todo mundo?". Carrossel: gancho, contexto, mecanismo, limites, hipótese, CTA. Conferir documentação oficial Meta e interface antes de afirmar qualquer alteração. GL-20261202: ver registro de experimentos.
