@@ -55,3 +55,11 @@ O coletor registrou candidatos nas fontes acessíveis e erros separados. Na edi�
 | Outros vínculos históricos | A referência Anthropic respondeu com publicação de 30/11. Agents SDK, JPEG XL, WebP e ADB abriram como documentação ou material de referência. [Anthropic](https://www.anthropic.com/research/server-firmware-vulnerability) · [Agents SDK](https://openai.github.io/openai-agents-python/) · [JPEG XL](https://jpeg.org/jpegxl/) · [WebP](https://developers.google.com/speed/webp) · [ADB](https://developer.android.com/tools/adb) |
 
 Interface de comunidade, sinais oficiais de algoritmo e cobertura factual completa permanecem sem prova nesta edição. A abertura de um URL prova acesso à página consultada, e a verificação de uma alegação requer suporte no texto e data do evento.
+
+## Revalidação da base antes do handoff
+
+Durante a missão, a main de destino avançou para `6fc34679e3e569e9dd7be1b48465b0c979d91503`. `670c7acfa9aab067837406551eea94e62730e3e9` acrescentou `analisador.md` e `6fc3467` acrescentou `skills/carrossel-com-imagens/SKILL.md`. Os dois arquivos foram lidos e não se sobrepõem aos caminhos da correção.
+
+- O avaliador descreve os critérios do Space, a confirmação humana e uma restrição de volume planejado atual. A instrução de CTA do avaliador tem escopo de publicação do produto. A rotina histórica de horários deve ser reconciliada com esse limite antes de iniciar um piloto. Os dois sistemas continuam com fronteiras explícitas: o gate da missão verifica evidência editorial e custódia; o avaliador do produto trata da qualidade pré-publicação.
+- A skill de imagens registra produção de carrosséis em 05/12. Isso amplia a cadeia documental e exige reconciliar o relato com os PNGs originais quando estiverem disponíveis. A missão não recuperou esses arquivos nem operou o renderizador Muse. A produção em PNG pertence ao escopo de mídia já adiado.
+- A comparação usa a base de abertura da branch `c941911` e a base atual da PR `6fc3467`. O diff foi aplicado somente em um worktree local destacado para conferir integração sem criar commit de merge.

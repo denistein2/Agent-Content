@@ -13,3 +13,7 @@ Aprovação datada do responsável na fonte autorizada prevalece dentro do escop
 | `threads_scope` | #1 radar amplo, copywriter separa tag, comunidade e Trending Now | #5, SKILL A.4, restringe os tópicos daquela rotina editorial; #7, AGENTS e INTEGRATION D4, propõe separar radar amplo da âncora | `DECISION_REQUIRED`. O radar produz candidatos. O rascunho separa assunto, tag, comunidade formal, público e motivação; interface oficial ausente mantém `NOT_VERIFIED`. | Mantenedor editorial |
 
 Para mudar um estado, registre referência opaca da aprovação, timestamp, autoridade e valor aprovado. As hipóteses comerciais e os números do Lab ficam em custódia privada. Nenhum protocolo recebe um padrão comercial ou operacional neste conjunto de mudanças.
+
+## Evidência adicionada à main durante a execução
+
+`670c7ac:analisador.md`, §§3.3 e 7, documenta CTA com palavra-chave e teto de volume planejado no Space. Este documento ajuda a delimitar o escopo atual de produto. Ele não comprova a versão integral do funil histórico de 30/11 nem define duração, cadência ou autorização do EXP-HORA. A aprovação do piloto deve reconciliar capacidade e volume com essa regra vigente.

@@ -27,3 +27,5 @@ Linux, Python 3.12.14 e Pillow 13.0.0 na suíte histórica. Pandoc, XeLaTeX, Pop
 | Privado rumo a destino público | Stage falha antes de gravar. |
 
 S01–S04 foram reproduzidos no cálculo por mil do CLI. S05–S08 foram repetidos em função de referência isolada, com resultados forte, fraca, inconclusivo e inconclusivo. O piloto EXP-HORA não foi iniciado. O classificador de horários não integra o CLI do recovery. Os checklists T01–T22, WV-01–13, Business Radar, PoC de motores e revisão independente ficam `NOT_RUN` em seus runtimes específicos. A coleta ao vivo e a exportação comprovam o percurso local executado. A cobertura de notícias, a autorização canônica e a revisão humana continuam parciais.
+
+A base de destino avançou durante a missão. Foi preparado outro worktree local com checkout destacado em `6fc34679e3e569e9dd7be1b48465b0c979d91503` e `git apply --index` do diff da branch em relação à base de abertura. As mesmas 18 regressões foram reexecutadas nessa composição.
