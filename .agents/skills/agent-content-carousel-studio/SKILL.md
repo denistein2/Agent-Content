@@ -52,3 +52,6 @@ Entregue PNGs numerados, ZIP ordenado, PDF de revisão, manifesto, legendas, aud
 
 ## 9. Referências e manutenção
 Leia `references/benchmark.md` para o histórico de falhas e a matriz de regressão. `references/einstein-cover.png` e `references/einstein-master.png` são exemplos visuais da campanha de 09/12/2026. Não são provas comerciais. `references/manifesto-exemplo.md` contém um roteiro de teste corrigido, não uma nova geração. Reutilize o protocolo para qualquer nicho. Versione alterações da skill, não sobrescreva evidências históricas, e registre falhas inéditas como testes de regressão.
+
+## 10. Custódia no Drive e ativação
+Antes de usar as referências PNG ausentes do Git, siga `references/README.md` para recuperar e verificar os arquivos canônicos. Ao concluir entregas, copie os artefatos e imagens para a estrutura existente do Google Drive do Agent Content, confirme a presença e registre URL e pendências. Nunca reporte cópia sem verificação. Preserve a privacidade e não publique automaticamente.
