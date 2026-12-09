@@ -183,7 +183,7 @@ antes de abril.
 | D2 | Doceria/food service vira público principal ou vertical? | O README fala em prestadores de serviço e agências; o ERP Food Control puxa para food service |
 | D3 | Agente de atendimento é módulo do Agent Content ou produto separado? | Muda preço, contrato e repositório |
 | D4 | Provedor do avaliador de IA | Bloqueia o "Publicado" hoje |
-| D5 | Preço do plano | O README registra R$ 497/mês decidido em 07/12; o valor voltou a ser discutido em 09/12 |
+| D5 | Preço do plano | O README registra R$ 497/mês, com pontos ainda pendentes de confirmação; validar com os pilotos |
 
 ## 8. Riscos
 
