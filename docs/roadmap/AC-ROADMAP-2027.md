@@ -94,7 +94,7 @@ gantt
     section Distribuir
     Feedback e depoimento vira post             :p1, 2027-04-01, 2027-05-15
     Sites + Maps e checklist de canais          :p2, 2027-04-15, 2027-06-15
-    Integração com o CRM parceiro               :p3, 2027-05-01, 2027-06-30
+    Integração com o CRM parceiro               :p3, 2027-05-15, 2027-06-30
     Cadastro na API oficial do WhatsApp         :crit, p4, 2027-04-01, 2027-06-30
 
     section Automatizar
