@@ -127,6 +127,9 @@ function renderAuth(mode = "entrar", msg = "") {
         const accepted = { version: TERMS_VERSION, confidencialidade: true, nao_concorrencia: true, privacidade: true, marketing: $("#tMkt").checked, at: new Date().toISOString() };
         const { data, error } = await sb.auth.signUp({ email, password, options: { data: { name, terms_accepted: accepted }, emailRedirectTo: location.origin + "/app/" } });
         if (error) throw error;
+        if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+          throw new Error("Esse e-mail já tem conta na Steintech (o login é o mesmo do LeadGen). Usa “Entrar” com a senha que tu já tens, ou “Esqueci a senha” para criar uma nova.");
+        }
         if (!data.session) { renderAuth("entrar", `<div class="ok-box">Conta criada. Confirma o teu e-mail pelo link que enviamos e depois entra aqui.</div>`); return; }
       }
     } catch (err) { say(`<div class="err-box">${esc(friendlyError(err))}</div>`); btn.disabled = false; }
@@ -553,6 +556,7 @@ async function renderConfig() {
 
 // ---------- roteador ----------
 async function render() {
+  if (state.recovering) return renderNewPassword();
   if (!state.session) return renderAuth();
   try { if (!state.me) await loadMe(); }
   catch (e) { root.innerHTML = `<div class="auth"><h1>Não deu para abrir tua conta</h1><div class="err-box">${esc(friendlyError(e))}</div><button class="btn ghost block" style="margin-top:12px" id="out">Sair</button></div>`; $("#out").onclick = () => sb.auth.signOut(); return; }
@@ -561,7 +565,30 @@ async function render() {
   ROUTES[r].render();
 }
 window.addEventListener("hashchange", render);
-sb.auth.onAuthStateChange((_event, session) => {
+function renderNewPassword() {
+  root.innerHTML = `
+  <div class="auth">
+    <div class="brandline">Steintech · Agent Content</div>
+    <h1>Criar senha nova</h1>
+    <form id="pwForm" class="card" novalidate>
+      <label class="f" for="pw1">Senha nova</label><input type="password" id="pw1" autocomplete="new-password" />
+      <label class="f" for="pw2">Repete a senha</label><input type="password" id="pw2" autocomplete="new-password" />
+      <div id="pwMsg"></div>
+      <button class="btn primary block" style="margin-top:16px" type="submit">Salvar senha</button>
+    </form>
+  </div>`;
+  $("#pwForm").onsubmit = async (e) => {
+    e.preventDefault();
+    const a = $("#pw1").value, b = $("#pw2").value;
+    if (a.length < 6) return ($("#pwMsg").innerHTML = `<div class="err-box">A senha precisa de pelo menos 6 caracteres.</div>`);
+    if (a !== b) return ($("#pwMsg").innerHTML = `<div class="err-box">As duas senhas não são iguais.</div>`);
+    const { error } = await sb.auth.updateUser({ password: a });
+    if (error) return ($("#pwMsg").innerHTML = `<div class="err-box">${esc(friendlyError(error))}</div>`);
+    state.recovering = false; toast("Senha salva."); history.replaceState(null, "", location.pathname); render();
+  };
+}
+sb.auth.onAuthStateChange((event, session) => {
+  if (event === "PASSWORD_RECOVERY") { state.session = session; state.recovering = true; renderNewPassword(); return; }
   const changed = session?.user?.id !== state.session?.user?.id;
   state.session = session;
   if (changed) { state.me = null; render(); }
