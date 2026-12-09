@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Pilotos Agent Content — Steintech</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --bg-soft: #f2f5f9;
+        --panel: #ffffff;
+        --panel-2: #eef2f7;
+        --ink: #0a0e14;
+        --ink-2: #3c4656;
+        --ink-3: #68738a;
+        --line: #d9e0ea;
+        --line-strong: #b9c4d4;
+        --blue: #1f63ff;
+        --blue-ink: #0b3fb8;
+        --blue-soft: #e6eeff;
+        --ok: #0e7a3d;
+        --ok-soft: #e2f4e9;
+        --warn: #a15c00;
+        --warn-soft: #fdf0da;
+        --err: #b3261e;
+        --wa: #128c4b;
+        --video-bg: #07090d;
+        --shadow: 0 18px 44px rgba(10, 20, 40, .10);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #07090d;
+          --bg-soft: #0b0f16;
+          --panel: #0d1219;
+          --panel-2: #111826;
+          --ink: #eef2f8;
+          --ink-2: #b3bfd0;
+          --ink-3: #7e8ba0;
+          --line: #22304a;
+          --line-strong: #33456a;
+          --blue: #4d8dff;
+          --blue-ink: #9dbdff;
+          --blue-soft: #12264d;
+          --ok: #4cc97e;
+          --ok-soft: #0f2c1b;
+          --warn: #f0b35c;
+          --warn-soft: #33240a;
+          --err: #ff8a80;
+          --wa: #1faa59;
+          --video-bg: #000000;
+          --shadow: 0 18px 44px rgba(0, 0, 0, .45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+      .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 44px 0 8px; }
+      .brandline {
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        font-family: "IBM Plex Mono", monospace; font-size: 12.5px; letter-spacing: .14em;
+        text-transform: uppercase; color: var(--ink-3);
+      }
+      .brandline .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); flex: none; }
+      .brandline strong { color: var(--ink); font-weight: 600; }
+      h1 {
+        font-size: clamp(34px, 7.2vw, 58px);
+        line-height: 1.04; letter-spacing: -0.02em; font-weight: 900;
+        margin: 22px 0 0;
+      }
+      h1 .hl { color: var(--blue); }
+      .hero-sub { font-size: clamp(17px, 2.6vw, 20px); color: var(--ink-2); max-width: 640px; margin: 18px 0 0; }
+      .hero-sub strong { color: var(--ink); }
+      .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+        min-height: 52px; padding: 13px 24px; border-radius: 10px;
+        font: inherit; font-weight: 700; font-size: 16.5px; text-decoration: none;
+        border: 1.5px solid transparent; cursor: pointer; text-align: center;
+      }
+      .btn-primary { background: var(--blue); color: #fff; }
+      .btn-primary:hover { filter: brightness(1.08); }
+      .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+      .btn-ghost:hover { border-color: var(--ink-3); }
+      .btn[disabled] { opacity: .45; cursor: not-allowed; filter: none; }
+      .vagas {
+        display: flex; flex-wrap: wrap; gap: 0; margin-top: 36px;
+        border: 1.5px solid var(--line); border-radius: 12px; overflow: hidden;
+      }
+      .vagas div { flex: 1 1 150px; padding: 16px 18px; background: var(--bg-soft); }
+      .vagas div + div { border-left: 1.5px solid var(--line); }
+      .vagas .n { font-size: 26px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.1; }
+      .vagas .l { font-size: 13.5px; color: var(--ink-2); margin-top: 2px; }
+
+      /* ---------- Sections ---------- */
+      section { padding: 46px 0 0; }
+      .kicker {
+        font-family: "IBM Plex Mono", monospace; font-size: 12.5px; letter-spacing: .14em;
+        text-transform: uppercase; color: var(--blue); font-weight: 600; margin: 0 0 10px;
+      }
+      h2 { font-size: clamp(25px, 4.6vw, 34px); line-height: 1.15; letter-spacing: -0.015em; font-weight: 800; margin: 0 0 12px; }
+      .lead { color: var(--ink-2); max-width: 660px; margin: 0; }
+      .lead strong { color: var(--ink); }
+
+      /* ---------- Feature rows ---------- */
+      .feats { margin-top: 26px; border-top: 1.5px solid var(--line); }
+      .feat { display: flex; gap: 18px; padding: 20px 4px; border-bottom: 1.5px solid var(--line); align-items: baseline; }
+      .feat .num { font-family: "IBM Plex Mono", monospace; font-size: 14px; font-weight: 600; color: var(--blue); flex: none; width: 34px; }
+      .feat h3 { margin: 0 0 4px; font-size: 18.5px; font-weight: 700; letter-spacing: -0.01em; }
+      .feat p { margin: 0; color: var(--ink-2); font-size: 16px; max-width: 620px; }
+
+      /* ---------- Video slot ---------- */
+      .video-shell {
+        margin-top: 24px; border-radius: 14px; overflow: hidden; background: var(--video-bg);
+        border: 1.5px solid var(--line); box-shadow: var(--shadow);
+      }
+      .video-frame { position: relative; aspect-ratio: 16 / 9; width: 100%; }
+      .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+      .video-empty {
+        position: absolute; inset: 0; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 24px;
+        color: #dbe4f2;
+        background:
+          radial-gradient(560px 300px at 18% 0%, rgba(47, 107, 255, .28), transparent 60%),
+          radial-gradient(520px 320px at 88% 100%, rgba(47, 107, 255, .18), transparent 60%),
+          #07090d;
+      }
+      .play-badge {
+        width: 68px; height: 68px; border-radius: 50%; border: 2px solid rgba(255,255,255,.85);
+        display: flex; align-items: center; justify-content: center; flex: none;
+      }
+      .play-badge svg { margin-left: 4px; }
+      .video-empty .vt { font-size: 19px; font-weight: 700; color: #fff; }
+      .video-empty .vs { font-size: 14.5px; color: #9db0cc; max-width: 420px; }
+      .video-empty .vtag {
+        font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: .14em;
+        text-transform: uppercase; color: #7ea6ff; border: 1px solid rgba(126,166,255,.45);
+        padding: 5px 10px; border-radius: 999px;
+      }
+
+      /* ---------- Steps ---------- */
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+      .step { border: 1.5px solid var(--line); border-radius: 12px; padding: 20px; background: var(--panel); }
+      .step .sn { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600; color: var(--blue); }
+      .step h3 { margin: 8px 0 6px; font-size: 17.5px; font-weight: 700; }
+      .step p { margin: 0; font-size: 15px; color: var(--ink-2); }
+      .step p strong { color: var(--ink); }
+
+      /* ---------- Aceite (caixas de confirmação) ---------- */
+      .accept-card { border: 1.5px solid var(--line-strong); border-radius: 14px; background: var(--panel); box-shadow: var(--shadow); margin-top: 24px; overflow: hidden; }
+      .accept-head {
+        display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+        padding: 16px 20px; border-bottom: 1.5px solid var(--line); background: var(--bg-soft);
+      }
+      .accept-head .tt { font-weight: 800; font-size: 16px; letter-spacing: -0.01em; }
+      .accept-head .tv { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-3); }
+      .checks { padding: 10px 20px 4px; }
+      .check {
+        display: flex; gap: 14px; align-items: flex-start;
+        padding: 16px 2px; border-bottom: 1.5px solid var(--line);
+      }
+      .check:last-child { border-bottom: none; }
+      .check input { width: 26px; height: 26px; flex: none; margin-top: 2px; accent-color: var(--blue); cursor: pointer; }
+      .check .ct { flex: 1 1 auto; min-width: 0; }
+      .check label { font-size: 16px; font-weight: 600; color: var(--ink); cursor: pointer; display: block; line-height: 1.45; }
+      .check label .opt {
+        font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+        color: var(--ink-3); border: 1px solid var(--line-strong); border-radius: 999px; padding: 2px 8px;
+        margin-left: 8px; vertical-align: 2px; white-space: nowrap;
+      }
+      .check .cs { font-size: 14.5px; color: var(--ink-2); margin-top: 3px; }
+      details.term-read { margin-top: 8px; }
+      details.term-read summary {
+        cursor: pointer; color: var(--blue-ink); font-weight: 700; font-size: 14.5px;
+        list-style: none; display: inline-flex; align-items: center; gap: 6px; min-height: 32px;
+      }
+      details.term-read summary::-webkit-details-marker { display: none; }
+      details.term-read summary::after { content: "▾"; font-size: 13px; }
+      details.term-read[open ] summary::after { content: "▴"; }
+      details.term-read .term-text {
+        margin-top: 8px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg-soft);
+        padding: 16px 18px; font-size: 14.5px; line-height: 1.65; color: var(--ink-2);
+      }
+      details.term-read .term-text p { margin: 0 0 9px; }
+      details.term-read .term-text p:last-child { margin-bottom: 0; }
+      details.term-read .term-text strong { color: var(--ink); }
+      details.full-term { margin: 4px 20px 18px; border-top: 1.5px solid var(--line); padding-top: 14px; }
+      details.full-term summary { font-size: 15px; }
+      details.full-term .term-text { max-height: 420px; overflow-y: auto; }
+      details.full-term .term-text h4 { color: var(--ink); font-size: 15px; margin: 16px 0 5px; }
+      details.full-term .term-text h4:first-child { margin-top: 0; }
+      .confirm-row { padding: 18px 20px 20px; border-top: 1.5px solid var(--line); background: var(--bg-soft); }
+      .confirm-row .btn { width: 100%; min-height: 58px; font-size: 18px; }
+      .confirm-hint { font-size: 14.5px; color: var(--ink-3); text-align: center; min-height: 21px; margin-top: 10px; }
+      .confirm-hint.bad { color: var(--err); font-weight: 600; }
+      .accept-card.done { opacity: .55; pointer-events: none; }
+
+      /* ---------- Sucesso / próximos passos ---------- */
+      .success { display: none; margin-top: 24px; border: 1.5px solid var(--ok); border-radius: 14px; background: var(--ok-soft); padding: 24px; }
+      .success.show { display: block; }
+      .success .ok-head { display: flex; align-items: center; gap: 12px; }
+      .success h3 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.01em; }
+      .success p { color: var(--ink-2); margin: 12px 0 0; font-size: 15.5px; }
+      .success p strong { color: var(--ink); }
+      .proto {
+        margin-top: 16px; border: 1.5px dashed var(--line-strong); border-radius: 10px; background: var(--panel);
+        padding: 14px 16px; font-family: "IBM Plex Mono", monospace; font-size: 14px; line-height: 1.7; word-break: break-word;
+      }
+      .proto .k { color: var(--ink-3); }
+      .next-steps { list-style: none; margin: 22px 0 0; padding: 0; counter-reset: nstep; }
+      .next-step { display: flex; gap: 16px; align-items: flex-start; padding: 16px 0; border-top: 1.5px solid var(--line); }
+      .next-step:first-child { border-top: none; padding-top: 4px; }
+      .next-step .nn { counter-increment: nstep; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 800; font-size: 15.5px; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+      .next-step h4 { margin: 0 0 4px; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+      .next-step p { margin: 0; font-size: 15px; }
+      .store-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+      .store-btn {
+        flex: 1 1 210px; display: flex; flex-direction: column; align-items: flex-start; gap: 1px;
+        background: var(--ink); color: var(--bg); border-radius: 12px; padding: 14px 18px;
+        text-decoration: none; min-height: 64px; justify-content: center;
+      }
+      .store-btn .sb-small { font-size: 12.5px; opacity: .75; font-weight: 500; }
+      .store-btn .sb-big { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
+      .store-btn:hover { filter: brightness(1.15); }
+      .success-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+      .success-actions .btn { min-height: 50px; font-size: 15.5px; padding: 11px 20px; }
+      .access-gate { display: none; }
+      .access-gate.show { display: block; }
+      .platform-locked { margin-top: 22px; border: 1.5px dashed var(--line-strong); border-radius: 14px; padding: 22px; text-align: center; color: var(--ink-3); background: var(--panel); }
+      .platform-locked .lt { font-weight: 700; color: var(--ink-2); font-size: 16.5px; margin-top: 8px; }
+      .platform-locked p { margin: 6px auto 0; max-width: 460px; font-size: 14.5px; }
+      .platform-box { margin-top: 20px; border: 2px solid var(--blue); border-radius: 14px; background: var(--panel); padding: 20px; text-align: center; }
+      .platform-box .pb-title { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 6px; }
+      .platform-box .pb-sub { font-size: 15px; color: var(--ink-2); margin: 0 auto 16px; max-width: 520px; }
+      .platform-box .btn-access { width: 100%; min-height: 60px; font-size: 18px; border-radius: 12px; }
+      .platform-box .pb-note { font-size: 13.5px; color: var(--ink-3); margin: 12px 0 0; line-height: 1.5; }
+      .code-box { margin-top: 20px; border: 1.5px solid var(--line-strong); border-radius: 12px; background: var(--bg-soft); padding: 18px; }
+      .code-box .code-label { font-size: 16.5px; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 12px; }
+      .code-row { display: flex; gap: 10px; align-items: stretch; justify-content: center; flex-wrap: wrap; }
+      .code-value {
+        font-size: 30px; font-weight: 600; letter-spacing: .18em; line-height: 1;
+        background: var(--panel); border: 1.5px dashed var(--blue); border-radius: 10px;
+        padding: 14px 18px 14px 24px; display: inline-flex; align-items: center;
+      }
+      .code-copy { min-height: 54px; padding: 12px 22px; font-size: 16px; border-radius: 10px; }
+      .code-steps { list-style: none; counter-reset: cstep; margin: 16px auto 0; padding: 0; max-width: 440px; text-align: left; }
+      .code-steps li { counter-increment: cstep; position: relative; padding: 7px 0 7px 34px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+      .code-steps li::before {
+        content: counter(cstep); position: absolute; left: 0; top: 8px; width: 22px; height: 22px; border-radius: 50%;
+        background: var(--blue); color: #fff; font-size: 12.5px; font-weight: 800;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .code-steps li strong { color: var(--ink); }
+      .step-flex { display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+      .step-flex .step-text { flex: 1 1 150px; min-width: 0; }
+      .step-shot {
+        flex: none; width: 176px; max-width: 100%; height: auto; display: block;
+        border-radius: 8px; border: 1.5px solid var(--line-strong);
+      }
+      .confirm-line { margin-top: 14px; font-size: 13.5px; color: var(--ink-2); text-align: center; }
+      .confirm-line .mono { font-size: 13px; }
+      .contact-form { margin-top: 22px; border-top: 1.5px solid var(--line); padding-top: 20px; text-align: left; }
+      .contact-form h4 { margin: 0 0 4px; font-size: 17px; font-weight: 800; }
+      .contact-form .cf-sub { font-size: 14.5px; color: var(--ink-2); margin: 0 0 16px; }
+      .field { margin-bottom: 12px; }
+      .field label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+      .field input { width: 100%; min-height: 52px; border: 1.5px solid var(--line-strong); border-radius: 10px; padding: 12px 14px; font: inherit; font-size: 16px; background: var(--panel); color: var(--ink); }
+      .field input:focus { outline: 2px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
+      .email-btn { width: 100%; min-height: 56px; font-size: 16.5px; margin-top: 6px; }
+      .email-hint { font-size: 14px; min-height: 20px; margin-top: 10px; text-align: center; color: var(--ink-3); }
+      .email-hint.bad { color: var(--err); font-weight: 600; }
+      .email-hint.ok { color: var(--ok); font-weight: 600; }
+      .email-fallback { display: none; margin-top: 16px; border: 1.5px solid var(--line-strong); border-radius: 12px; background: var(--bg-soft); padding: 16px; text-align: left; }
+      .email-fallback.show { display: block; }
+      .email-fallback .ef-title { font-weight: 800; font-size: 15.5px; margin: 0 0 6px; }
+      .email-fallback p { font-size: 14.5px; color: var(--ink-2); margin: 0 0 10px; }
+      .email-fallback p strong { color: var(--ink); }
+      .email-fallback .ef-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+      .email-fallback .ef-actions .btn { flex: 1 1 200px; min-height: 50px; font-size: 15.5px; padding: 11px 16px; }
+      .download-secondary { margin-top: 22px; border-top: 1.5px solid var(--line); padding-top: 18px; }
+      .download-secondary h4 { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+      .download-secondary p { font-size: 14.5px; margin: 0; }
+
+      /* ---------- WhatsApp / boas-vindas ---------- */
+      .wa-locked {
+        margin-top: 24px; border: 1.5px dashed var(--line-strong); border-radius: 14px; padding: 26px;
+        text-align: center; color: var(--ink-3); background: var(--bg-soft);
+      }
+      .wa-locked .lt { font-weight: 700; color: var(--ink-2); font-size: 17px; margin-top: 10px; }
+      .wa-locked p { margin: 6px auto 0; max-width: 460px; font-size: 15px; }
+      .wa-box { margin-top: 24px; border: 1.5px solid var(--line-strong); border-radius: 14px; padding: 24px; background: var(--panel); text-align: center; }
+      .wa-box .wa-text { margin: 0 auto 18px; max-width: 540px; color: var(--ink-2); font-size: 15.5px; }
+      .wa-box .wa-text strong { color: var(--ink); }
+      .btn-wa { background: var(--wa); color: #fff; width: 100%; max-width: 520px; min-height: 58px; font-size: 17.5px; }
+      .btn-wa:hover { filter: brightness(1.08); }
+
+      footer { margin-top: 60px; border-top: 1.5px solid var(--line); padding: 26px 0 44px; padding-bottom: calc(44px + max(env(safe-area-inset-bottom, 0px), 0px)); }
+      footer .frow { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; font-size: 13.5px; color: var(--ink-3); }
+      footer strong { color: var(--ink-2); }
+
+      @media (max-width: 640px) {
+        .steps { grid-template-columns: 1fr; }
+        .vagas div + div { border-left: none; border-top: 1.5px solid var(--line); }
+        .checks { padding: 6px 16px 2px; }
+        .confirm-row { padding: 16px; }
+        details.full-term { margin: 4px 16px 16px; }
+        .success { padding: 18px; }
+        .hero-cta .btn { flex: 1 1 100%; }
+        .store-btn { flex: 1 1 100%; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+
+      <!-- ================= HERO ================= -->
+      <header class="hero">
+        <div class="brandline">
+          <span class="dot"></span>
+          <span><strong>Steintech</strong></span>
+          <span aria-hidden="true">·</span>
+          <span>Programa Piloto</span>
+        </div>
+        <h1>Dez vagas para pilotar o <span class="hl">Agent Content</span> antes de todo mundo.</h1>
+        <p class="hero-sub">
+          O Agent Content é a ferramenta de gestão de conteúdo da Steintech: tu
+          <strong>cria e planeja os posts, publica, acompanha os números reais e transforma
+          comentário em lead</strong> — tudo num painel só, feito para agências e perfis
+          profissionais no Threads e no Instagram.
+          Nesta turma: <strong>10 vagas · 6 meses de uso gratuito</strong> — tu pilotas
+          a ferramenta sem pagar nada durante os 6 meses do programa.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#aceitar">Quero uma das 10 vagas</a>
+          <a class="btn btn-ghost" href="#como-funciona">Como funciona o piloto</a>
+          <a class="btn btn-ghost" href="/app/">Já tenho acesso: entrar</a>
+        </div>
+        <div class="vagas" aria-label="Resumo do programa piloto">
+          <div>
+            <div class="n">10</div>
+            <div class="l">vagas nesta turma de pilotos</div>
+          </div>
+          <div>
+            <div class="n">1</div>
+            <div class="l">turma única, com acompanhamento direto do criador</div>
+          </div>
+          <div>
+            <div class="n">16/12</div>
+            <div class="l">acesso liberado na plataforma da Steintech, direto no navegador, sem app pra baixar</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ================= O QUE FAZ ================= -->
+      <section aria-labelledby="h-recursos">
+        <p class="kicker">A ferramenta</p>
+        <h2 id="h-recursos">O que tu fazes dentro do Agent Content</h2>
+        <p class="lead">Nada de planilha solta nem post perdido em bloco de notas. A pauta, a publicação, os números e os leads moram no mesmo lugar.</p>
+        <div class="feats">
+          <div class="feat">
+            <div class="num">01</div>
+            <div>
+              <h3>Criar e planejar posts</h3>
+              <p>Pauta, rascunhos e agenda dos teus canais — Threads como canal principal e Instagram reaproveitando o que funcionou.</p>
+            </div>
+          </div>
+          <div class="feat">
+            <div class="num">02</div>
+            <div>
+              <h3>Termômetro antes de postar</h3>
+              <p>Cada post ganha uma leitura antes de sair: Ruim, Bom ou Excelente, olhando a chance de espalhar e a chance de trazer cliente. Post Ruim não sai — e o corretor te mostra o que ajustar.</p>
+            </div>
+          </div>
+          <div class="feat">
+            <div class="num">03</div>
+            <div>
+              <h3>Nada sai sem a tua confirmação</h3>
+              <p>Post pronto só vai ao ar com a tua aprovação. Enquanto a Meta aprova a integração, tu copias o texto pronto com um toque e colas no Threads ou no Instagram.</p>
+            </div>
+          </div>
+          <div class="feat">
+            <div class="num">04</div>
+            <div>
+              <h3>Relatórios com números de verdade</h3>
+              <p>Views, seguidores e cliques por post e por período — só número real, registrado por ti ou vindo da integração com a Meta. Nada de estimativa inventada.</p>
+            </div>
+          </div>
+          <div class="feat">
+            <div class="num">05</div>
+            <div>
+              <h3>Leads dentro do painel</h3>
+              <p>Funil completo: quem comentou, quem foi chamado no privado, quem respondeu e quem virou cliente — com a lista de quem precisa de um lembrete.</p>
+            </div>
+          </div>
+          <div class="feat">
+            <div class="num">06</div>
+            <div>
+              <h3>Post campeão vira conteúdo novo</h3>
+              <p>Post com 100 views ou mais vira campeão e ganha versão 2 com chamada para ação, carrossel ou vídeo — o que funcionou trabalha de novo.</p>
+            </div>
+          </div>
+          <div class="feat">
+            <div class="num">07</div>
+            <div>
+              <h3>Experimentos sem bagunçar a pauta</h3>
+              <p>Testa tema fora do nicho com hipótese e veredito registrados, sem contaminar o calendário principal.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= VÍDEO DE APRESENTAÇÃO ================= -->
+      <section aria-labelledby="h-video">
+        <p class="kicker">Apresentação</p>
+        <h2 id="h-video">Quem te apresenta é o criador</h2>
+        <p class="lead">Sou o <strong>Denis Stein</strong>, fundador da Steintech. Trabalho com tecnologia e sistemas há mais de 10 anos — suporte, implantação e ERP na ponta — e construí o Agent Content para resolver a minha própria gestão de conteúdo.</p>
+        <div class="video-shell">
+          <div class="video-frame" id="introVideoSlot">
+            <div class="video-empty">
+              <span class="vtag">Vídeo de apresentação</span>
+              <div class="play-badge" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M7 4.8v14.4c0 .9.98 1.46 1.74.98l11-7.2a1.14 1.14 0 0 0 0-1.96l-11-7.2A1.14 1.14 0 0 0 7 4.8Z" fill="#fff"/></svg>
+              </div>
+              <div class="vt">Denis Stein apresenta o Agent Content</div>
+              <div class="vs">O vídeo de apresentação entra aqui. Enquanto isso, o passo a passo do piloto está logo abaixo.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= COMO FUNCIONA ================= -->
+      <section id="como-funciona" aria-labelledby="h-passos">
+        <p class="kicker">O piloto</p>
+        <h2 id="h-passos">Como funciona</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="sn">PASSO 1</div>
+            <h3>Marca os aceites</h3>
+            <p>Tu só marcas que aceitas os termos aqui embaixo. Se quiseres, lês cada termo antes — é um toque em “Ler o termo”.</p>
+          </div>
+          <div class="step">
+            <div class="sn">PASSO 2</div>
+            <h3>Preenche teus dados e dispara o e-mail</h3>
+            <p>Nome, telefone e e-mail — e um toque para disparar o e-mail de confirmação para o Denis. <strong>Só depois desse envio os próximos passos liberam.</strong></p>
+          </div>
+          <div class="step">
+            <div class="sn">PASSO 3</div>
+            <h3>Chama o Denis e recebe o acesso em 16/12</h3>
+            <p>E-mail enviado, tu voltas para esta página e aparece o botão para <strong>chamar o Denis no WhatsApp</strong>. Em <strong>16/12</strong> ele te manda por lá o link da plataforma e o teu login — <strong>não precisa baixar nenhum app</strong>: o Agent Content abre no navegador do celular ou do computador.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= ACEITE ================= -->
+      <section id="aceitar" aria-labelledby="h-aceite">
+        <p class="kicker">Aceite do piloto</p>
+        <h2 id="h-aceite">Marca, confirma e entra</h2>
+        <p class="lead">O vídeo de demonstração e o acesso ao piloto mostram o sistema por dentro — telas e funções que ainda não foram lançadas. Por isso, antes de entrar, tu confirmas os combinados abaixo: marcas as caixas e tocas em confirmar. <strong>Depois preenches nome, telefone e e-mail e disparas o e-mail de confirmação — só aí libera o botão para chamar o Denis no WhatsApp.</strong></p>
+
+        <div class="accept-card" id="acceptCard">
+          <div class="accept-head">
+            <span class="tt">Termos do Programa Piloto Agent Content</span>
+            <span class="tv">VERSÃO 1.2 · 09/12/2026</span>
+          </div>
+
+          <div class="checks">
+            <div class="check">
+              <input type="checkbox" id="cConf" />
+              <div class="ct">
+                <label for="cConf">Aceito o termo de confidencialidade</label>
+                <div class="cs">O que tu vires no piloto — telas, funções e o vídeo de demonstração — não pode ser divulgado nem compartilhado.</div>
+                <details class="term-read">
+                  <summary>Ler o termo de confidencialidade</summary>
+                  <div class="term-text">
+                    <p><strong>Confidencialidade.</strong> É confidencial tudo o que o Piloto vir ou receber no programa: telas, fluxos, funções, vídeos, documentos, conversas e qualquer informação sobre o funcionamento interno do Agent Content.</p>
+                    <p>O Piloto não pode divulgar, publicar, gravar, fotografar, compartilhar ou repassar o vídeo de demonstração, o link de acesso ou qualquer material do programa a terceiros, em nenhum meio, inclusive redes sociais e grupos de mensagens.</p>
+                    <p>A obrigação de confidencialidade vale durante o piloto e por <strong>5 (cinco) anos</strong> após o seu encerramento.</p>
+                  </div>
+                </details>
+              </div>
+            </div>
+
+            <div class="check">
+              <input type="checkbox" id="cComp" />
+              <div class="ct">
+                <label for="cComp">Aceito o termo de não concorrência e de não cópia</label>
+                <div class="cs">Nada de copiar o sistema nem de criar uma ferramenta concorrente a partir do que foi visto no piloto.</div>
+                <details class="term-read">
+                  <summary>Ler o termo de não concorrência</summary>
+                  <div class="term-text">
+                    <p><strong>Propriedade intelectual.</strong> O Agent Content — incluindo sistema, código, layout, fluxos, textos, marca e conceito — é de propriedade exclusiva da Steintech. Este aceite não transfere ao Piloto nenhum direito sobre a ferramenta.</p>
+                    <p><strong>Proibição de cópia.</strong> É proibido copiar, reproduzir, adaptar, fazer engenharia reversa ou desenvolver, direta ou indiretamente, produto igual ou semelhante ao Agent Content a partir do que foi visto no programa — no todo ou em parte, com ou sem fins comerciais.</p>
+                    <p><strong>Não concorrência.</strong> Durante o piloto e por <strong>24 (vinte e quatro) meses</strong> após o encerramento, o Piloto não desenvolverá, não lançará e não prestará serviço para ferramenta concorrente de gestão de conteúdo que se baseie, no todo ou em parte, no que conheceu através do Agent Content.</p>
+                    <p>Esta cláusula não impede o Piloto de exercer sua atividade profissional habitual nem de usar outras ferramentas já existentes no mercado.</p>
+                    <p><strong>Descumprimento.</strong> O descumprimento de qualquer cláusula — em especial a divulgação do material, a cópia do sistema ou a concorrência vedada — sujeitará o Piloto a responder por <strong>perdas e danos</strong> causados à Steintech, sem prejuízo das demais medidas cabíveis, incluindo a interrupção imediata do acesso.</p>
+                  </div>
+                </details>
+              </div>
+            </div>
+
+            <div class="check">
+              <input type="checkbox" id="cPriv" />
+              <div class="ct">
+                <label for="cPriv">Aceito o termo de privacidade</label>
+                <div class="cs">O aceite fica registrado com a data, a hora e um código de confirmação. Teus dados — nome, telefone e e-mail — tu informas no passo seguinte, para enviares a confirmação ao Denis.</div>
+                <details class="term-read">
+                  <summary>Ler o termo de privacidade</summary>
+                  <div class="term-text">
+                    <p><strong>Privacidade e dados pessoais.</strong> Ao confirmar, fica registrado o aceite dos termos, com data, hora e um código de confirmação gerado na hora. No passo seguinte, tu informas nome, telefone e e-mail e <strong>tu mesma envias</strong> esses dados ao Denis pelo teu aplicativo de e-mail — esta página não guarda nem transmite esses dados sozinha.</p>
+                    <p>A conta de acesso ao Agent Content é criada na plataforma da Steintech, com teu e-mail e a senha que tu escolheres. Os dados da conta e o que tu cadastrares na ferramenta (posts, leads, clientes) ficam no banco de dados da Steintech, em servidores em São Paulo, separados por cliente: só tu e a equipe da Steintech, para suporte, acessam os teus dados.</p>
+                    <p>Para funcionar, a plataforma usa fornecedores de infraestrutura (hospedagem e banco de dados) e um provedor de inteligência artificial que lê o texto dos posts para dar a leitura do termômetro. Eles tratam os dados só em nome da Steintech.</p>
+                    <p>As comunicações sobre o programa piloto acontecem pelo mesmo canal onde recebeste o link desta página. Nos termos da Lei Geral de Proteção de Dados (Lei nº 13.709/2018), tu podes pedir acesso, correção ou exclusão de qualquer dado teu mantido pela Steintech a qualquer momento, pelo mesmo canal.</p>
+                    <p>Novidades e conteúdos por e-mail, só se tu marcares a opção de marketing aqui embaixo — e tu podes cancelar quando quiseres.</p>
+                  </div>
+                </details>
+              </div>
+            </div>
+
+            <div class="check">
+              <input type="checkbox" id="cMkt" />
+              <div class="ct">
+                <label for="cMkt">Aceito receber novidades por e-mail <span class="opt">Opcional</span></label>
+                <div class="cs">Lançamentos, conteúdos e novidades da Steintech e do Agent Content no e-mail da tua conta. Podes cancelar quando quiseres.</div>
+              </div>
+            </div>
+          </div>
+
+          <details class="term-read full-term">
+            <summary>Ler o termo completo do piloto</summary>
+            <div class="term-text">
+              <p><strong>TERMO DE ACEITE — CONFIDENCIALIDADE, NÃO CONCORRÊNCIA E PROTEÇÃO DE PROPRIEDADE INTELECTUAL</strong></p>
+              <p>Este termo é celebrado entre a <strong>Steintech</strong> (antes chamada Stein Technology), representada por seu fundador Denis Stein (“Stein”), e a pessoa que marca as caixas de aceite e confirma nesta página (“Piloto”), para acesso avaliativo ao sistema <strong>Agent Content</strong>.</p>
+
+              <h4>1. Objeto</h4>
+              <p>1.1. O Piloto terá acesso, em caráter experimental e por tempo determinado pela Stein, ao Agent Content e ao vídeo de demonstração não público da ferramenta, exclusivamente para avaliação.</p>
+              <p>1.2. O programa é uma turma fechada de pilotos. O acesso é pessoal e intransferível e pode ser alterado, suspenso ou encerrado pela Stein a qualquer momento, sem garantia de continuidade ou de lançamento comercial.</p>
+              <p>1.3. O uso do Agent Content pelo Piloto é <strong>gratuito pelo prazo de 6 (seis) meses</strong>, contados a partir da liberação do acesso, sem cobrança de mensalidade ou de qualquer valor pelo uso da ferramenta nesse período. Encerrado esse prazo, a eventual continuidade do uso dependerá de novo acordo entre as partes.</p>
+
+              <h4>2. Confidencialidade</h4>
+              <p>2.1. É confidencial tudo o que o Piloto vir ou receber no programa: telas, fluxos, funções, vídeos, documentos, conversas e qualquer informação sobre o funcionamento interno do Agent Content.</p>
+              <p>2.2. O Piloto não pode divulgar, publicar, gravar, fotografar, compartilhar ou repassar o vídeo de demonstração, o link de acesso ou qualquer material do programa a terceiros, em nenhum meio, inclusive redes sociais e grupos de mensagens.</p>
+              <p>2.3. A obrigação de confidencialidade vale durante o piloto e por <strong>5 (cinco) anos</strong> após o seu encerramento.</p>
+
+              <h4>3. Propriedade intelectual</h4>
+              <p>3.1. O Agent Content — incluindo sistema, código, layout, fluxos, textos, marca e conceito — é de propriedade exclusiva da Steintech. Este termo não transfere ao Piloto nenhum direito sobre a ferramenta.</p>
+
+              <h4>4. Proibição de cópia</h4>
+              <p>4.1. É proibido copiar, reproduzir, adaptar, fazer engenharia reversa ou desenvolver, direta ou indiretamente, produto igual ou semelhante ao Agent Content a partir do que foi visto no programa — no todo ou em parte, com ou sem fins comerciais.</p>
+
+              <h4>5. Não concorrência</h4>
+              <p>5.1. Durante o piloto e por <strong>24 (vinte e quatro) meses</strong> após o encerramento, o Piloto não desenvolverá, não lançará e não prestará serviço para ferramenta concorrente de gestão de conteúdo que se baseie, no todo ou em parte, no que conheceu através do Agent Content.</p>
+              <p>5.2. Esta cláusula não impede o Piloto de exercer sua atividade profissional habitual nem de usar outras ferramentas já existentes no mercado.</p>
+
+              <h4>6. Descumprimento</h4>
+              <p>6.1. O descumprimento de qualquer cláusula deste termo — em especial a divulgação do material, a cópia do sistema ou a concorrência vedada — sujeitará o Piloto a responder por <strong>perdas e danos</strong> causados à Steintech, sem prejuízo das demais medidas judiciais e extrajudiciais cabíveis, incluindo a interrupção imediata do acesso.</p>
+
+              <h4>7. Privacidade e dados pessoais</h4>
+              <p>7.1. O registro do aceite contém apenas os termos aceitos, a opção de marketing, a data, a hora e um código de confirmação. Nome, telefone e e-mail são informados pelo Piloto na própria página e enviados por ele ao Denis, pelo seu próprio aplicativo de e-mail, como confirmação de que está pronto para acessar a plataforma; a página não armazena esses dados. A conta de acesso é criada pelo Piloto na plataforma da Steintech, com e-mail e senha próprios.</p>
+              <p>7.2. Os dados da conta e o conteúdo cadastrado pelo Piloto na ferramenta (posts, leads, clientes e afins) ficam armazenados no banco de dados da Steintech, em servidores localizados em São Paulo, isolados por cliente, e só são acessados pelo Piloto e pela equipe da Steintech para suporte e operação da plataforma.</p>
+              <p>7.3. Se o Piloto aceitar receber novidades por e-mail, a Stein poderá enviar lançamentos e conteúdos para o e-mail da conta do Piloto, com cancelamento a qualquer momento.</p>
+              <p>7.4. Nenhum dado é vendido. Os dados são compartilhados apenas com os fornecedores necessários para operar a plataforma — hospedagem, banco de dados e o provedor de inteligência artificial que avalia o texto dos posts —, que os tratam somente em nome da Steintech, nos termos da Lei Geral de Proteção de Dados (Lei nº 13.709/2018). O Piloto pode pedir acesso, correção ou exclusão dos seus dados a qualquer momento.</p>
+
+              <h4>8. Aceite eletrônico</h4>
+              <p>8.1. Ao marcar as caixas de concordância e clicar em “Confirmar aceite”, o Piloto manifesta seu aceite integral a este termo. O registro eletrônico gerado — com os termos aceitos, data, hora e código de confirmação — vale como prova desse aceite.</p>
+
+              <h4>9. Disposições gerais</h4>
+              <p>9.1. Este termo é regido pelas leis brasileiras. Fica eleito o foro da comarca de Porto Alegre/RS para dirimir qualquer questão dele decorrente.</p>
+              <p>9.2. Se alguma cláusula for considerada inválida, as demais permanecem em pleno vigor.</p>
+            </div>
+          </details>
+
+          <div class="confirm-row">
+            <button type="button" class="btn btn-primary" id="confirmBtn" disabled>Confirmar aceite</button>
+            <div class="confirm-hint" id="confirmHint" aria-live="polite">Marca os três aceites obrigatórios para confirmar.</div>
+          </div>
+        </div>
+
+        <!-- ================= SUCESSO / PRÓXIMOS PASSOS ================= -->
+        <div class="success" id="successBox" role="status">
+          <div class="ok-head">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--ok)"/><path d="m8 12.5 2.6 2.6L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3>Aceite confirmado. Agora preenche teus dados e envia o e-mail.</h3>
+          </div>
+          <p>Tu já aceitaste os termos. <strong>Os próximos passos só liberam depois deste passo:</strong> preenche nome, telefone e e-mail aqui embaixo e dispara o e-mail de confirmação para o Denis. Depois tu voltas para esta página e chamas o Denis no WhatsApp — é ele quem continua contigo por lá.</p>
+
+          <div class="confirm-line" id="protoLine"></div>
+
+          <div class="contact-form">
+            <h4>Passo 2 · Teus dados e o e-mail de confirmação</h4>
+            <p class="cf-sub">Preenche nome, telefone e e-mail e toca no botão — teu aplicativo de e-mail abre com a mensagem pronta para o Denis. Dispara o e-mail e volta para esta página: <strong>o botão para chamar o Denis no WhatsApp libera logo depois do envio.</strong></p>
+            <div class="field">
+              <label for="fName">Teu nome</label>
+              <input type="text" id="fName" autocomplete="name" placeholder="Ex.: Maria Silva" />
+            </div>
+            <div class="field">
+              <label for="fPhone">Teu telefone / WhatsApp</label>
+              <input type="tel" id="fPhone" autocomplete="tel" placeholder="Ex.: (51) 99999-9999" />
+            </div>
+            <div class="field">
+              <label for="fEmail">Teu e-mail</label>
+              <input type="email" id="fEmail" autocomplete="email" placeholder="Ex.: maria@email.com" />
+            </div>
+            <button type="button" class="btn btn-primary email-btn" id="emailBtn">Enviar confirmação por e-mail para o Denis</button>
+            <div class="email-hint" id="emailHint" aria-live="polite">Ao tocar, abre o teu e-mail — confere e toca em enviar lá. Os próximos passos liberam depois que disparares o e-mail.</div>
+            <div class="email-fallback" id="emailFallback">
+              <p class="ef-title">O e-mail não abriu? No PC isso acontece quando não há um programa de e-mail configurado.</p>
+              <p>Esta página continua aqui — nada se perdeu. Toca em <strong>“Abrir meu e-mail”</strong> para tentar de novo, ou copia a mensagem pronta e envia do teu e-mail (Gmail, Outlook…) para <strong class="mono">denisteinoficial@gmail.com</strong>.</p>
+              <div class="ef-actions">
+                <a class="btn btn-primary" id="openMailLink" href="#" target="_blank" rel="noopener">Abrir meu e-mail</a>
+                <button type="button" class="btn btn-ghost" id="copyEmailBtn">Copiar mensagem do e-mail</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="platform-locked" id="platformLocked">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="color:var(--ink-3)"><rect x="4" y="10" width="16" height="10" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2"/></svg>
+            <div class="lt">O passo 3 libera depois do e-mail</div>
+            <p>Assim que disparares o e-mail de confirmação aqui em cima, esta área confirma o pedido da tua vaga — e logo abaixo libera o botão para chamar o Denis no WhatsApp.</p>
+          </div>
+
+          <div class="access-gate" id="platformGate">
+            <div class="platform-box">
+              <p class="pb-title">Passo 3 · Tua vaga está pedida</p>
+              <p class="pb-sub">E-mail enviado! Agora chama o Denis no WhatsApp aqui embaixo para ele confirmar a tua vaga. Em <strong>16/12</strong> ele te manda por lá o link da plataforma e o teu login.</p>
+              <p class="pb-note">Não precisa baixar nenhum app: o Agent Content abre no navegador do celular ou do computador. São 6 meses gratuitos como piloto, contados a partir da liberação do acesso.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= DEPOIS DO E-MAIL / WHATSAPP ================= -->
+      <section aria-labelledby="h-wa">
+        <p class="kicker">Depois do e-mail</p>
+        <h2 id="h-wa">Enviou o e-mail? O próximo passo é no WhatsApp</h2>
+        <div class="wa-locked" id="waLocked">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="color:var(--ink-3)"><rect x="4" y="10" width="16" height="10" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2"/></svg>
+          <div class="lt">Este botão abre depois do e-mail</div>
+          <p>Quando disparares o e-mail de confirmação aqui em cima, aparece aqui o botão para voltar à conversa com o Denis no WhatsApp — é por lá que ele confirma a tua vaga e te manda o acesso em 16/12.</p>
+        </div>
+        <div class="wa-box access-gate" id="waGate">
+          <p class="wa-text">Pronto: teu e-mail foi disparado. Toca no botão para voltar à conversa com o Denis no WhatsApp — ele confirma a tua vaga por lá e, em <strong>16/12</strong>, te manda o acesso e te acompanha nos primeiros passos.</p>
+          <a class="btn btn-wa" href="https://wa.me/5551986535231" target="_blank" rel="noopener">Email enviado e agora?</a>
+        </div>
+      </section>
+
+      <footer>
+        <div class="frow">
+          <span><strong>Steintech</strong> · Agent Content — Programa Piloto</span>
+          <span class="mono">Termo v1.2 · 09/12/2026</span>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      /* ============================================================
+         VÍDEOS — quando os vídeos forem publicados no YouTube,
+         basta preencher os IDs abaixo (a parte final do link):
+           link: https://www.youtube.com/watch?v=XXXXXXXXXXX
+           ID:   XXXXXXXXXXX
+         Deixe vazio ("") enquanto o vídeo não existir.
+         ============================================================ */
+      var INTRO_VIDEO_ID = "";
+
+
+      function embedVideo(slotId, videoId) {
+        if (!videoId) return;
+        var slot = document.getElementById(slotId);
+        if (!slot) return;
+        slot.innerHTML = "";
+        var f = document.createElement("iframe");
+        f.src = "https://www.youtube-nocookie.com/embed/" + videoId + "?rel=0";
+        f.title = "Vídeo do YouTube";
+        f.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture");
+        f.setAttribute("allowfullscreen", "");
+        slot.appendChild(f);
+      }
+      embedVideo("introVideoSlot", INTRO_VIDEO_ID);
+
+      /* ---------- Estado ---------- */
+      var confirmed = null;
+      var emailSent = false;
+      var platformScrolled = false;
+      var cConf = document.getElementById("cConf");
+      var cComp = document.getElementById("cComp");
+      var cPriv = document.getElementById("cPriv");
+      var cMkt  = document.getElementById("cMkt");
+      var confirmBtn  = document.getElementById("confirmBtn");
+      var confirmHint = document.getElementById("confirmHint");
+
+      function missing() {
+        var m = [];
+        if (!cConf.checked) m.push("confidencialidade");
+        if (!cComp.checked) m.push("não concorrência");
+        if (!cPriv.checked) m.push("privacidade");
+        return m;
+      }
+      function refresh() {
+        if (confirmed) return;
+        var m = missing();
+        confirmBtn.disabled = m.length > 0;
+        confirmHint.classList.remove("bad");
+        if (m.length === 0) {
+          confirmHint.textContent = "Tudo marcado — toca em confirmar. Depois vem o passo dos teus dados e do e-mail, e só então libera o botão para chamar o Denis no WhatsApp.";
+        } else if (m.length === 3) {
+          confirmHint.textContent = "Marca os três aceites obrigatórios para confirmar.";
+        } else {
+          confirmHint.textContent = "Falta marcar: " + m.join(", ") + ".";
+        }
+      }
+      [cConf, cComp, cPriv, cMkt].forEach(function (el) { el.addEventListener("change", refresh); });
+
+      /* ---------- Protocolo ---------- */
+      function hashCode(str) {
+        var h = 5381;
+        for (var i = 0; i < str.length; i++) { h = ((h << 5) + h + str.charCodeAt(i)) >>> 0; }
+        return h.toString(36).toUpperCase();
+      }
+      function nowBR() {
+        return new Date().toLocaleString("pt-BR", {
+          timeZone: "America/Sao_Paulo",
+          day: "2-digit", month: "2-digit", year: "numeric",
+          hour: "2-digit", minute: "2-digit", second: "2-digit"
+        });
+      }
+      function todayStamp() {
+        var d = new Date();
+        function p(n) { return (n < 10 ? "0" : "") + n; }
+        return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate());
+      }
+      function escapeHtml(s) {
+        return s.replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      /* ---------- Confirmação ---------- */
+      confirmBtn.addEventListener("click", function () {
+        if (confirmed) return;
+        var m = missing();
+        if (m.length > 0) {
+          confirmHint.textContent = "Falta marcar: " + m.join(", ") + ".";
+          confirmHint.classList.add("bad");
+          return;
+        }
+        var when = nowBR();
+        var proto = "AC-" + todayStamp() + "-" +
+          hashCode("conf|comp|priv|" + (cMkt.checked ? "mkt|" : "") + when + "|" + Date.now()).slice(0, 6);
+        confirmed = { when: when, protocol: proto, marketing: cMkt.checked };
+        document.getElementById("protoLine").innerHTML =
+          'Confirmação <span class="mono"><strong>' + escapeHtml(proto) + '</strong></span> · ' + escapeHtml(when) + ' (Brasília) · Termo v1.2';
+        document.getElementById("acceptCard").classList.add("done");
+        confirmBtn.disabled = true;
+        confirmBtn.textContent = "Aceite confirmado ✓";
+        confirmHint.textContent = "Pronto! Agora preenche nome, telefone e e-mail aqui embaixo e dispara o e-mail — os próximos passos liberam logo depois do envio.";
+        var box = document.getElementById("successBox");
+        box.classList.add("show");
+        box.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+
+      /* ---------- Trava única da plataforma ----------
+         O botão principal (Passo 3) e o botão de WhatsApp
+         "Email enviado e agora?" ficam na MESMA trava: os dois só
+         aparecem quando esta função roda, e ela só é chamada depois
+         que a piloto preenche nome, telefone e e-mail e dispara o
+         e-mail de confirmação. O aceite, sozinho, nunca libera o link. */
+      function liberarPlataforma() {
+        document.getElementById("platformLocked").style.display = "none";
+        document.getElementById("platformGate").classList.add("show");
+        document.getElementById("waLocked").style.display = "none";
+        document.getElementById("waGate").classList.add("show");
+      }
+
+      /* ---------- Enviar confirmação por e-mail (mailto) ---------- */
+      document.getElementById("emailBtn").addEventListener("click", function () {
+        var hint = document.getElementById("emailHint");
+        var name = document.getElementById("fName").value.trim();
+        var phone = document.getElementById("fPhone").value.trim();
+        var email = document.getElementById("fEmail").value.trim();
+        if (!confirmed) {
+          hint.textContent = "Primeiro confirma o aceite aqui em cima.";
+          hint.className = "email-hint bad";
+          return;
+        }
+        if (!name || !phone || !email) {
+          hint.textContent = "Preenche nome, telefone e e-mail para enviar.";
+          hint.className = "email-hint bad";
+          return;
+        }
+        if (email.indexOf("@") < 1 || email.indexOf(".") < 3) {
+          hint.textContent = "Confere o e-mail — parece incompleto.";
+          hint.className = "email-hint bad";
+          return;
+        }
+        var subject = "Confirmação de aceite — Piloto Agent Content — " + name;
+        var body =
+          "Olá, Denis!\n\n" +
+          "Confirmei os dados e aceitei os termos do Programa Piloto Agent Content. Fico no aguardo do acesso em 16/12 pelo WhatsApp.\n\n" +
+          "Nome: " + name + "\n" +
+          "Telefone / WhatsApp: " + phone + "\n" +
+          "E-mail: " + email + "\n\n" +
+          "Código de confirmação: " + confirmed.protocol + "\n" +
+          "Data/hora do aceite: " + confirmed.when + " (horário de Brasília)\n" +
+          "Aceites: Confidencialidade · Não concorrência e não cópia · Privacidade\n" +
+          "Marketing por e-mail: " + (confirmed.marketing ? "Aceito receber novidades" : "Não aceito receber novidades") + "\n" +
+          "Termo: v1.2 — Programa Piloto Agent Content\n";
+        hint.textContent = "Abrindo teu e-mail com a confirmação pronta — é só tocar em enviar lá. Quando voltares para esta página, o botão para chamar o Denis no WhatsApp já estará liberado logo abaixo.";
+        hint.className = "email-hint ok";
+        /* A plataforma só abre depois do disparo do e-mail:
+           libera o acesso antes de abrir o app de e-mail, para
+           quando ela voltar a esta página já estar tudo liberado. */
+        emailSent = true;
+        liberarPlataforma();
+        var mailtoUrl = "mailto:denisteinoficial@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        /* Guarda a mensagem pronta para a alternativa de copiar,
+           usada quando o PC não tem programa de e-mail. */
+        pendingEmail = { to: "denisteinoficial@gmail.com", subject: subject, body: body, url: mailtoUrl };
+        var openMailLink = document.getElementById("openMailLink");
+        if (openMailLink) openMailLink.href = mailtoUrl;
+        var fallbackBox = document.getElementById("emailFallback");
+        if (fallbackBox) fallbackBox.classList.add("show");
+        /* Abre o e-mail SEM navegar esta página para o mailto:
+           o link temporário usa target="_blank", então quem trata
+           o mailto é uma nova aba/contexto (app de e-mail ou webmail)
+           e esta página nunca sai do lugar — era essa navegação que
+           deixava a tela branca no PC sem programa de e-mail. */
+        try {
+          var mailLink = document.createElement("a");
+          mailLink.href = mailtoUrl;
+          mailLink.target = "_blank";
+          mailLink.rel = "noopener";
+          mailLink.style.display = "none";
+          document.body.appendChild(mailLink);
+          mailLink.click();
+          document.body.removeChild(mailLink);
+        } catch (e) {
+          /* Se a abertura automática falhar, o botão "Abrir meu
+             e-mail" e o "Copiar mensagem" acima continuam valendo. */
+        }
+      });
+
+      /* ---------- Copiar a mensagem do e-mail (alternativa no PC) ---------- */
+      var pendingEmail = null;
+      var copyEmailBtn = document.getElementById("copyEmailBtn");
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener("click", function () {
+          if (!pendingEmail) return;
+          var text = "Para: " + pendingEmail.to + "\nAssunto: " + pendingEmail.subject + "\n\n" + pendingEmail.body;
+          function done() {
+            copyEmailBtn.textContent = "Mensagem copiada ✓";
+            setTimeout(function () { copyEmailBtn.textContent = "Copiar mensagem do e-mail"; }, 2400);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, function () { fallbackCopyEmail(); });
+          } else {
+            fallbackCopyEmail();
+          }
+          function fallbackCopyEmail() {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); } catch (e) { copyEmailBtn.textContent = "Não deu para copiar — tenta “Abrir meu e-mail”"; }
+            document.body.removeChild(ta);
+          }
+        });
+      }
+
+      /* Ao voltar do app de e-mail, leva direto ao acesso liberado. */
+      document.addEventListener("visibilitychange", function () {
+        if (emailSent && !platformScrolled && !document.hidden) {
+          platformScrolled = true;
+          document.getElementById("platformGate").scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      });
+
+      /* ---------- Inicial ---------- */
+      refresh();
+    </script>
+  </body>
+</html>
