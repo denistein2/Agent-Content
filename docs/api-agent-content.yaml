@@ -1,0 +1,193 @@
+openapi: 3.0.3
+info:
+  title: Agent Content — API de conhecimento dos agentes
+  version: 1.0.0
+  description: |
+    Central de conhecimento dos agentes da Stein Technology. A fonte de
+    verdade são os arquivos .md do repositório denistein2/Agent-Content
+    (heurísticas, processos, relatórios). Os agentes (Muse, ChatGPT, Claude)
+    consultam esta API em vez de carregar cópias das regras, e registram
+    cada geração nela — para o custo e o aprendizado deixarem de ser invisíveis.
+
+    Regras da API:
+    1. Nunca inventar dado: campo sem valor vem nulo, nunca estimado.
+    2. Heurística nunca é apagada — só depreciada, com motivo e data.
+    3. Toda geração registrada passa pela verificação (H12) antes de ser
+       marcada como aprovada.
+servers:
+  - url: https://api.agent-content.steintechnology.com.br/v1
+    description: Produção (a definir na implementação)
+  - url: http://localhost:3000/v1
+    description: Local
+tags:
+  - name: heuristics
+    description: Heurísticas aprendidas (regras com evidência)
+  - name: processes
+    description: Processos documentados (ex.: geração de vídeo)
+  - name: generations
+    description: Ledger de gerações (cada execução registrada)
+  - name: costs
+    description: Resumos de custo
+paths:
+  /heuristics:
+    get:
+      tags: [heuristics]
+      summary: Lista heurísticas
+      parameters:
+        - name: tema
+          in: query
+          schema: { type: string, enum: [video, conteudo, leads, geral] }
+        - name: status
+          in: query
+          schema: { type: string, enum: [ativa, depreciada], default: ativa }
+      responses:
+        '200':
+          description: Lista de heurísticas
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  heuristics:
+                    type: array
+                    items: { $ref: '#/components/schemas/Heuristic' }
+  /heuristics/{id}:
+    get:
+      tags: [heuristics]
+      summary: Uma heurística por id (ex.: H5)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, pattern: '^H[0-9]+$' }
+      responses:
+        '200':
+          description: Heurística
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Heuristic' }
+        '404': { description: Heurística não encontrada }
+  /processes/video-generation:
+    get:
+      tags: [processes]
+      summary: Processo completo de geração de vídeo (relatório em JSON)
+      responses:
+        '200':
+          description: Processo de geração de vídeo
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  processo: { type: string }
+                  ferramenta: { type: string }
+                  heuristicas:
+                    type: array
+                    items: { $ref: '#/components/schemas/Heuristic' }
+                  verificacao: { type: object }
+  /generations:
+    post:
+      tags: [generations]
+      summary: Registrar uma geração
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/GenerationInput' }
+      responses:
+        '201':
+          description: Geração registrada
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Generation' }
+    get:
+      tags: [generations]
+      summary: Ledger de gerações
+      parameters:
+        - name: desde
+          in: query
+          schema: { type: string, format: date }
+        - name: ferramenta
+          in: query
+          schema: { type: string }
+        - name: projeto
+          in: query
+          schema: { type: string }
+      responses:
+        '200':
+          description: Lista de gerações
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  generations:
+                    type: array
+                    items: { $ref: '#/components/schemas/Generation' }
+  /costs/summary:
+    get:
+      tags: [costs]
+      summary: Resumo de custos do período
+      parameters:
+        - name: desde
+          in: query
+          schema: { type: string, format: date }
+        - name: ate
+          in: query
+          schema: { type: string, format: date }
+      responses:
+        '200':
+          description: Resumo de custos
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  geracoes: { type: integer }
+                  segundos_gerados: { type: integer }
+                  mb_gerados: { type: number }
+                  custo_tokens:
+                    type: integer
+                    nullable: true
+                    description: Nulo quando nenhuma ferramenta informou custo em tokens.
+components:
+  schemas:
+    Heuristic:
+      type: object
+      required: [id, titulo, regra, evidencia, data, status, tema]
+      properties:
+        id: { type: string, example: H5 }
+        titulo: { type: string, example: 'Boca com máscara' }
+        regra: { type: string }
+        evidencia: { type: string }
+        data: { type: string, format: date }
+        status: { type: string, enum: [ativa, depreciada] }
+        tema: { type: string, enum: [video, conteudo, leads, geral] }
+        motivo_depreciacao: { type: string, nullable: true }
+    GenerationInput:
+      type: object
+      required: [ferramenta, projeto, prompt]
+      properties:
+        ferramenta: { type: string, example: media.generate_video }
+        projeto: { type: string, example: reel-naruto-jiraiya }
+        prompt: { type: string }
+        duracao_s: { type: integer, nullable: true }
+        tamanho_mb: { type: number, nullable: true }
+        verificacao:
+          type: object
+          properties:
+            quadros: { type: boolean }
+            audio_transcrito: { type: boolean }
+            aprovado: { type: boolean }
+            observacoes: { type: string, nullable: true }
+        custo_tokens:
+          type: integer
+          nullable: true
+          description: Só preencher quando a ferramenta informar. Nunca estimar.
+    Generation:
+      allOf:
+        - $ref: '#/components/schemas/GenerationInput'
+        - type: object
+          properties:
+            id: { type: string }
+            data: { type: string, format: date-time }
