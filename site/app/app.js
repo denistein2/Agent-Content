@@ -1,4 +1,4 @@
-// Agent Content — app (Steintech). Banco: Supabase, schema agent_content (RLS por cliente).
+// Agent Content — app (Stein Technology). Banco: Supabase, schema agent_content (RLS por cliente).
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
 const SUPABASE_URL = "https://oczbekngpvutbjwdcwvf.supabase.co";
@@ -82,7 +82,7 @@ function currentRoute() { const r = location.hash.replace(/^#\/?/, "") || "home"
 function renderAuth(mode = "entrar", msg = "") {
   root.innerHTML = `
   <div class="auth">
-    <div class="brandline">Steintech · Agent Content</div>
+    <div class="brandline">Stein Technology · Agent Content</div>
     <h1>${mode === "entrar" ? "Entrar no Agent Content" : "Criar a tua conta"}</h1>
     <p class="muted">${mode === "entrar" ? "Teu caderno de conteúdo, CRM de leads e painel de vendas num lugar só." : "Programa piloto: 10 vagas, 6 meses de uso gratuito. A conta fica aguardando até o Denis liberar a tua vaga."}</p>
     <div class="tabs"><button data-mode="entrar" class="${mode === "entrar" ? "on" : ""}">Entrar</button><button data-mode="cadastro" class="${mode === "cadastro" ? "on" : ""}">Criar conta</button></div>
@@ -92,7 +92,7 @@ function renderAuth(mode = "entrar", msg = "") {
       <label class="f" for="aPass">Senha</label><input type="password" id="aPass" autocomplete="${mode === "entrar" ? "current-password" : "new-password"}" required />
       ${mode === "cadastro" ? `
         <div class="legal"><strong>Termos do Programa Piloto Agent Content — v${TERMS_VERSION}</strong><br>
-        Confidencialidade por 5 anos sobre telas, funções e materiais do piloto; proibição de copiar ou criar ferramenta semelhante; não concorrência durante o piloto e por 24 meses após; uso gratuito por 6 meses a partir da liberação do acesso. Teus dados de conta e o que tu cadastrares ficam no banco da Steintech, em servidores em São Paulo, separados por cliente; fornecedores de hospedagem, banco de dados e IA tratam os dados só em nome da Steintech. Podes pedir acesso, correção ou exclusão dos teus dados a qualquer momento. <a href="/pilotos/#aceitar" target="_blank" rel="noopener">Ler o termo completo</a>.</div>
+        Confidencialidade por 5 anos sobre telas, funções e materiais do piloto; proibição de copiar ou criar ferramenta semelhante; não concorrência durante o piloto e por 24 meses após; uso gratuito por 6 meses a partir da liberação do acesso. Teus dados de conta e o que tu cadastrares ficam no banco da Stein Technology, em servidores em São Paulo, separados por cliente; fornecedores de hospedagem, banco de dados e IA tratam os dados só em nome da Stein Technology. Podes pedir acesso, correção ou exclusão dos teus dados a qualquer momento. <a href="/pilotos/#aceitar" target="_blank" rel="noopener">Ler o termo completo</a>.</div>
         <label class="check"><input type="checkbox" id="tConf" /> <span>Aceito o termo de confidencialidade</span></label>
         <label class="check"><input type="checkbox" id="tComp" /> <span>Aceito o termo de não concorrência e de não cópia</span></label>
         <label class="check"><input type="checkbox" id="tPriv" /> <span>Aceito o termo de privacidade</span></label>
@@ -128,7 +128,7 @@ function renderAuth(mode = "entrar", msg = "") {
         const { data, error } = await sb.auth.signUp({ email, password, options: { data: { name, terms_accepted: accepted }, emailRedirectTo: location.origin + "/app/" } });
         if (error) throw error;
         if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
-          throw new Error("Esse e-mail já tem conta na Steintech (o login é o mesmo do LeadGen). Usa “Entrar” com a senha que tu já tens, ou “Esqueci a senha” para criar uma nova.");
+          throw new Error("Esse e-mail já tem conta na Stein Technology (o login é o mesmo do LeadGen). Usa “Entrar” com a senha que tu já tens, ou “Esqueci a senha” para criar uma nova.");
         }
         if (!data.session) { renderAuth("entrar", `<div class="ok-box">Conta criada. Confirma o teu e-mail pelo link que enviamos e depois entra aqui.</div>`); return; }
       }
@@ -139,7 +139,7 @@ function renderAuth(mode = "entrar", msg = "") {
 function renderWaiting() {
   root.innerHTML = `
   <div class="auth">
-    <div class="brandline">Steintech · Agent Content</div>
+    <div class="brandline">Stein Technology · Agent Content</div>
     <h1>Tua vaga está pedida</h1>
     <p class="muted">Olá, ${esc(state.me.name)}. A tua conta foi criada e está aguardando a liberação do Denis. Os pilotos recebem acesso a partir de 16/12. Assim que ele liberar, é só entrar de novo por aqui.</p>
     <a class="btn primary block" style="margin-top:18px" href="https://wa.me/5551986535231?text=${encodeURIComponent("Oi Denis! Criei minha conta no Agent Content (" + state.me.email + ") e estou aguardando a liberação da vaga de piloto.")}" target="_blank" rel="noopener">Avisar o Denis no WhatsApp</a>
@@ -568,7 +568,7 @@ window.addEventListener("hashchange", render);
 function renderNewPassword() {
   root.innerHTML = `
   <div class="auth">
-    <div class="brandline">Steintech · Agent Content</div>
+    <div class="brandline">Stein Technology · Agent Content</div>
     <h1>Criar senha nova</h1>
     <form id="pwForm" class="card" novalidate>
       <label class="f" for="pw1">Senha nova</label><input type="password" id="pw1" autocomplete="new-password" />
