@@ -170,6 +170,7 @@ npm run dev                  # http://localhost:3000
 - `docs/funcionalidades.md` — todas as abas e regras de negócio.
 - `docs/design-tokens.md` — cores, tipografia e tom.
 - `CHANGELOG.md` — histórico datado de mudanças.
+- `docs/roadmap/AC-ROADMAP-2027.md` — roadmap dos 7 pilares até dez/2027.
 - `landing/` — landings de vendas e de pilotos em HTML único.
 
 ## Backlog conhecido (07/12/2026)
