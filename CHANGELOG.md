@@ -3,6 +3,14 @@
 Regra: toda atualização tem data, descrição do que mudou e o que foi mexido.
 Registro oficial a partir de 07/12/2026.
 
+## 09/12/2026
+
+- **Roadmap 2027 dos 7 pilares** (`docs/roadmap/AC-ROADMAP-2027.md`): meta de
+  ter marketing, branding, design, conteúdo, distribuição, automação e prova
+  rodando num negócio real até o Natal de 2027. Situação de cada pilar,
+  fluxograma do projeto e linha do tempo em Mermaid, critérios de pronto por
+  trimestre, decisões pendentes (D1–D5) e riscos. Só documentação.
+
 ## 07/12/2026
 
 - **Termômetro do avaliador + trava + corretor automático**: sai o 0–100,
