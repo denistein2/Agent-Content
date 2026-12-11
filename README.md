@@ -7,8 +7,9 @@
 > quem pegar este README e os documentos em `docs/` consegue reconstruir o
 > produto **sem prints de tela**.
 >
-> **Status:** só especificação + landings. Nenhum código de aplicativo aqui
-> ainda — a construção fica para os executores (ver `docs/funcionalidades.md`).
+> **Status:** especificação e landings do rebuild, com ferramentas locais de
+> verificação editorial. O código do aplicativo continua como etapa futura
+> (ver `docs/funcionalidades.md`).
 
 ## O que é o Agent Content
 
@@ -169,6 +170,7 @@ npm run dev                  # http://localhost:3000
 - `docs/modelo-de-dados.md` — entidades, campos e regras.
 - `docs/funcionalidades.md` — todas as abas e regras de negócio.
 - `docs/design-tokens.md` — cores, tipografia e tom.
+- [Entrega editorial diária](skills/editorial-recovery/SKILL.md) — radar, revisão e custódia verificável.
 - `CHANGELOG.md` — histórico datado de mudanças.
 - `docs/roadmap/AC-ROADMAP-2027.md` — roadmap dos 7 pilares até dez/2027.
 - `landing/` — landings de vendas e de pilotos em HTML único.
