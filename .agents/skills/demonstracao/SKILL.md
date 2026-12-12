@@ -105,7 +105,7 @@ Limites por frente, sem exceção:
   e nunca apresentar módulo não provado (Compras, financeiro, fiscal) como
   pronto.
 - **Agent Content**: nunca citar preço (pendente de validação
-  Gabriel/Bruno) nem oferecer vaga de piloto sem o Denis mandar. Mostrar o
+  validação comercial) nem oferecer vaga de piloto sem o Denis mandar. Mostrar o
   fluxo comentário → PV → CRM, que é o coração do produto.
 - **FunilMaker CRM**: nunca citar preço, percentual ou condição de parceiro —
   termos com o dono (F) sem confirmação escrita. E nunca usar alegação de terceiro

@@ -101,48 +101,13 @@ São três formatos, não três skills concorrentes — escolher um por peça:
   registrada do Denis. Usar quando o movimento carrega a ideia; nunca slideshow
   de slides estáticos disfarçado de animação.
 
-### Personagem ilustrado — manifesto, âncoras e quality gate
+### Personagem ilustrado — ponteiro para o método canônico
 
-- **Manifesto (G0) antes de gerar:** público, dor concreta, objetivo,
-  personagem, produto, plataforma, quantidade, proporção, títulos exatos,
-  cenas, CTA único e tipo de evidência. O manifesto é a fonte de verdade de
-  quantidade, ordem e texto; nada de texto de produção dentro da imagem.
-  Padrão da série comparativa: 10 cards (capa, sete pilares, conclusão, CTA),
-  1:1, 1080×1080 — ou o que o Denis pedir; não forçar sete pilares em outro
-  roteiro.
-- **Âncoras de identidade (G1):** capa aprovada = âncora A (personagem e
-  universo); card mestre comparativo = âncora B (grade, tipografia, hierarquia,
-  gramática dos painéis). Fixar rosto, silhueta, roupa, acessórios, logo,
-  proporções, técnica, contornos, paleta e objetos recorrentes; só pose,
-  expressão, ação, ângulo e elementos narrativos variam. Sem aprovação humana,
-  registrar autocheck e PENDING_REVIEW — nunca simular aprovação independente.
-  Sem referência visual nem mecanismo equivalente: BLOCKED para identidade,
-  não prometer consistência.
-- **Prompt base reutilizável:** bloco de identidade/estilo copiado sem alteração
-  em cada geração, detalhes preenchidos concretamente a partir do manifesto —
-  nunca entregar instrução com lacuna. Geração sequencial A + B + último card
-  aprovado (se o último introduziu erro, não usar como referência); registrar
-  o método realmente usado, sem alegar sequencial o que foi lote.
-- **Quality gate pontuado:** identidade 25, universo/sistema visual 20,
-  texto/legibilidade 15, integridade editorial 20, narrativa 10,
-  entrega/rastreabilidade 10. PASS/FAIL/NOT_VERIFIED/NOT_APPLICABLE por
-  critério; ponto só para PASS verificado; sem nota final completa com
-  NOT_VERIFIED. Bloqueadores (personagem trocado, referência ausente, guia de
-  slide indevido, texto cortado/errado, card faltante/duplicado, proporção
-  errada, dado comercial inventado, CTA não autorizado) não são compensados
-  por nota. Testar leitura a 360 px e o conjunto em miniaturas ordenadas.
-  Corrigir só a unidade reprovada, máx. duas tentativas adicionais por card.
-- **Prova e ficção:** fábula/exemplo é ficção ilustrativa reconhecível, nunca
-  prova da Stein ou de cliente real; depoimento só autorizado e com fonte.
-  Não copiar identidade de terceiros ao adaptar referência; não remover marca
-  de procedência do fornecedor; numeração vai no nome do arquivo/manifesto,
-  nunca em rodapé visual.
-- **Entrega e custódia:** PNGs numerados, ZIP ordenado, PDF de revisão,
-  manifesto, legendas e auditoria quando acessíveis; registrar por card ID,
-  caminho, resolução, hash se possível, versão, referências, ferramenta,
-  tentativas e gates com evidência. Copiar para o Drive do Agent Content e
-  confirmar presença antes de reportar — nunca reportar cópia sem verificar.
-  Aprovação visual ≠ aprovação editorial ≠ publicação; nada publica sem o Denis.
+O método de personagem (manifesto, âncoras, bloqueios de identidade e quality
+gate G0–G6) vive só em `.agents/skills/agent-content-carousel-studio/SKILL.md`,
+que é a fonte canônica do carrossel. Esta skill não repete esse método: quando o
+formato for personagem ilustrado, siga o studio e use esta skill só para a
+montagem e a entrega.
 
 ## Carrossel animado — movimento interno (GIF/MP4)
 

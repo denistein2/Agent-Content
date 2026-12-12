@@ -21,9 +21,9 @@ abaixo. Mudança de método não foi feita: ficou como proposta (seção 4).
 
 | # | Skill / seção | Evidência | Correção |
 |---|---|---|---|
-| A1 | 13 skills (abordagem, cadência, conteúdo, vídeo, landing, tráfego, e-mail, qualificação, demonstração, posicionamento, parcerias…) — blocos "Agent Content" | Valor "R$497" escrito, mesmo como "não citar" | Valor removido; ficou "preço pendente de validação Gabriel/Bruno" |
-| A2 | parcerias-indicacao — description, "O limite", "Nunca faz" | Plano "10% pela venda + 10% da implementação" / "10%+10%" | Percentuais removidos ("comissão sobre venda e implementação"); trava do F mantida |
-| A3 | qualificacao, proposta, negociação, pós-venda, posicionamento — "peixe grande" | Valor do contrato completo por mês | Valor removido: "valor definido pelo Denis" |
+| A1 | 13 skills (abordagem, cadência, conteúdo, vídeo, landing, tráfego, e-mail, qualificação, demonstração, posicionamento, parcerias…) — blocos "Agent Content" | Valor comercial escrito, mesmo como "não citar" | Valor removido; ficou "preço pendente de validação comercial" |
+| A2 | parcerias-indicacao — description, "O limite", "Nunca faz" | Percentuais de comissão de parceiro escritos | Percentuais removidos ("comissão sobre venda e implementação"); trava do F mantida |
+| A3 | qualificacao, proposta, negociação, pós-venda, posicionamento — "peixe grande" | Valor do contrato completo escrito | Valor removido: "valor definido pelo Denis" |
 | A4 | abordagem-whatsapp, cadencia-outbound, seo-presenca-local | Número comercial completo | Removido ("número comercial da Stein") |
 | A5 | email-marketing — Fontes de verdade, Passo 3, Passo 5 | E-mails e nomes de dois leads com proposta enviada | Removidos; referência às notas do lead no Space |
 | A6 | domain-check — Parte B; geracao-de-leads — Passo 5 | Nome real de confeitaria e de doceria em exemplo | Trocados por descrição genérica / "Doceria Exemplo" |
@@ -40,7 +40,7 @@ abaixo. Mudança de método não foi feita: ficou como proposta (seção 4).
 | M3 | geracao-de-leads Fontes × metricas-revops × síntese 00 | Geração mantém job de 300/dia; a própria auditoria do Muse diz que o gargalo é abordagem (~20/dia, 11.594 em estoque) e recomenda pausar | Pausar/reduzir o job e ajustar o texto da skill |
 | M4 | qualificacao-diagnostico, seção Business Radar | Funil próprio (descoberto → pesquisado → … → ganho/perdido) diferente do funil do Space (Novo → … → Cliente) | Mapear um no outro ou manter só o do Space |
 | M5 | carrossel-com-imagens (seção personagem) × `.agents/skills/agent-content-carousel-studio` (main) | Mesmo método resumido em dois lugares; o AGENTS.md aponta o Studio como fonte | Na carrossel-com-imagens, deixar só o roteamento e apontar o Studio como fonte de verdade |
-| M6 | Repo README (seção Preço) × guardrail desta missão | README da main já publica "R$ 497/mês após 1 mês grátis" como oferta pública decidida em 07/12; a missão diz que o preço não pode ser publicado | Denis decide: tirar do README ou atualizar o guardrail |
+| M6 | Repo README (seção Preço) × guardrail desta missão | README da main já publica um preço de oferta pública (detalhe mantido apenas no relatório privado); o guardrail diz que o preço não pode ser publicado | Denis decide: tirar do README ou atualizar o guardrail |
 | M7 | negociacao/pos-venda (aceite por checkbox + e-mail, "sem assinatura gov.br") × README ("Termo de Piloto assinado") | Linguagem divergente sobre o aceite do piloto | Alinhar o README ao fluxo de checkbox, se esse é o vigente |
 
 ### Baixa
@@ -87,7 +87,7 @@ Fechar ou não essas PRs é decisão do Antônio. Esta auditoria não fecha nem 
 - Se os nomes das ações do Space existem como escritos: elas vivem no Space do Muse, fora do repo e fora do meu alcance.
 - O conteúdo dos relatórios 02–04 da auditoria do Muse: li a síntese (00) e o inventário do GitHub (01). Os demais foram usados só via síntese.
 - Os testes da PR #9 (`tests/test_assemble.py`): não vieram no zip e não foram trazidos.
-- Se o preço do README (M6) foi validado depois de 07/12.
+- Se o preço do README (M6) foi validado após a data de auditoria.
 
 ## 6. Correções feitas (registro completo)
 

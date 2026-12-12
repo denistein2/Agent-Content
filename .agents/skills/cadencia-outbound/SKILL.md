@@ -14,8 +14,8 @@ metadata:
 Prospecção ativa com sequência, não com mensagem solta. Empresa grande faz
 8–14 toques em 2–3 semanas por vários canais; a Stein adapta isso a uma
 pessoa: o Muse prepara, prioriza, escreve, agenda e registra — o Denis
-aprova e envia. O follow-up antigo (3 dias + revisita mensal) vira o fim
-da cadência, não a cadência inteira.
+aprova e envia. O follow-up antigo vira o fim da cadência, não a
+cadência inteira; prazos de follow-up ficam em `.agents/skills/PRECEDENCIA-CADENCIA.md`.
 
 ## O limite da autonomia (não negociável)
 
@@ -44,7 +44,7 @@ da cadência, não a cadência inteira.
   inteira depois — e antes — desse toque.
 - Amostra gratuita: `generateSiteForLead` (só dados registrados; nunca
   inventa horário, cardápio ou preço).
-- Medição da cadência: skill `metricas-revops`.
+- Registro de cada toque: contrato em `.agents/skills/PRECEDENCIA-CADENCIA.md` (seção 2). Quem mede é outra leitura, não esta skill.
 
 Funil da aba Leads: Novo → Comentou → Chamado no PV → Respondeu →
 Em conversa → Demonstração → Proposta → Cliente.
@@ -98,7 +98,7 @@ Regras da sequência:
   spam para a plataforma e para o leitor.
 - Só fato do diagnóstico/lead. Sem preço de FunilMaker (termos com o F sem
   confirmação escrita), sem preço do Agent Content (validação
-  Gabriel/Bruno pendente), sem promessa de piloto/data do ERP (NOT READY),
+  validação comercial pendente), sem promessa de piloto/data do ERP (NOT READY),
   sem depoimento ou garantia inventados.
 
 ## Passo 3 — Fila diária e aprovação
@@ -135,7 +135,7 @@ Regras da sequência:
 
 ## Passo 5 — Medição da cadência
 
-Por toque e por canal, só com dado real registrado (skill `metricas-revops`):
+Por toque e por canal, só com dado real registrado no contrato de registro:
 enviados, respostas, conversas, demos — e em qual toque/canal a resposta
 veio. Campo sem dado é "—", nunca zero inventado. Leitura semanal curta:
 qual ângulo responde, qual canal morre, onde a sequência pode encurtar.

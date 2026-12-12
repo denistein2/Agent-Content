@@ -21,8 +21,8 @@ Denis. Sem dashboard inventado: a fonte é o Space e o que foi registrado.
 - **Só número real.** Métrica que não foi registrada não existe: campo
   vazio mostra "—", nunca zero, nunca estimativa disfarçada de dado.
 - **Registrar antes de medir.** Conversão sem registro de toque, data e
-  motivo é chute. Esta skill primeiro cobra o registro (skills
-  `abordagem-whatsapp` e `cadencia-outbound`), depois calcula.
+  motivo é chute. Esta skill depende só do contrato de registro em
+  `.agents/skills/PRECEDENCIA-CADENCIA.md`; não chama outras skills.
 - **Benchmark é referência, não meta.** Taxas públicas de SMB (abaixo) são
   de funil majoritariamente inbound; lead frio de lista converte menos.
   O número que importa é o da Stein, medido semana a semana.

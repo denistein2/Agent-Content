@@ -114,7 +114,7 @@ pedir.
   prometer pedido ao vivo pela vitrine (demo fictícia até o gate passar),
   nunca prometer piloto, integração, homologação ou data do ERP (NOT READY).
 - **Agent Content**: qualquer nicho com rede social e dor de conteúdo/
-  conversão. Nunca citar preço (pendente de validação Gabriel/Bruno)
+  conversão. Nunca citar preço (pendente de validação comercial)
   nem oferecer vaga de piloto sem o Denis mandar.
 - **FunilMaker CRM**: pequeno negócio com dor de conversa/lead perdido.
   Nunca citar preço, percentual ou condição de parceiro — termos com o dono

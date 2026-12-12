@@ -8,7 +8,7 @@ nunca aqui. O repositório é público.
 Denis; postagem pausada desde 2026-12-10; uma frente por peça; ERP NOT READY
 (sem piloto, integração ou data); vitrine é demo fictícia até o gate passar;
 FunilMaker sem preço nem percentual; Agent Content sem preço até validação
-Gabriel/Bruno; sem automação não oficial de WhatsApp; nunca inventar métrica,
+validação comercial; sem automação não oficial de WhatsApp; nunca inventar métrica,
 depoimento, cliente, preço, prazo ou garantia.
 
 **Runtime:** as skills de marketing/comercial foram escritas para o Muse.

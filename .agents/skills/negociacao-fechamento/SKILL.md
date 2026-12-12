@@ -26,7 +26,7 @@ quem negocia e decide condição é o Denis.
   aqui e te retorno" — e o Denis decide.
 - **FunilMaker CRM:** termos com o dono (F) sem confirmação escrita. Nunca
   citar preço ou percentual, nem "só para fechar hoje".
-- **Agent Content:** preço pendente de validação (Gabriel/Bruno). Nunca citar
+- **Agent Content:** preço pendente de validação comercial. Nunca citar
   valor nem oferecer vaga de piloto sem o Denis mandar. Piloto autorizado:
   10 vagas, 6 meses grátis, aceite por checkbox + confirmação por e-mail
   antes do acesso.

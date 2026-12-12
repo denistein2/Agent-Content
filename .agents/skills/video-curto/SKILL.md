@@ -55,7 +55,7 @@ Fontes boas, nesta ordem:
 Uma frente por vídeo, nunca misturar: ERP/vitrine (food service),
 FunilMaker (pequenos negócios), Agent Content (qualquer nicho), bastidores.
 Sem preço de FunilMaker (termos com o F sem confirmação escrita), sem preço
-do Agent Content (preço pendente de Gabriel/Bruno), sem promessa de piloto
+do Agent Content (preço pendente de validação comercial), sem promessa de piloto
 ou data do ERP (NOT READY; vitrine é demo fictícia até o gate passar).
 
 ## Passo 2 — Roteiro

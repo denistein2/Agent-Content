@@ -86,7 +86,7 @@ real de conversa dele). Gerar lead não é gargalo; abordagem é.
   prometer piloto, integração ou data do ERP (NOT READY).
 - **Agent Content** (qualquer nicho com rede social): conteúdo que vira
   cliente, comentário → PV → CRM. Nunca citar preço (pendente de
-  validação Gabriel/Bruno) nem oferecer vaga de piloto sem o Denis mandar.
+  validação comercial) nem oferecer vaga de piloto sem o Denis mandar.
 - **FunilMaker CRM** (pequenos negócios): nunca citar preço, percentual ou
   condição de parceiro — termos com o F ainda sem confirmação escrita.
 
@@ -137,8 +137,8 @@ Exemplo (vitrine, doceria sem site):
 
 ## Passo 5 — Follow-up e revisita
 
-- Sem resposta em **3 dias**: um follow-up curto, com ângulo novo (não
-  repetir a mesma mensagem). Depois disso, silêncio até a revisita mensal.
+- Follow-up e cadência não são definidos aqui. Prazos e precedência estão em
+  `.agents/skills/PRECEDENCIA-CADENCIA.md`; esta skill cuida só do toque 0.
 - "Não" suave ("agora não", "no momento"): tabela de revisita, cadência
   **mensal**, cada toque com valor novo — de preferência a amostra gratuita
   personalizada (mini landing ou carrossel) + vídeo curto nomeando o negócio,

@@ -27,7 +27,7 @@ rascunhado, faltava o playbook.
   confirmado com o F**, dono do produto. Nunca apresentar esse plano a
   parceiro como condição vigente sem confirmação escrita do F e ordem do
   Denis. Idem preço de implementação/mensalidade.
-- **Agent Content:** preço pendente de validação Gabriel/Bruno;
+- **Agent Content:** preço pendente de validação comercial;
   comissão sobre preço não validado não se promete.
 - **ERP Food Control:** NOT READY — parceiro nunca indica prometendo
   piloto, integração ou data. Vitrine é demo fictícia até o gate passar.

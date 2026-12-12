@@ -68,7 +68,7 @@ Responder antes de montar qualquer coisa, com honestidade:
   pela vitrine (demo fictícia até o gate passar) nem piloto/data do ERP
   (NOT READY).
 - **Agent Content** (qualquer nicho com rede social): conteúdo que vira
-  cliente. Nunca citar o preço (pendente de validação Gabriel/Bruno)
+  cliente. Nunca citar o preço (pendente de validação comercial)
   nem oferecer vaga de piloto em anúncio.
 - **FunilMaker CRM** (pequenos negócios): nunca citar preço, percentual ou
   condição — termos com o dono (F) sem confirmação escrita.

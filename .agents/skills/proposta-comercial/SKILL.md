@@ -26,7 +26,7 @@ outras frentes como caminho futuro, sem preço e sem misturar ofertas.
   com o Denis — nunca estimado, nunca "a partir de" inventado.
 - **FunilMaker CRM:** termos com o dono (F) ainda sem confirmação escrita.
   Nunca citar preço, percentual ou condição de parceiro em proposta.
-- **Agent Content:** preço pendente de validação (Gabriel/Bruno). Nunca citar
+- **Agent Content:** preço pendente de validação comercial. Nunca citar
   valor nem oferecer vaga de piloto sem o Denis mandar. Piloto, quando ele
   autorizar: 10 vagas, 6 meses grátis, aceite por checkbox + confirmação por
   e-mail antes do acesso.

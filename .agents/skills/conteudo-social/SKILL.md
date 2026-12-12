@@ -54,7 +54,7 @@ Tom: "tu", direto, sem clichê de coach, sem cara de robô.
 - **FunilMaker CRM** (pequenos negócios): nunca citar preço ou percentual —
   termos com o dono (F) sem confirmação escrita.
 - **Agent Content** (qualquer nicho): nunca citar o preço (pendente de
-  validação Gabriel/Bruno) nem oferecer vaga de piloto sem o Denis mandar.
+  validação comercial) nem oferecer vaga de piloto sem o Denis mandar.
 - **Bastidores/pessoal**: história real do Denis; texto que depende da
   experiência dele leva ✋ e só vira Pronto com o "Confirmado por mim" dele.
 

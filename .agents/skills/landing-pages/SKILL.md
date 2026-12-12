@@ -59,7 +59,7 @@ para desenhar:
    (ex.: "falar com o Denis"), nunca competindo com o principal.
 5. **Preço:** só preço confirmado pelo Denis para aquela oferta. FunilMaker
    sem preço nem percentual (termos com o F sem confirmação escrita);
-   Agent Content sem preço (pendente de Gabriel/Bruno) e sem prometer
+   Agent Content sem preço (pendente de validação comercial) e sem prometer
    vaga de piloto fora do fluxo aprovado; ERP sem piloto, integração ou
    data (NOT READY; vitrine é demo fictícia até o gate passar — rotular
    como demonstração, nunca como loja recebendo pedido real).

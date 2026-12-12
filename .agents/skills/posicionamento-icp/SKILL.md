@@ -22,7 +22,7 @@ lead. O benchmark de 2026-12-12 foi direto: o volume veio antes do ICP
 - **ICP é hipótese, não verdade.** Cada ICP abaixo nasce de observação e diagnóstico público; só vira fato depois de conversa real registrada. Revisar com dado de abordagem, nunca com opinião.
 - **Frentes separadas.** Uma frente por mensagem, por proposta, por página. Posicionamento misturado ("sistema completo para tudo") não posiciona nada.
 - **Prova só real.** Onde não há cliente, número ou depoimento, a skill diz "não há prova ainda" e define como gerar a primeira — nunca inventa.
-- **Preço fora do posicionamento enquanto não confirmado.** FunilMaker: termos com o F sem confirmação escrita (nunca preço/percentual). Agent Content: preço pendente de validação Gabriel/Bruno. ERP Food Control: NOT READY — sem piloto, integração ou data. Vitrine: demo fictícia até o gate passar, nunca vender pedido ao vivo por ela.
+- **Preço fora do posicionamento enquanto não confirmado.** FunilMaker: termos com o F sem confirmação escrita (nunca preço/percentual). Agent Content: preço pendente de validação comercial. ERP Food Control: NOT READY — sem piloto, integração ou data. Vitrine: demo fictícia até o gate passar, nunca vender pedido ao vivo por ela.
 - **Loophoto fora.** Conceito em incubação, sem posicionamento comercial, sem ICP de venda, sem promessa de lançamento.
 
 ## Fontes de verdade
@@ -84,7 +84,7 @@ Para cada frente, manter estes campos atualizados:
 - **Proposta de valor:** "Para quem posta e não vira cliente, o Agent Content filtra o que vale postar (distribuição × cliente) e organiza o caminho comentário → PV → CRM."
 - **Prova hoje:** uso próprio do Denis com números reais registrados no Space (campeões por tier, era natural × planejada); pilotos em andamento sem resultado citável ainda (nomes só no CRM privado). Nunca inventar métrica de cliente. Como gerar prova: piloto com antes/depois medido e autorização.
 - **Anti-ICP:** quem quer só agendamento automático sem estratégia, quem espera viral garantido, perfil sem oferta vendável atrás do conteúdo.
-- **Trava comercial:** preço e vaga de piloto só com validação Gabriel/Bruno e ordem do Denis.
+- **Trava comercial:** preço e vaga de piloto só com validação comercial e ordem do Denis.
 
 ## Frente 4 — Stein Service Desk (suporte)
 

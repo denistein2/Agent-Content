@@ -72,7 +72,7 @@ Regras do chute:
   frentes, se entrarem, vão como "outras frentes" sem preço. Nunca prometer
   pedido ao vivo pela vitrine nem piloto/data do ERP (NOT READY).
 - **Agent Content**: nunca citar o preço (pendente de validação
-  Gabriel/Bruno) nem oferecer vaga de piloto sem o Denis mandar.
+  validação comercial) nem oferecer vaga de piloto sem o Denis mandar.
 - **FunilMaker CRM**: nunca citar preço, percentual ou condição — termos
   com o dono (F) sem confirmação escrita.
 
@@ -111,8 +111,8 @@ Regras do chute:
 
 ## Passo 5 — Follow-up
 
-- Cadência espaçada: primeiro follow-up em **4–7 dias**, depois no máximo
-  mensal. E-mail não é WhatsApp; insistência rápida vira spam.
+- Prazos de follow-up não são definidos aqui: lead frio segue `cadencia-outbound`;
+  proposta enviada segue `proposta-comercial` (ver `.agents/skills/PRECEDENCIA-CADENCIA.md`). E-mail não é WhatsApp; insistência rápida vira spam.
 - Cada follow-up traz **ângulo novo**: uma observação nova do negócio, a
   amostra gratuita personalizada pronta, um caso real (só se existir e
   puder ser citado), ou a pergunta direta de encerramento ("fecho o
