@@ -34,11 +34,9 @@ post → comentário com palavra-chave → chamada no PV (direct)
 
 ## Preço (decisão comercial — confirmar antes de anunciar)
 
-- Oferta pública decidida em 07/12/2026: **R$ 497/mês após 1 mês grátis**,
-  cartão em arquivo, cobrança automática.
-- **Pendente de confirmação:** se a cobrança cai no dia 30 (1 mês grátis
-  efetivo) ou no dia 60 (2 meses grátis efetivos); e validação comercial com
-  Gabriel (PO) e Bruno (VR) antes de liberar.
+- **Preço da oferta pública: não definido neste repositório.** Os valores e as
+  condições de cobrança ficam em documento privado, fora do repo, até decisão do Denis.
+- **Pendente:** validação comercial antes de qualquer anúncio.
 - **10 pilotos:** 6 meses grátis, com Termo de Piloto assinado.
 - **Perfis personalizados / agências:** sob consulta, cada perfil tem o seu preço.
 
