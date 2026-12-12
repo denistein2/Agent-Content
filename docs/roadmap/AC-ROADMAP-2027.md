@@ -170,8 +170,8 @@ publicar continua sendo copiar e colar.
    inclusive o agente de atendimento (ver D1).
 
 **Papéis (proposta, confirmar com o time):** Denis no produto, conteúdo e
-vendas; Gabriel como PO (backlog e critérios de aceite); Antonio no
-desenvolvimento da automação e das integrações; Bruno no comercial e no ERP.
+vendas; um PO (backlog e critérios de aceite); um dev sênior na automação e nas
+integrações; um perfil comercial com vivência em ERP.
 O gargalo provável é horas de desenvolvimento por semana: fechar horas fixas
 antes de abril.
 
