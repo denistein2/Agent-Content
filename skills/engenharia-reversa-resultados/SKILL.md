@@ -1,7 +1,7 @@
 ---
 name: engenharia-reversa-resultados
 description: Decompor resultados editoriais e metas comerciais em hipóteses, funis, evidências e experimentos verificáveis antes de escalar conteúdo ou construir produtos.
-version: 0.1.0
+version: 0.1.1
 status: candidate
 ---
 # Engenharia Reversa de Resultados (ERR)
@@ -27,6 +27,9 @@ Objetivo, período, unidade de resultado (receita bruta/líquida, venda, lead ou
 
 ## Modo C — PLG
 Medir cadastro → ativação → tráfego → intenção → venda → recorrência → conversão paga. Gratuidade com prazo e preço posterior informado; lembretes, exportação e cancelamento. Autoatendimento não elimina canal de incidentes. Não abrir novo lote sem custo, capacidade e isolamento verificados. Não prometer crescimento.
+
+## Teste candidato — método atual × peça de conversão
+Candidato desde 2026-12-15, não executado. Comparar o método atual com a "Peça de conversão" descrita em `conteudo-social`, mudando uma variável por vez (de preferência o tratamento explícito da objeção). Plano, métricas, janelas e critério de decisão em `docs/operacao/PROPOSTA-AC-VENDA-INTEGRATION-001.md`. Não altera níveis de campeão, denominadores, cadência nem o termômetro. Sem coleta real o status é NÃO VERIFICADO; publicar os pares depende do fim da pausa e de aprovação do Denis peça a peça.
 
 ## Saída obrigatória
 Identificador/data/objetivo/fonte; fatos/hipóteses/lacunas; engenharia reversa quantitativa e premissas; ICP/oferta/canal; benchmark e rascunhos; experimento e métricas; gargalo, próximo passo, responsável proposto, gate, riscos; handoff com feito/não feito e decisão seguinte.
