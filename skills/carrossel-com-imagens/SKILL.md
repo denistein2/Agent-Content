@@ -5,7 +5,7 @@ argument-hint: "[tema do carrossel] [quantidade de slides]"
 license: MIT
 metadata:
   author: Stein Technology
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Carrossel com Imagens
@@ -85,6 +85,64 @@ Se a busca não achar foto boa para um slide, ou o download falhar:
 3. Diz ao Denis, com estas palavras: **"Denis, preciso que o Gemini gere
    as imagens do carrossel X"** — e entrega o `.md` para ele mandar ao
    Gemini Pro / Nano Banana.
+
+## Roteamento de formato — foto real × personagem ilustrado × animado
+
+Mesclado em 2026-12-12 de `agent-content-carousel-studio` (main do repo
+denistein2/Agent-Content) e `animated-gif-carousel` (PR #9 do mesmo repo).
+São três formatos, não três skills concorrentes — escolher um por peça:
+
+- **Foto real** (método acima): prova, bastidor, produto, pessoa real do Denis.
+  Padrão quando existe foto usável e a peça pede verdade observável.
+- **Personagem ilustrado recorrente** (Carousel Studio): história visual única
+  com mascote/personagem fixo, narrativa comparativa erro × acerto. Usar quando
+  a continuidade do personagem é o ativo (série, fábula, comparativo).
+- **Animado** (seção abaixo): elementos internos se movem — preferência
+  registrada do Denis. Usar quando o movimento carrega a ideia; nunca slideshow
+  de slides estáticos disfarçado de animação.
+
+### Personagem ilustrado — ponteiro para o método canônico
+
+O método de personagem (manifesto, âncoras, bloqueios de identidade e quality
+gate G0–G6) vive só em `.agents/skills/agent-content-carousel-studio/SKILL.md`,
+que é a fonte canônica do carrossel. Esta skill não repete esse método: quando o
+formato for personagem ilustrado, siga o studio e use esta skill só para a
+montagem e a entrega.
+
+## Carrossel animado — movimento interno (GIF/MP4)
+
+Mesclado da PR #9 (`animated-gif-carousel`, draft). Padrão: 4 cards
+(gancho → conceito → aplicação → CTA), 4:5, 1080×1350, loop de 3–5 s por card.
+
+1. **Manifesto por card:** copy exata, objetos animados, áreas estáticas,
+   movimento, duração, dimensões. Aprovar o primeiro frame como referência.
+2. **Render:** preferir animação por camadas (SVG/CSS/Remotion ou equivalente)
+   para tipografia e fundo ficarem imóveis. Alternativa: spritesheet 3×3
+   (9 células iguais, sem separadores/margem/numeração, uma folha por card) —
+   texto, posição e composição rigorosamente iguais entre células; animar
+   olhos, mãos, LEDs, órbita, gráficos, cursor. Nunca animar o slide inteiro
+   nem entregar spritesheet como GIF. Sem ferramenta de geração/edição:
+   entregar storyboard e marcar BLOCKED, nunca simular render.
+3. **Montagem:** `scripts/assemble.py` desta skill (trazido da PR #9) converte
+   spritesheet validada em GIF em loop + MP4:
+   `python3 scripts/assemble.py sheet.png output/01 --rows 3 --cols 3 --ms 400`
+   (requer Pillow; MP4 requer ffmpeg/libx264; `--gif-only` dispensa o MP4).
+   O script rejeita grade que não divide exato e sequência estática, e
+   conserva a resolução da célula — upscale não é HD nativo. Loop contínuo,
+   sem flash nem corte abrupto; 12–24 fps na animação, MP4 a 30 fps.
+4. **QA:** abrir e reproduzir cada GIF/MP4; conferir quantidade, proporção,
+   resolução, movimento real, texto estável, continuidade, legibilidade no
+   celular, ordem e CTA. Drift visual evidente ou texto errado reprova.
+   Gates: G0 fatos/copy · G1 design/manifesto · G2 artefato real com playback
+   confirmado · G3 qualidade/consistência · G4 aprovação humana explícita.
+   Status PASS/FAIL/BLOCKED/NOT_VERIFIED — sem evidência, não declarar PASS.
+5. **Pacote e publicação:** pasta por dia/campanha, arquivos numerados, GIF e
+   MP4 por card, poster PNG opcional, roteiro, legenda, manifest e QA; ZIP.
+   Verificar requisitos atuais da plataforma (GIF nem sempre é suportado no
+   upload — usar MP4 por card); publicação só humana, após aprovação do Denis,
+   registrando link real, data e métricas observadas sem atribuir causalidade
+   sem teste. Mockup que possa ser confundido com produto real vai rotulado
+   como ilustrativo.
 
 ## Regras
 
