@@ -3,6 +3,21 @@
 Regra: toda atualização tem data, descrição do que mudou e o que foi mexido.
 Registro oficial a partir de 07/12/2026.
 
+## 15/12/2026
+
+- **Peça de conversão (AC-VENDA-INTEGRATION-001)**, só skills e docs:
+  `conteudo-social` 1.2.0 ganha a ficha opcional da peça de conversão (dor,
+  objeção, evidência, oferta, CTA único) e um exemplo sintético;
+  `agent-content-carousel-studio` 1.1.0 ganha função por card, quantidade
+  livre, checagem de glifo e regressões R13–R17; `carrossel-com-imagens` 1.1.1
+  ganha a tabela de proporção por modo; `qualificacao-diagnostico` 1.2.0 ganha
+  a triagem de comentário/DM inbound; `metricas-revops` 1.0.1 e
+  `engenharia-reversa-resultados` 0.1.1 ganham as regras de atribuição e o
+  teste candidato. Índice alinhado à `PRECEDENCIA-CADENCIA.md`. Proposta e
+  experimento em `docs/operacao/PROPOSTA-AC-VENDA-INTEGRATION-001.md`.
+  Testes em `tests/skills/`. Avaliador (`analisador.md`) sem mudança; nada
+  publicado.
+
 ## 09/12/2026
 
 - **Roadmap 2027 dos 7 pilares** (`docs/roadmap/AC-ROADMAP-2027.md`): meta de
