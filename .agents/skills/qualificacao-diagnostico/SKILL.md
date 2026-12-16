@@ -5,8 +5,9 @@ argument-hint: "[lead ou lote] [frente: vitrine|agent-content|funilmaker]"
 license: MIT
 metadata:
   author: Stein Technology
-  version: "1.1.0"
+  version: "1.2.0"
   created: "2026-12-12"
+  updated: "2026-12-15"
 ---
 
 # Qualificação e Diagnóstico de Leads — Stein Technology
@@ -171,6 +172,42 @@ complementando o diagnóstico de Oportunidades do Space.
 - **Handoff honesto:** separar fatos, hipóteses, métricas, pendências e próxima
   ação; registrar resultado real no ambiente privado e não alegar sucesso sem
   evidência. Fonte indisponível = "não verificado", nunca dado fabricado.
+
+## Comentário e DM inbound — triagem antes de qualquer resposta
+
+Acrescentado em 2026-12-15 (AC-VENDA-INTEGRATION-001). Vale para quem chega
+por conteúdo: comentou a palavra-chave, respondeu um post ou mandou DM.
+Comentar a palavra-chave não é intenção de compra; é um sinal a interpretar
+na conversa. Sem enum ou campo novo: a classe vai em texto na nota do lead.
+
+| Classe (nota do lead) | Quando | O que preparar para aprovação |
+|---|---|---|
+| intenção desconhecida | só a palavra-chave, sem contexto | Uma pergunta útil sobre a dor do post. Nada de oferta. |
+| pediu material | pediu o que o post prometeu | Entregar só se o material existe e o Denis autorizou; se não existe, dizer com honestidade e fazer a pergunta útil. |
+| dúvida | pergunta sobre o tema | Responder a dúvida; sem pitch. |
+| dor confirmada | a própria pessoa descreveu a dor na loja dela | Seguir passos 2–5 desta skill; diagnóstico só se houver aderência e resposta. |
+| par ou parceiro | vendedor, agência, tecnologia (tier D) | Não é lead frio; nota de parceiro potencial. |
+| opt-out | pediu para parar, bloqueou ou "não" duro | Nenhum contato, em canal nenhum; registrar na hora. |
+
+Regras do handoff:
+
+- Estágio só avança com evidência: comentou = **Comentou**; DM enviada e
+  aprovada = **Chamado no PV**; resposta = **Respondeu**. Salvamento,
+  compartilhamento ou curtida não movem ninguém no funil.
+- Primeiro contato: cumprir o prometido quando autorizado, uma pergunta útil e
+  parar. Diagnóstico só é sugerido se a dor apareceu e a pessoa respondeu.
+  Oferta de ajuste ou diagnóstico gratuito só com autorização expressa do Denis.
+- Quem está em conversa não entra em sequência automática; quem pediu material
+  e não respondeu não ganha sequência nova. Prazos, prioridade e parada seguem
+  `.agents/skills/PRECEDENCIA-CADENCIA.md`.
+- Canal real antes de prometer DM: Threads não tem DM por API (resposta pública
+  e DM manual); Instagram tem a resposta privada oficial. Nenhuma integração
+  Meta é ativada por esta skill.
+- Registrar origem (post e data), classe, evidência e data só no CRM privado,
+  sem duplicar lead já existente. Nada disso vai para o Git.
+- O mapa entre o funil do Space e os estados do Business Radar continua
+  decisão pendente do Denis (auditoria de 12/12, item M4); esta triagem usa só
+  os estágios do Space.
 
 ## Regras duras
 

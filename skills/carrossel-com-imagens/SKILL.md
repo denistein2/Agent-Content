@@ -5,7 +5,8 @@ argument-hint: "[tema do carrossel] [quantidade de slides]"
 license: MIT
 metadata:
   author: Stein Technology
-  version: "1.1.0"
+  version: "1.1.1"
+  updated: "2026-12-15"
 ---
 
 # Carrossel com Imagens
@@ -53,8 +54,10 @@ Usa o image-search (ver `/opt/muse/skills/image-search/SKILL.md`):
   que o quadrado 1080x1080.
 - **Layout:** foto na metade superior com gradiente escuro na base +
   painel escuro Stein embaixo com o texto.
-- **Tokens:** fundo `#0B0D12`, azul `#1F5EFF`, texto branco, `@deniss.tech`,
-  numeração `01 / 07`, bolinhas de progresso.
+- **Tokens:** fundo `#0B0D12`, azul `#1F5EFF`, texto branco, handle do
+  perfil de destino aprovado no manifesto (perfil ativo conforme
+  conteudo-social; @deniss.tech está estacionado), numeração `01 / 07`,
+  bolinhas de progresso. Numeração e bolinhas valem só neste modo foto.
 - **Legibilidade acima de tudo:** o texto fica no painel escuro, nunca
   direto sobre área clara da foto. Se a foto for clara, usa overlay escuro.
 - Salva em **pasta nova v2** (`carrossel-<tema>-v2/`), com
@@ -100,6 +103,22 @@ São três formatos, não três skills concorrentes — escolher um por peça:
 - **Animado** (seção abaixo): elementos internos se movem — preferência
   registrada do Denis. Usar quando o movimento carrega a ideia; nunca slideshow
   de slides estáticos disfarçado de animação.
+
+Não existe quarto formato obrigatório de "só texto": um carrossel textual
+(cards com título e frases, sem foto nem personagem) só entra se o manifesto
+aprovado pedir, e mesmo assim segue as checagens de legibilidade e glifos.
+
+### Proporção e rodapé por modo (o manifesto aprovado manda)
+
+| Modo | Proporção padrão | Rodapé / numeração |
+|---|---|---|
+| Foto real (esta skill) | 4:5, 1080×1350 | numeração e bolinhas do padrão Stein |
+| Personagem ilustrado (Carousel Studio) | 1:1, 1080×1080, ou o que o manifesto pedir | proibido guia, contador ou texto de produção |
+| Animado (seção abaixo) | 4:5, 1080×1350 | conforme manifesto do card |
+
+Um benchmark externo em 3:4 (1080×1440) não muda nenhum padrão: só vale se o
+manifesto da peça pedir. Peça de conversão segue o CTA único da seção "Peça de
+conversão" de conteudo-social em todos os modos.
 
 ### Personagem ilustrado — ponteiro para o método canônico
 
