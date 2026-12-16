@@ -7,12 +7,16 @@ metadata:
 ---
 # Diagnóstico de montagem
 
+## Preparar as fontes
+
 1. Recupere o objetivo, o canal, o roteiro aprovado e a identidade do produto. Separe o anexo com problema, a montagem anterior e os brutos autorizados. Mantenha-os somente para leitura. Na falta de fontes, indique o que ainda é recuperável.
 2. Use Python 3.10+, FFmpeg, ffprobe, NumPy e SciPy. Na raiz do repositório, substitua os caminhos pelos arquivos de trabalho. O relatório usa índices de entrada, na ordem do comando. O arquivo de saída deve ser novo.
 
 ```bash
 python3 .agents/skills/agent-content-video-diagnostico/scripts/mapear.py anexo.mp4 tomada-a.mp4 tomada-b.mp4 > mapa.json
 ```
+
+## Interpretar o diagnóstico
 
 3. Confira duração, dimensões, cadência, áudio e hashes. Diferencie ausência de faixa, faixa silenciosa, som baixo e voz cortada. Para testar silêncio use `ffmpeg -hide_banner -i anexo.mp4 -vn -af volumedetect -f null -`. Escute também os originais. Não atribua a falha a um gerador sem evidência.
 4. Leia os intervalos visuais [início, fim) em segundos. O script reamostra em uma grade comum, compara luminosidade em 32 × 18 e procura sequências com deslocamento temporal constante. Um prefixo comum pode dar lugar a finais distintos. Repetições do mesmo intervalo de origem em pontos separados indicam possíveis duplicatas. Cenas estáticas, telas pretas, marcas, recortes e mudanças de velocidade podem enganar a análise. Para fontes de baixa cadência, ajuste `--fps`. A comparação é entre arquivos distintos. Sem um segundo arquivo, use o inventário e revise a linha do tempo manualmente.

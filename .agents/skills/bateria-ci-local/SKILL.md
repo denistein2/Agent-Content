@@ -7,6 +7,8 @@ description: Validar localmente antes de consumir minutos do CI oficial, com evi
 
 Candidato v0.1. Diretriz transversal de Denis em 14/12/2026; a Factory mantém a metodologia compartilhada, este overlay aplica ao projeto. Não concede autorização, não altera gates locais.
 
+## Procedimento de validação
+
 1. Leia instruções, workflows, scripts e contratos no SHA observado; identifique jobs, dependências e critérios de aceite. Não invente ferramentas, testes ou equivalência.
 2. Use worktree descartável em HEAD verificado, ambiente sem credenciais, usuário comum, dependências fixadas, portas livres e dados sintéticos. Inspecione código e lifecycle antes de executar. Sem sudo, banco compartilhado, .env real, instalação não autorizada, publicação ou rede externa não autorizada.
 3. Antes de push/CI, rode testes aplicáveis em sequência, com RED/GREEN e negativos; falha em pré-requisito bloqueia dependentes. PostgreSQL nativo ou Chrome instalado são opções se compatíveis, nunca requisitos universais. Registre skips e repita suítes flaky em ambiente novo. Draft de evidência de falha continua permitido.
