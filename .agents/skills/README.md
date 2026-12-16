@@ -43,6 +43,7 @@ Auditoria de entrada: `docs/auditorias/AUDITORIA-SKILLS-MARKETING-COMERCIAL-2026
 | `../../skills/carrossel-com-imagens` | todas | Carrossel: foto real × personagem × animado (GIF/MP4) | conteudo-social, agent-content-carousel-studio |
 | `agent-content-carousel-studio` | Agent Content | Carrossel com personagem recorrente (fonte do método) | — |
 | `video-curto` | todas | Roteiro e geração de Reels/Shorts com verificação de frames | conteudo-social |
+| `distribuicao-organica` | Agent Content | Estudar referências e comparar fotos com ilustrações em pares de carrosséis | engenharia-reversa-resultados, conteudo-social, agent-content-carousel-studio, carrossel-com-imagens, metricas-revops |
 | `edicao-video` | todas + Loophoto (incubação) | Cortar, juntar, reenquadrar, legendar, tratar áudio | video-curto |
 | `landing-pages` | uma por página | Bio, página de pilotos, vitrine demo, amostra de lead | posicionamento-icp |
 | `trafego-pago` | uma por campanha | Só quando o orgânico já provou; teto combinado antes | landing-pages, abordagem-whatsapp |

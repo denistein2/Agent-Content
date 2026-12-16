@@ -7,11 +7,15 @@ metadata:
 ---
 # Revisão audiovisual
 
+## Executar a verificação
+
 Rode sobre a exportação final. Informe cortes reais em segundos, duração prevista e o perfil acordado. Requer Python 3.10+, FFmpeg e ffprobe. O diretório de evidências deve ser novo.
 
 ```bash
 python3 .agents/skills/agent-content-video-revisao/scripts/verificar.py final.mp4 qa-v2 --duration 58 --size 1280x720 --fps 24 --cuts 3.625 22.0833 25.4167 31.1667 --subs
 ```
+
+## Revisar as evidências
 
 - **Medição**. O comando verifica decodificação integral, formato, áudio AAC, duração A/V, nível integrado, pico verdadeiro e opcionalmente legenda interna. O perfil padrão espera um MP4 falado. Use `--silent` apenas se o pedido admitir vídeo sem som. Preto, silêncio, loudness fora do alvo e picos suspeitos exigem inspeção. Saída 2 indica falha de perfil. Saída 0 ainda exige revisão editorial.
 - **Imagem**. Examine os PNGs anterior, atual e posterior de cada corte. Verifique o plano em movimento, o primeiro quadro, o meio e o último. Confira que não há retornos involuntários, cortes no rosto, máscaras, mãos, botões ou textos. Amplie interfaces e confira nomes e marca. Teste em tela pequena e ative e desative as legendas. Se houver cadência variável, confirme a transição pelo timestamp real.
