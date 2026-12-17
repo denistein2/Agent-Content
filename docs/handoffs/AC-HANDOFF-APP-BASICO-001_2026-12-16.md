@@ -2,8 +2,8 @@
 
 - **Branch:** `fix/ac-app-basico-001`
 - **SHA base:** `7f01144` (`main`, merge da PR #26)
-- **SHA de código validado (A1–A5):** `e4b5d45`
-- **Voltas do loop:** 2 voltas (1ª volta: implementação + bateria 1–4 + tentativa de item 5 travada no sandbox; 2ª volta: ajuste de timeout/skip em `tests/db/test_migrations.py`, limpeza de temporários do Postgres e reexecução dos itens 1–4)
+- **SHA de código validado (A1–A5):** `e4b5d45` (com atualização posterior em `tests/db/test_migrations.py` e neste relatório)
+- **Voltas do loop:** 3 voltas (1ª volta: implementação + bateria 1–4 + tentativa de item 5 travada no sandbox; 2ª volta: timeout de 60s e limpeza de temporários do Postgres; 3ª volta: `GRANT ALL ON TABLE auth.users` no stub `auth`, falha explícita quando Postgres existe mas não inicia/conecta, e `AC_SKIP_DB_TESTS=1` para skip intencional)
 - **PR B (`fix/ac-acesso-banco-001`):** não iniciada por instrução explícita do Denis para parar após abrir a PR A em draft.
 
 ## O que mudou (arquivo → por quê)
@@ -13,7 +13,7 @@
 - `AGENTS.md` (A3): remove apenas as duas linhas soltas de sobra de merge (`docs/local-quality-gate-20261214` e ` main`).
 - `README.md` (A4): atualiza a seção Status com o app v1 em `site/app/` (8 telas funcionando e restante "em breve"), separa em Stack o que existe hoje da arquitetura-alvo (Next.js marcado como alvo, não decidido) e atualiza a Estrutura de pastas para a árvore real, preservando Preço, Regras invioláveis e Limites honestos.
 - `CHANGELOG.md` (A5): adiciona entrada `## 16/12/2026` no topo resumindo A1–A4.
-- `tests/db/test_migrations.py` (item 5, sem credenciais): suíte descartável para PostgreSQL local com timeout de 60s e `unittest.SkipTest` quando o banco local não consegue abrir porta/conectar.
+- `tests/db/test_migrations.py` (item 5, sem credenciais): suíte descartável para PostgreSQL local com timeout de 60s, `GRANT ALL ON TABLE auth.users TO anon, authenticated, service_role`, `SkipTest` apenas quando PostgreSQL não existe na máquina ou quando `AC_SKIP_DB_TESTS=1` está ativo, e falha explícita (sem mascarar como skip) quando o PostgreSQL existe mas não inicia/conecta.
 - `docs/handoffs/AC-HANDOFF-APP-BASICO-001_2026-12-16.md`: este relatório.
 
 ## Bateria (PR A)
@@ -24,7 +24,7 @@
 | 2. Quality gate do repo | `python -I scripts/quality_gate.py --root .` | 0 | `PASS_LOCAL` | 0.99s |
 | 3. Testes do carrossel | `python -I -m unittest discover -s skills/carrossel-com-imagens/tests -v` | 1 | `BLOCKED` | 0.33s |
 | 4. Checagens da missão | Verificação Python equivalente a `! grep` (`?? 0` em `app.js`, sobras em `AGENTS.md`, `Nenhum código de aplicativo` em `README.md`) | 0 | `PASS_LOCAL` | 0.09s |
-| 5. Banco local descartável | `python -I -m unittest discover -s tests/db -v` (executado com skip automático; execução completa com porta bloqueada) | 0 (skip) | `NOT_RUN` | 4.99s |
+| 5. Banco local descartável | Sem `AC_SKIP_DB_TESTS=1`: `python -I -B -m unittest discover -s tests/db -v` (falha porque Postgres existe e o sandbox bloqueia bind de socket). Com `AC_SKIP_DB_TESTS=1`: `OK (skipped=1)` (`Pulado intencionalmente via AC_SKIP_DB_TESTS=1`) | 1 (sem flag) / 0 (skip com `AC_SKIP_DB_TESTS=1`) | `NOT_RUN` | 4.45s / 0.18s |
 | 6. Olho no navegador | Não executado (escopo reduzido para itens 1–4 + fechar PR A em draft) | — | `NOT_RUN` | — |
 
 Checagens complementares locais (fora dos itens numerados):
@@ -34,14 +34,14 @@ Checagens complementares locais (fora dos itens numerados):
 ## Decisões que tomei (e por quê)
 
 - Conferi todas as colunas de `insight_days` e `insight_posts` em `001_initial_schema.sql` e `002_spec_gaps.sql`: apenas `views`, `likes`, `replies` (`insight_days`) e `views`, `likes`, `comments`, `reposts` (`insight_posts`) tinham `NOT NULL DEFAULT 0`. As colunas adicionadas na `002` (`accounts_reached`, `link_clicks`, `shares`, `quotes`) e `followers`/`bio_link_taps` já aceitam `NULL`.
-- Mantive `tests/db/test_migrations.py` com timeout de 60s (`initdb`, `pg_ctl -w -t 15`, `psql`) e `unittest.SkipTest` automático caso o Postgres não consiga iniciar ou conectar, evitando travamentos em ambientes sem Postgres ou sem permissão de porta.
+- Mantive `tests/db/test_migrations.py` com timeout de 60s (`initdb`, `pg_ctl -w -t 15`, `psql`), `GRANT ALL ON TABLE auth.users` no stub `auth`, e `unittest.SkipTest` restrito a dois casos: ausência de PostgreSQL na máquina ou `AC_SKIP_DB_TESTS=1` ligado. Quando o PostgreSQL existe e falha ao iniciar/conectar, o teste falha explicitamente com o log do servidor (teste pulado nunca conta como `PASS`).
 - Não instalei `Pillow` nem `ffmpeg` localmente por respeito à regra de não fazer instalação não autorizada na bateria local (`bateria-ci-local`).
 - Deixei o arquivo `AC-APP-BASICO-001_Missao-Loop.md` fora do Git (untracked), sem alteração nem commit, para não sujar o escopo da PR.
 
 ## O que ficou BLOCKED / NOT_RUN (e o que destrava)
 
 - **Item 3 (`skills/carrossel-com-imagens/tests`):** `BLOCKED` localmente por ausência do pacote `Pillow` (`ModuleNotFoundError: No module named 'PIL'`) e do binário `ffmpeg` no ambiente Python 3.14 Windows. **O que destrava:** rodar no CI oficial do GitHub Actions (`.github/workflows/quality-gate.yml` instala `ffmpeg` e `pillow`) ou autorizar instalação local de `pillow`.
-- **Item 5 (`tests/db/test_migrations.py`):** `NOT_RUN` (o teste rodou em 4.99s e pulou com `OK (skipped=1)` porque o sandbox não permite que o PostgreSQL local abra porta TCP `127.0.0.1` e a tentativa fora do sandbox travou na execução anterior). A sintaxe SQL da `003` foi validada offline via `pglast`, mas o comportamento runtime (RED/GREEN de `003`, `guard_role`, `guard_pilot_limit`) **não foi executado** contra um servidor Postgres real. **O que destrava:** rodar `python -I -m unittest discover -s tests/db -v` em terminal local com PostgreSQL fora do sandbox ou no Supabase de staging/dev.
+- **Item 5 (`tests/db/test_migrations.py`):** `NOT_RUN` (nunca `PASS`). Sem `AC_SKIP_DB_TESTS=1`, o teste detectou o PostgreSQL 18.4 local e falhou em 4.45s (`exit=1`) porque o sandbox bloqueou o bind do socket (`could not bind Unix address .../.s.PGSQL.*: Permission denied`). Nesse ambiente bloqueado, foi executado com `AC_SKIP_DB_TESTS=1` (0.18s, `OK (skipped=1)` — `Pulado intencionalmente via AC_SKIP_DB_TESTS=1`). A sintaxe SQL da `003` e do `AUTH_STUB_SQL` foi validada offline via `pglast`, mas a execução runtime contra PostgreSQL **não** ocorreu. **O que destrava:** rodar `python -I -B -m unittest discover -s tests/db -v` (sem `AC_SKIP_DB_TESTS=1`) em terminal local com PostgreSQL fora do sandbox ou no Supabase de staging/dev.
 - **Item 6 (navegador isolado):** `NOT_RUN` por encerramento antecipado após itens 1–4. **O que destrava:** servir `site/` com `python -m http.server` e abrir `/app/` no navegador verificando o console.
 - **PR B (`fix/ac-acesso-banco-001`):** `NOT_RUN` conforme instrução de parar após a PR A em draft.
 

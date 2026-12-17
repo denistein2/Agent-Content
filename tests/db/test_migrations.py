@@ -136,6 +136,7 @@ CREATE FUNCTION auth.role() RETURNS text LANGUAGE sql STABLE AS $$
 $$;
 
 GRANT USAGE ON SCHEMA auth TO anon, authenticated, service_role;
+GRANT ALL ON TABLE auth.users TO anon, authenticated, service_role;
 GRANT EXECUTE ON FUNCTION auth.uid(), auth.role() TO anon, authenticated, service_role;
 """
 
@@ -169,6 +170,8 @@ class MigrationTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls) -> None:
+        if os.environ.get("AC_SKIP_DB_TESTS") == "1":
+            raise unittest.SkipTest("Pulado intencionalmente via AC_SKIP_DB_TESTS=1")
         pg_bin = find_pg_bin()
         if pg_bin is None:
             raise unittest.SkipTest("PostgreSQL local não encontrado no PATH nem em Program Files")
@@ -177,10 +180,16 @@ class MigrationTests(unittest.TestCase):
             cls.pg.start()
             cls.pg.psql("SELECT 1;")
         except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError, AssertionError) as exc:
+            log_text = ""
+            if cls.pg.log_file.is_file():
+                log_text = cls.pg.log_file.read_text(encoding="utf-8", errors="replace").strip()
             cls.pg.stop()
             cls.pg = None
             detail = getattr(exc, "stderr", None) or str(exc)
-            raise unittest.SkipTest(f"Não foi possível iniciar/conectar ao PostgreSQL local descartável: {detail}") from exc
+            raise AssertionError(
+                f"PostgreSQL encontrado em {pg_bin}, mas falhou ao iniciar/conectar: {detail}"
+                + (f"\nLog do Postgres:\n{log_text}" if log_text else "")
+            ) from exc
 
         cls.pg.psql(AUTH_STUB_SQL)
         cls.pg.psql_file(MIGRATIONS / "001_initial_schema.sql")
