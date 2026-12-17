@@ -7,8 +7,12 @@
 > quem pegar este README e os documentos em `docs/` consegue reconstruir o
 > produto **sem prints de tela**.
 >
-> **Status:** só especificação + landings. Nenhum código de aplicativo aqui
-> ainda — a construção fica para os executores (ver `docs/funcionalidades.md`).
+> **Status:** existe um app v1 em `site/app/` (HTML + CSS + JS puro +
+> Supabase, deploy na Vercel via `site/vercel.json`), com 8 telas funcionando
+> (Painel, Agenda, Leads, Clientes, Produtos e Serviços, Relatórios manuais,
+> Usuários e Configurações). O restante do menu está como "em breve".
+> A especificação completa do rebuild segue nos documentos em `docs/` (ver
+> `docs/funcionalidades.md`).
 
 ## O que é o Agent Content
 
@@ -65,45 +69,44 @@ cliente" para outro.
 
 ## Stack de referência
 
-- **Next.js (App Router) + TypeScript** — front + API routes.
-- **Supabase** — Postgres, Auth, Storage, RLS (isolamento por tenant).
-- **Vercel** — hospedagem e deploy.
+### Existe hoje (v1 em `site/`)
+
+- **HTML + CSS + JavaScript puro (ES module)** em `site/app/` — SPA das 8 telas iniciais, falando direto com o Supabase com chave publicável.
+- **Supabase** — Postgres (schema `agent_content`), Auth e RLS por tenant (`supabase/migrations/`).
+- **Vercel** — hospedagem e deploy (`site/vercel.json`), incluindo `site/index.html`, `site/pilotos/` e `site/app/`.
+- **Python** — quality gate (`scripts/quality_gate.py`) e utilitários de skills.
+
+### Arquitetura-alvo (não decidido)
+
+- **Next.js (App Router) + TypeScript** — front + API routes (alvo, não decidido se substitui ou evolui a v1).
 - **Meta Graph API** — Threads e Instagram (publicação + métricas).
-- **Provedor de IA** — chave própria (sugestões, avaliador, corretor).
+- **Provedor de IA** — chave própria no servidor (sugestões, avaliador, corretor).
 - **E-mail transacional** — domínio autenticado.
 
-## Estrutura de pastas (sugerida)
+## Estrutura de pastas (real)
 
 ```
 agent-content/
 ├── README.md
+├── AGENTS.md
 ├── CHANGELOG.md
-├── docs/
-│   ├── modelo-de-dados.md      # entidades, campos e regras
-│   ├── funcionalidades.md      # todas as abas e regras de negócio
-│   └── design-tokens.md        # cores, tipografia e tom
-├── landing/                     # landings exportadas em HTML único
-│   ├── landing-vendas.html
-│   └── pilotos.html
-├── app/                         # rotas Next.js (uma por aba/grupo)
-│   ├── agenda/
-│   ├── leads/
-│   ├── clientes/
-│   ├── financeiro/
-│   ├── relatorios/
-│   ├── suporte/
-│   └── ajustes/
-├── components/                  # editor de posts, termômetro, funil, etc.
-├── lib/
-│   ├── supabase.ts              # cliente + RLS
-│   ├── meta.ts                  # Threads/Instagram (publicar, métricas)
-│   ├── ai.ts                    # provedor de IA (sugestões, avaliador)
-│   └── evaluator.ts             # avaliador + termômetro + trava
-└── supabase/
-    └── migrations/              # uma migration por entidade
+├── site/                          # site e app v1 em produção na Vercel
+│   ├── vercel.json
+│   ├── index.html                 # landing principal
+│   ├── pilotos/                   # página do programa piloto
+│   └── app/                       # app v1 (index.html, style.css, app.js)
+├── supabase/
+│   └── migrations/                # 001_initial_schema.sql, 002_spec_gaps.sql, 003_...
+├── docs/                          # modelo, funcionalidades, design-tokens, handoffs, roadmap
+├── scripts/                       # quality_gate.py e scripts de apoio
+├── skills/                        # skills e testes (ex.: carrossel-com-imagens)
+├── .agents/skills/                # skills operacionais, comerciais e de edição
+├── landing/                       # landings exportadas em HTML único
+├── handoffs/                      # registros históricos de handoff
+└── tests/                         # testes locais (ex.: organic, video, db)
 ```
 
-## Como rodar (quando o código existir)
+## Como rodar (arquitetura-alvo com Next.js, caso adotada)
 
 ```bash
 npm install
