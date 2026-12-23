@@ -1,7 +1,6 @@
 ---
 name: arte-marca-stein
 description: "Cria a arte única de feed no padrão Stein (fundo escuro, S azul/roxo, título em duas frases e cartões coloridos com desenho) que mostra o que a marca faz e o que ela vende. Use sempre que o Denis pedir arte, imagem, card ou post de produto, vitrine de produtos, 'o que eu faço e o que eu vendo', resposta visual a um post do Threads, ou disser 'no padrão daquela arte'. Serve também para a marca de um cliente. Não use para carrossel, foto real, personagem ou GIF."
-argument-hint: "[produto ou lista de 4 produtos] [idioma]"
 metadata:
   author: Stein Technology
   version: "1.0.0"
@@ -117,10 +116,10 @@ Reaproveite quando servir. Para um produto novo, crie um SVG novo:
 ## 4. Montar e conferir
 
 Copie `assets/exemplo-panorama.json` ou `assets/exemplo-produto.json`, troque o
-conteúdo e rode a partir da raiz do repositório:
+conteúdo e rode a partir da pasta desta skill:
 
 ```sh
-python3 .agents/skills/arte-marca-stein/scripts/render.py minha-arte.json saida/Stein_tema_PT.png
+python3 scripts/render.py minha-arte.json saida/Stein_tema_PT.png
 ```
 
 Precisa de Playwright com Chromium (`pip install playwright` e
