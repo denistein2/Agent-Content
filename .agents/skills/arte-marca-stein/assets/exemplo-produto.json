@@ -1,0 +1,24 @@
+{
+  "idioma": "pt-BR",
+  "titulo": [
+    "Eu faço ERP.",
+    "Eu vendo menos caderno."
+  ],
+  "cartoes": [
+    {
+      "nome": "ERP Food Control",
+      "venda": "Vendo caixa, Pix e estoque no mesmo lugar",
+      "selo": "com implantação",
+      "cor": "#15803D",
+      "cena": "caixa",
+      "textos": {
+        "pagamento": "Pix"
+      },
+      "alt": "Um cupom de venda ao lado dos produtos"
+    }
+  ],
+  "rodape": [
+    "@deniss.tech",
+    "10+ anos de ERP, direto de Porto Alegre"
+  ]
+}
