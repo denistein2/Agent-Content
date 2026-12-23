@@ -7,6 +7,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from PIL import Image
+
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "scripts"))
 import render
@@ -47,6 +49,14 @@ class Conteudo(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "pagamento"):
             render.cena({**PRODUTO["cartoes"][0], "textos": {}}, ASSETS / "cenas")
 
+    def test_tela_exige_nota_e_um_produto(self):
+        a = copy.deepcopy(PANORAMA)
+        a["cartoes"][0].pop("cena")
+        a["cartoes"][0]["tela"] = "t.png"
+        erros = " ".join(render.validar(a, MARCA))
+        self.assertIn("só na arte de 1 produto", erros)
+        self.assertIn("precisa de nota", erros)
+
     def test_texto_e_escapado(self):
         a = copy.deepcopy(PRODUTO)
         a["cartoes"][0]["nome"] = "<script>x</script>"
@@ -61,6 +71,22 @@ class Desenho(unittest.TestCase):
             entrada.write_text(json.dumps(arte), encoding="utf-8")
             codigo = render.main([str(entrada), str(Path(d) / "a.png")])
             return codigo, sorted(p.name for p in Path(d).glob("*.png"))
+
+    def com_tela(self, largura, altura):
+        a = copy.deepcopy(PRODUTO)
+        a["cartoes"][0].pop("cena")
+        a["cartoes"][0].update(tela="t.png", nota=["Tela real do sistema", "com dados de exemplo"])
+        with tempfile.TemporaryDirectory() as d:
+            Image.new("RGB", (largura, altura), "white").save(Path(d) / "t.png")
+            (Path(d) / "a.json").write_text(json.dumps(a), encoding="utf-8")
+            return render.main([str(Path(d) / "a.json"), str(Path(d) / "a.png")])
+
+    def test_tela_aprovada(self):
+        self.assertEqual(self.com_tela(1560, 1584), 0)
+
+    def test_tela_pequena_ou_alta_reprova(self):
+        self.assertEqual(self.com_tela(780, 792), 1)
+        self.assertEqual(self.com_tela(1560, 2600), 1)
 
     def test_exemplos_aprovados(self):
         for arte in (PANORAMA, PRODUTO):

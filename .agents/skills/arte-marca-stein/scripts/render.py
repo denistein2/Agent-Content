@@ -5,6 +5,7 @@ Uso: render.py arte.json saida.png [--marca marca.json] [--cenas pasta]
 Saída 0 = arte salva e conferida; 1 = reprovada (o PNG fica como *_REPROVADA.png).
 """
 import argparse
+import base64
 import html
 import json
 import re
@@ -40,7 +41,13 @@ def validar(arte, marca):
         erros.append(f"use 4 cartões (panorama) ou 1 (produto único); vieram {len(cartoes)}")
     cores = []
     for i, c in enumerate(cartoes, 1):
-        faltam = [k for k in ("nome", "venda", "selo", "cor", "cena", "alt") if not c.get(k)]
+        faltam = [k for k in ("nome", "venda", "selo", "cor", "alt") if not c.get(k)]
+        if bool(c.get("cena")) == bool(c.get("tela")):
+            erros.append(f"cartão {i}: use cena (desenho) ou tela (print real), uma das duas")
+        if c.get("tela") and len(cartoes) != 1:
+            erros.append(f"cartão {i}: tela só na arte de 1 produto; em 4 cartões o print fica ilegível")
+        if c.get("tela") and not c.get("nota"):
+            erros.append(f"cartão {i}: tela precisa de nota com 2 linhas, como Tela real do sistema / com dados de exemplo")
         if faltam:
             erros.append(f"cartão {i}: falta {', '.join(faltam)}")
         cor = c.get("cor", "")
@@ -69,13 +76,24 @@ def cena(c, pasta):
     return svg.replace("<svg ", f'<svg class="cena" role="img" aria-label="{esc(c["alt"])}" ', 1)
 
 
-def montar(arte, marca, pasta_marca, pasta_cenas):
+def imagem(caminho, classe, alt):
+    dados = base64.b64encode(caminho.read_bytes()).decode()
+    return f'<img class="{classe}" alt="{esc(alt)}" src="data:image/png;base64,{dados}">'
+
+
+def tela(c, pasta):
+    """Print real grande e a nota de dados de exemplo ao lado."""
+    return imagem(pasta / c["tela"], "tela", c["alt"]) + f'<div class="nota"><b>{esc(c["nota"][0])}</b>{esc(c["nota"][1])}</div>'
+
+
+def montar(arte, marca, pasta_marca, pasta_cenas, pasta_arte=Path(".")):
     unico = len(arte["cartoes"]) == 1
     logo = (pasta_marca / marca["logo"]).read_text(encoding="utf-8")
     logo = re.sub(r'\s(width|height)="\d+"', "", logo, count=2)
     t, x = marca["fonte_titulo"], marca["fonte_texto"]
     cards = "".join(
-        f'<section><div class="painel" style="background:{c["cor"]}">{cena(c, pasta_cenas)}'
+        f'<section><div class="painel{" real" if c.get("tela") else ""}" style="background:{c["cor"]}">'
+        f'{tela(c, pasta_arte) if c.get("tela") else cena(c, pasta_cenas)}'
         f'<div class="selo">{esc(c["selo"])}</div></div>'
         f'<div class="fala"><h2>{esc(c["nome"])}</h2><p>{esc(c["venda"])}</p></div></section>'
         for c in arte["cartoes"])
@@ -90,6 +108,9 @@ main{{display:grid;grid-template-columns:repeat({1 if unico else 2},minmax(0,1fr
 section{{background:{marca['cartao']};border-radius:24px;overflow:hidden}}
 .painel{{position:relative;aspect-ratio:474/206;overflow:hidden}} .cena{{display:block;width:100%;height:100%}}
 .selo{{position:absolute;left:{36 if unico else 20}px;top:{36 if unico else 20}px;background:{marca['selo']};border-radius:10px;padding:7px 14px;font-size:{32 if unico else 24}px;line-height:1.2;font-weight:600;white-space:nowrap}}
+.real{{aspect-ratio:auto;height:660px}} .real .selo{{left:688px;top:36px;font-size:27px}}
+.tela{{position:absolute;left:36px;top:36px;width:620px;border-radius:24px 24px 0 0}}
+.nota{{position:absolute;left:688px;right:20px;bottom:36px;font-size:28px;line-height:1.25;font-weight:500}} .nota b{{display:block;font-size:38px;line-height:1.12;margin-bottom:10px}}
 .fala{{padding:{'32px 36px 36px' if unico else '20px 24px 24px'};display:flex;flex-direction:column;gap:{10 if unico else 6}px}}
 h2{{font:700 {58 if unico else 36}px/1.2 '{t}',sans-serif}} p{{font-size:{42 if unico else 30}px;line-height:1.3;font-weight:500;color:{marca['apoio']}}}
 footer{{display:flex;justify-content:space-between;align-items:baseline;gap:24px;font-size:30px;line-height:1.2;white-space:nowrap;color:{marca['texto_leve']};font-weight:500}} footer b{{font-weight:700;color:{marca['texto']}}}
@@ -128,6 +149,12 @@ CONFERIR = """(fontes) => {
       if (e.tagName === 'text' && (b.left < p.left || b.right > p.right || b.bottom > p.bottom || b.top < p.top))
         erros.push(`${nome}: texto "${e.textContent}" cortado no desenho`);
     }
+    const nota = s.querySelector('.nota'), img = s.querySelector('.tela');
+    if (img && (!img.naturalWidth || img.naturalWidth < 1200)) erros.push(`${nome}: print pequeno demais (mínimo 1200px de largura)`);
+    if (nota && (r(nota).left < r(img).right || nota.scrollWidth > nota.clientWidth)) erros.push(`${nome}: nota não cabe ao lado da tela`);
+    if (img && selo.left < r(img).right + 16) erros.push(`${nome}: selo encosta na tela`);
+    if (img && r(img).bottom < p.bottom) erros.push(`${nome}: print baixo demais, sobra buraco embaixo da tela`);
+    if (img && r(img).bottom > p.bottom + 40) erros.push(`${nome}: print alto demais, a parte de baixo será cortada`);
     const textos = [...s.querySelectorAll('.cena text')];
     for (const e of textos) for (const c of s.querySelectorAll('.cena path[fill=none],.cena circle')) {
       const a = r(e), b = r(c); if (a.left < b.left && a.right > b.left && a.top < b.bottom && a.bottom > b.top)
@@ -152,7 +179,7 @@ def main(argv=None):
         print("REPROVADA antes de desenhar:", *erros, sep="\n  - ")
         return 1
     try:
-        pagina = montar(arte, marca, a.marca.resolve().parent, a.cenas)
+        pagina = montar(arte, marca, a.marca.resolve().parent, a.cenas, a.arte.resolve().parent)
     except (OSError, ValueError) as e:
         print(f"REPROVADA: {e}")
         return 1

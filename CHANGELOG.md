@@ -9,7 +9,8 @@ Registro oficial a partir de 07/12/2026.
   arte "o que eu faço, o que eu vendo", com logo, cores, posição e textos do
   padrão que o Denis aprovou. Inclui 5 cenas em SVG, 2 exemplos, script que
   monta o PNG 1080×1350 e reprova texto cortado, selo sobre o desenho e falta
-  de contraste, e 11 testes. `AGENTS.md` aponta para ela.
+  de contraste, e 14 testes. `AGENTS.md` aponta para ela. Aceita desenho ou print
+  real do sistema (`tela`), este só na arte de um produto.
 
 ## 09/12/2026
 

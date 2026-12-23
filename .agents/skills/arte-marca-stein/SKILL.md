@@ -3,7 +3,7 @@ name: arte-marca-stein
 description: "Cria a arte única de feed no padrão Stein (fundo escuro, S azul/roxo, título em duas frases e cartões coloridos com desenho) que mostra o que a marca faz e o que ela vende. Use sempre que o Denis pedir arte, imagem, card ou post de produto, vitrine de produtos, 'o que eu faço e o que eu vendo', resposta visual a um post do Threads, ou disser 'no padrão daquela arte'. Serve também para a marca de um cliente. Não use para carrossel, foto real, personagem ou GIF."
 metadata:
   author: Stein Technology
-  version: "1.0.0"
+  version: "1.1.0"
   date: "2026-12-23"
 ---
 
@@ -17,7 +17,9 @@ desenho, em vez de listar nomes.
 ## Quando usar e quando não
 
 - **4 cartões (panorama):** tudo o que a marca oferece, numa imagem só.
-- **1 cartão (produto único):** um produto por post, com o desenho grande.
+- **1 cartão com tela real:** um produto por post, com um print grande do sistema.
+  É o padrão para divulgar produto que já tem tela.
+- **1 cartão com desenho:** um produto por post, quando ainda não há tela boa.
 - Com 2 ou 3 produtos, faça uma arte de produto único para cada um. A grade foi
   desenhada para 4, e com menos sobra buraco.
 - Vários slides, foto real, personagem ou animação: siga `carrossel-com-imagens`
@@ -113,7 +115,27 @@ Reaproveite quando servir. Para um produto novo, crie um SVG novo:
 - Linha de fundo que pode passar atrás do selo leva `data-fundo="1"`.
 - Nada de número, nome de cliente ou tela que pareça dado real.
 
-## 4. Montar e conferir
+## 4. Usar a tela real
+
+Em 23/12/2026, uma olhada nos anúncios ativos da Meta mostrou que os sistemas
+concorrentes quase sempre exibem a tela ou o equipamento, um produto por vez.
+O desenho explica a ideia; a tela prova que o produto existe.
+
+- Tire o print do sistema **rodando de verdade**, sem redesenhar a tela. Dá para
+  rodar uma cópia descartável com respostas simuladas no lugar do banco.
+- Dados sempre inventados: nada de cliente, venda, telefone ou preço real.
+- Mostre um momento só, com 2 ou 3 itens (ex.: carrinho com total). Tela cheia
+  de menu fica ilegível no celular.
+- Use a versão de celular do sistema, em 4x (1560 px de largura), e recorte perto
+  de 1560 × 1584. O script reprova print pequeno, baixo ou alto demais.
+- No cartão, troque `cena` por `tela` (caminho do PNG, relativo ao JSON) e inclua
+  `"nota": ["Tela real do sistema", "com dados de exemplo"]`. A nota é
+  obrigatória: ela mostra a prova e avisa que os dados são inventados.
+
+Para comparar duas artes, mude **uma coisa só** (tela ou desenho) e repita título,
+frase, texto do post e horário. Um par de posts dá uma pista, não uma prova.
+
+## 5. Montar e conferir
 
 Copie `assets/exemplo-panorama.json` ou `assets/exemplo-produto.json`, troque o
 conteúdo e rode a partir da pasta desta skill:
@@ -141,7 +163,7 @@ Medida não é olho. Depois de aprovada, **abra o PNG** e responda:
 Sem Playwright: monte a mesma arte na ferramenta de design disponível, com as
 medidas da seção 2, e avise que as medidas automáticas não rodaram.
 
-## 5. Entregar
+## 6. Entregar
 
 - PNG por idioma, com nome no formato `Stein_<tema>_<PT|EN>.png`.
 - O texto do post para colar junto, curto e terminando com uma pergunta.
