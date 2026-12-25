@@ -5,7 +5,7 @@ description: Validar localmente antes de consumir minutos do CI oficial, com evi
 
 # Local Quality Gate (LQG) — Agent-Content
 
-Candidato v0.1. Diretriz transversal de Denis em 14/12/2026; a Factory mantém a metodologia compartilhada, este overlay aplica ao projeto. Não concede autorização, não altera gates locais.
+Candidato v0.2. Diretriz transversal de Denis em 14/12/2026; correções autorizadas em 17/12/2026. A Factory mantém a metodologia compartilhada. Lifecycle: CANDIDATE — proposta para piloto explicitamente autorizado; nem a presença neste repositório nem o merge do overlay ativam política obrigatória. Promoção somente após ensaio real aplicável, auditoria independente e Gate Humano. As instruções abaixo são procedimentos condicionais do piloto; não alteram os gates vigentes.
 
 ## Procedimento de validação
 
