@@ -3,6 +3,15 @@
 Regra: toda atualização tem data, descrição do que mudou e o que foi mexido.
 Registro oficial a partir de 07/12/2026.
 
+## 23/12/2026
+
+- **Skill `arte-marca-stein`** (`.agents/skills/arte-marca-stein/`): método da
+  arte "o que eu faço, o que eu vendo", com logo, cores, posição e textos do
+  padrão que o Denis aprovou. Inclui 5 cenas em SVG, 2 exemplos, script que
+  monta o PNG 1080×1350 e reprova texto cortado, selo sobre o desenho e falta
+  de contraste, e 14 testes. `AGENTS.md` aponta para ela. Aceita desenho ou print
+  real do sistema (`tela`), este só na arte de um produto.
+
 ## 09/12/2026
 
 - **Roadmap 2027 dos 7 pilares** (`docs/roadmap/AC-ROADMAP-2027.md`): meta de

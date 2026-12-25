@@ -1,0 +1,53 @@
+{
+  "idioma": "pt-BR",
+  "titulo": [
+    "Eu faço sistema.",
+    "Eu vendo sossego."
+  ],
+  "cartoes": [
+    {
+      "nome": "Agent Content",
+      "venda": "Vendo posts e vídeos com IA, prontos pra publicar",
+      "selo": "em piloto",
+      "cor": "#7C3AED",
+      "cena": "conteudo",
+      "alt": "Um vídeo e um post prontos pra publicar"
+    },
+    {
+      "nome": "ERP Food Control",
+      "venda": "Vendo caixa, Pix e estoque no mesmo lugar",
+      "selo": "com implantação",
+      "cor": "#15803D",
+      "cena": "caixa",
+      "textos": {
+        "pagamento": "Pix"
+      },
+      "alt": "Um cupom de venda ao lado dos produtos"
+    },
+    {
+      "nome": "LeadGen",
+      "venda": "Vendo site e lista de empresas pra prospectar",
+      "selo": "no ar",
+      "cor": "#0E7490",
+      "cena": "prospeccao",
+      "alt": "Um mapa com empresas marcadas e um site"
+    },
+    {
+      "nome": "Consultoria de IA",
+      "venda": "Vendo o plano do que automatizar primeiro",
+      "selo": "disponível",
+      "cor": "#4F46E5",
+      "cena": "plano",
+      "textos": {
+        "passo1": "Atender",
+        "passo2": "Pedidos",
+        "passo3": "Estoque"
+      },
+      "alt": "Um plano numerado com o primeiro passo em destaque"
+    }
+  ],
+  "rodape": [
+    "@deniss.tech",
+    "10+ anos de ERP, direto de Porto Alegre"
+  ]
+}

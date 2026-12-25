@@ -1,0 +1,14 @@
+{
+  "nome_forte": "Stein",
+  "nome_leve": "Technology",
+  "logo": "logo-stein-s.svg",
+  "fundo": "#0A0B1A",
+  "cartao": "#171930",
+  "selo": "#0A0B1A",
+  "texto": "#FFFFFF",
+  "texto_leve": "#C9CBE0",
+  "destaque": "#B9B4FF",
+  "apoio": "#CFCBFF",
+  "fonte_titulo": "Poppins",
+  "fonte_texto": "Inter"
+}
