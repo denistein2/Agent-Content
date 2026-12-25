@@ -5,8 +5,9 @@ argument-hint: "[período: semana|mês] [frente: vitrine|agent-content|funilmake
 license: MIT
 metadata:
   author: Stein Technology
-  version: "1.0.0"
+  version: "1.0.1"
   created: "2026-12-12"
+  updated: "2026-12-15"
 ---
 
 # Métricas e RevOps Leve — Stein Technology
@@ -80,6 +81,19 @@ Referência SMB (First Page Sage/Salesforce, funil inbound): Lead→MQL
 30–40%, MQL→SQL 13–20% (maior vazamento), SQL→Oportunidade ~42%,
 Oportunidade→fechamento 28–35%. Usar só como sanity check de ordem de
 grandeza, com a ressalva escrita ao lado: frio converte menos.
+
+## Conversas vindas de conteúdo
+
+- Sinal de conteúdo (salvamento, compartilhamento, comentário) não é estágio:
+  só "Comentou" conta como entrada no funil, e só com o comentário registrado.
+- Conversa qualificada atribuída a um post exige evidência (palavra-chave no
+  comentário ou no direct, origem declarada ou UTM). Sem evidência, não há
+  atribuição; seguidor novo não é comprador.
+- Métrica proposta para comparar métodos de conteúdo: conversas qualificadas
+  por 1.000 visualizadores (ou alcance), com o mesmo denominador por canal e
+  coorte. Denominador ausente, zero ou de escopo diferente = "—", nunca zero.
+- Até existir campo próprio no Space, a origem (post e data) vai no texto da
+  nota do lead; o formato do contrato de registro não muda sem decisão do Denis.
 
 ## Motivo de perda e win/loss
 

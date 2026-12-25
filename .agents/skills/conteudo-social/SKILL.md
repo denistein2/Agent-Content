@@ -5,8 +5,9 @@ argument-hint: "[tema ou dor] [frente: erp-vitrine|agent-content|funilmaker|bast
 license: MIT
 metadata:
   author: Stein Technology
-  version: "1.1.0"
+  version: "1.2.0"
   created: "2026-12-12"
+  updated: "2026-12-15"
 ---
 
 # Conteúdo Social — Threads e Instagram da Stein
@@ -139,6 +140,106 @@ volta no Threads quando o mesmo texto já saiu lá: duplicação mata alcance
    (cada DM também pede aprovação dele).
 4. Se a pausa estiver valendo: entregar tudo pronto e parar aí. Quem posta
    é o Denis, direto no app.
+
+## Peça de conversão (opcional)
+
+Acrescentado em 2026-12-15 (AC-VENDA-INTEGRATION-001). Procedimento opcional
+para quando o objetivo declarado da peça é abrir conversa comercial. Não vale
+para post espontâneo, bastidor ou experimento fora do nicho: esses seguem os
+passos 1–6 como estão. A régua de qualidade continua sendo a do avaliador
+(`analisador.md`); este procedimento não cria nota nem substitui o termômetro.
+
+### Ficha da peça (preencher antes de escrever)
+
+| Campo | Regra |
+|---|---|
+| Objetivo | Conversa comercial, relacionamento ou teste. Só o primeiro usa esta seção. |
+| Pilar e frente | Um pilar, uma frente (passo 1). |
+| ICP | Quem tem a dor e decide na loja; curioso não é ICP. |
+| Dor observável | Uma só, descrita como cena da loja. |
+| Objeção | Uma só, marcada **identificada** (fonte e data) ou **hipótese**. |
+| Evidência | Tipo, fonte e data. Sem dado real: `NA` e a peça vira teste exploratório. |
+| Oferta | Só o que existe, está autorizado e pode ser entregue. Sem oferta validada, o CTA convida para conversa, não promete material. |
+| CTA único | Uma palavra-chave, uma ação (ver abaixo). |
+| Estrutura | Livre, AIDA ou erro × acerto, com o motivo da escolha. |
+| Status | Campos do post existentes: hook, threadParts, cta, ctaKeyword, notes (fonte), status. Nada de campo novo. |
+
+### Dados antes do texto (quando existirem)
+
+- Melhores posts por salvamento e por compartilhamento só entram se o dado
+  existir e os posts forem comparáveis (mesma janela de idade e alcance
+  parecido); usar as métricas normalizadas da Análise do dia. Ranking com
+  denominador ausente, zero ou janela diferente é `NA`, nunca ranking inventado.
+- Comentário recorrente entra anonimizado, como padrão ("donos perguntando
+  como fechar o caixa"), nunca com nome, print ou perfil.
+- Salvamento, compartilhamento e comentário são **sinais**, não intenção de
+  compra. Nenhum deles é tratado como a métrica mais forte por padrão nem
+  atribuído ao algoritmo sem evidência.
+
+### CTA único
+
+- Uma ação comercial por peça, a mesma no fio, na legenda, no primeiro
+  comentário e no card final. Pedir para comentar **e** salvar (ou compartilhar)
+  são dois pedidos: reprova a regra.
+- Navegação de carrossel ("desliza") não é CTA comercial, mas não pode competir
+  com ele; no modo ilustrado do Carousel Studio, guia visual é proibido.
+- Prometer material no PV ("comenta X que eu te mando o prompt") só com o
+  material pronto, autorizado pelo Denis e entregável; sem isso é o desvio de
+  promessa descrito no avaliador (§3.3) e a peça não vira Pronto.
+- O CTA não é duplicado em prévia, cópia ou montagem quando o fio já termina
+  com ele.
+
+### Estrutura (opção, não regra)
+
+AIDA (atenção → interesse → desejo → ação), contraste erro × acerto e quebra
+de padrão são ferramentas a escolher quando ajudam a história. Quantidade de
+partes ou cards segue a história e o manifesto, nunca um número fixo; peça
+espontânea não é forçada a nenhum molde. A objeção escolhida precisa ser
+tratada de fato em alguma parte, não só citada no planejamento. Fórmula
+cumprida não garante venda: é hipótese a medir.
+
+### Três checagens separadas
+
+1. **Antes de Pronto (preflight):** ficha completa ou `NA` declarado; uma dor,
+   uma objeção, um CTA; sem placeholder na entrega; ✋ preservado quando
+   depende de história real; avaliador rodado (ou autocheck rotulado como tal,
+   sem nota atribuída a ele quando não estiver disponível).
+2. **Entrega e publicação (quando a pausa cair):** passo 6, com aprovação do
+   Denis post a post. Respeitar o máximo de posts planejados por dia da spec.
+3. **Acompanhamento:** checkpoints 1h/24h/48h/7d com número real; capacidade
+   (% de comentários respondidos no prazo, maior espera); tempo de produção,
+   revisão e atendimento medidos à parte. Tempo por peça é medido, não prometido.
+
+### Comentário com palavra-chave → conversa
+
+Quem comenta a palavra-chave entra no estágio **Comentou** e nada mais. A
+triagem (pediu material, dúvida, dor confirmada, par/parceiro, opt-out) e o
+primeiro contato seguem `qualificacao-diagnostico`; prazos e sequência seguem
+`.agents/skills/PRECEDENCIA-CADENCIA.md`. Cada DM pede aprovação do Denis.
+Threads não tem DM por API: resposta pública e DM manual.
+
+### Exemplo sintético (não publicar, não é caso real)
+
+Frente ERP/vitrine, pilar Varejo e software. Dor: caixa que não bate no fim do
+dia. Objeção (hipótese, sem fonte): "loja pequena se vira com caderno".
+Evidência: `NA` (peça de teste). Oferta: nenhuma validada, então o CTA abre
+conversa sem prometer material, piloto ou data.
+
+Versão Threads (fio):
+
+> Caixa que não bate no fim do dia quase nunca é erro de troco.
+>
+> É o pedido anotado no caderno que nunca entrou em lugar nenhum. Loja pequena
+> sente isso mais, não menos: cada venda perdida pesa.
+>
+> Comenta CAIXA que eu te chamo para entender como tu fecha o dia hoje.
+
+Versão Instagram (manifesto, 5 cards, sem arte gerada): 1) capa com a cena do
+caixa que não fecha; 2) onde o furo nasce; 3) "loja pequena não precisa
+disso?" tratada com a conta do pedido perdido, sem número inventado; 4) venda,
+estoque e caixa no mesmo lugar, em ilustração rotulada como exemplo;
+5) card final com o mesmo CTA. Legenda repete o CTA uma vez, sem pedir para
+salvar. Arte não renderizada: NOT_VERIFIED.
 
 ## Roteiro do dia, análise de Insights e teste de horários (EXP-HORA)
 

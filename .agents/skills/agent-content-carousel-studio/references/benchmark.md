@@ -23,6 +23,13 @@ Origem: conversa Agent Content, referência Fox on Money descrita pelo usuário,
 | R10 capa e conclusão coerentes, dois painéis nos demais | PASS se inspecionado |
 | R11 nota do Muse não disponível | NOT_VERIFIED |
 | R12 comparação de fornecedores sem controles | rotular como observacional |
+| R13 símbolo, emoji ou acento renderizado como quadrado vazio em qualquer card ou página do PDF | FAIL; corrigir só o card |
+| R14 card final ou legenda pede comentar e também salvar/compartilhar | FAIL (CTA único) |
+| R15 manifesto completo com 4, 7 ou 10 cards | PASS; quantidade não é imposta |
+| R16 texto de produção na arte (formato, dimensão, "ocupa a tela") | FAIL |
+| R17 quebra de padrão no meio da série com segunda chamada comercial | FAIL |
+
+Casos R13–R17 vieram da revisão de um benchmark textual externo em 15/12/2026 (AC-VENDA-INTEGRATION-001). O material de origem fica fora do Git; aqui só a regra.
 
 ## Próximo teste controlado proposto
 Mesmo manifesto, personagem, âncoras, tamanho, orçamento de tentativas e rubrica. Braço A: duas âncoras fixas. Braço B: duas âncoras + último card aprovado. Medir aprovação de primeiro passe, retrabalho e deriva. Não publicar resultados antes de executar e inspecionar.
