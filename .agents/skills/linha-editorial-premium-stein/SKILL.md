@@ -1,6 +1,6 @@
 ---
 name: linha-editorial-premium-stein
-description: "Linha editorial visual premium da Stein Technology aprovada pelo Denis em 2026-12-24 (arte dos 400 seguidores: 'ficou do caralho'): dark navy cinematográfico, elemento monumental em metal escovado 3D, luz lateral ciano/violeta, tipografia editorial, espaço negativo. Padroniza o logo S metálico e peças de marco/lançamento. Usa quando o Denis pedir arte premium, milestone, logo ou campanha de lançamento da Stein."
+description: "Linha editorial visual premium da Stein Technology aprovada pelo Denis em 2026-12-24 (arte dos 400 seguidores): dark navy cinematográfico, elemento monumental em metal escovado 3D, luz lateral ciano/violeta, tipografia editorial, espaço negativo. Padroniza o logo S metálico e peças de marco/lançamento. Usa quando o Denis pedir arte premium, milestone, logo ou campanha de lançamento da Stein."
 argument-hint: "[peça: milestone|logo|campanha] [texto exato]"
 license: MIT
 metadata:
@@ -40,7 +40,7 @@ outras regras — não misturar as duas linhas na mesma peça.)
 - Preserva a forma angular original do S Stein (duas barras horizontais
   ligadas por diagonal), redesenhada em metal escovado 3D com rim light
   ciano/violeta. Nunca deformar a forma nem trocar por S genérico.
-- Arquivos canônicos: `~/workspace/proactivity/logo-stein-novo-2026-12-24/`
+- Arquivos canônicos: os arquivos ainda não estão no repositório
   (`logo-stein-s-metalico.png` 1600×1600,
   `logo-stein-lockup-horizontal.png` 2048×1152 com "Stein / TECHNOLOGY").
 - Lockup: símbolo à esquerda, "Stein" bold branco, "TECHNOLOGY"

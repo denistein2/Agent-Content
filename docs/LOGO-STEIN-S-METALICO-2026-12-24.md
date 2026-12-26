@@ -17,8 +17,8 @@ repo antes de abrir PR.
 - Novo nesta PR, sem duplicar: `linha-editorial-premium-stein` e
   `criacao-imagem-premium` em `.agents/skills/`.
 
-## Arquivos gerados (workspace do Muse)
+## Arquivos gerados (ainda não estão no repositório)
 
-`proactivity/logo-stein-novo-2026-12-24/`: logo S metálico 1600×1600,
-lockup horizontal 2048×1152, vídeo de transição antigo→novo 4,8s.
-Nada publicado. Antônio é Human Gate.
+Logo S metálico 1600×1600, lockup horizontal 2048×1152, vídeo de
+transição antigo→novo 4,8s.
+Nada publicado. A decisão é do Human Gate.

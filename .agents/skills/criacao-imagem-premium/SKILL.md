@@ -53,5 +53,5 @@ todas — nunca entregar só a escolhida escondendo as outras.
 Nada publica sem aprovação do Denis; sem métrica/preço/parceria
 inventados; status honesto das frentes; selo de IA no app ao publicar,
 sem afirmar marcação não verificada; mudança em Space/skill gera PR de
-documentação no Agent-Content (Antônio é Human Gate, nada mergeado
+documentação no Agent-Content (a decisão é do Human Gate; nada mergeado
 pelo Muse).
