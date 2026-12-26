@@ -68,7 +68,7 @@ Radar Top 10 → Engenharia da pauta → Redator → Leitor sem contexto (estran
 4. **Sem métrica inventada:** campo sem dado real é "—", nunca zero. Sem placeholder, sem colchete para preencher depois, sem informação incompleta em conteúdo. Texto de experiência real só com marcação ✋ até o Denis confirmar — o estranho e o redator nunca inventam nem limpam ✋.
 5. **X (Twitter) está fora** — é pago, decisão do Denis. O laboratório A/B de abertura (versão A cena × versão B consequência, mesmo corpo de texto, avaliação às cegas, uma versão publicada para não duplicar) roda no **Threads**, onde a distribuição dele já está. Não criar conta, integração ou dependência do X.
 6. **Radar Top 10 (5 nicho + 5 fora de nicho) aguarda autorização do Denis.** Desenhar a entrada do fluxo para recebê-lo, mas **não ligar** busca/radar sem essa autorização registrada.
-7. **Fluxo de PR:** o Denis abre issues/PRs; **Antônio Stein é o Human Gate** que analisa e fecha/mergeia. Nenhum agente mergeia o próprio trabalho.
+7. **Fluxo de PR:** o Denis abre issues/PRs; **o Human Gate** analisa e fecha/mergeia. Nenhum agente mergeia o próprio trabalho.
 8. **CI do GitHub está bloqueado por billing/minutos até 2027-01-01.** Check vermelho falhando em 1–4 segundos é o bloqueio, não erro de código. Evidência de teste local deve ser registrada na PR, mas **evidência local não é merge-ready**: merge exige CI verde após o desbloqueio + auditoria independente, salvo decisão explícita e específica do Denis registrada (aprovação genérica não conta).
 9. **Sem promessa de resultado:** nenhum texto, PR ou documento desta missão pode prometer views, alcance ou conversão. O teste do estranho é hipótese de qualidade editorial a validar com publicação real.
 
@@ -82,7 +82,7 @@ Radar Top 10 → Engenharia da pauta → Redator → Leitor sem contexto (estran
    - Estourado o limite de voltas, o post vai para revisão humana marcado, sem aprovação automática.
    - Nenhum caminho do sistema publica sem confirmação do Denis (teste negativo).
    - Registro completo por post: 7 respostas + veredito + voltas + dimensões, com "—" onde não há dado.
-3. **Implementação** do desenho aprovado, em PR aberta para o Antônio (Human Gate), com evidência de testes locais anexada e a ressalva do CI bloqueado registrada na descrição.
+3. **Implementação** do desenho aprovado, em PR aberta para o Human Gate, com evidência de testes locais anexada e a ressalva do CI bloqueado registrada na descrição.
 4. **Lista explícita do que NÃO foi feito** e por quê (radar não ligado, v2 do avaliador não tocada, X não integrado, pesos das dimensões não calibrados).
 
 ## 5. O que NÃO fazer
