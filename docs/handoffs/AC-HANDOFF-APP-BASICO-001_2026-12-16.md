@@ -47,8 +47,8 @@ Checagens complementares locais (fora dos itens numerados):
 
 ## O que o Denis precisa fazer
 
-1. Revisar e mergear a PR A (`fix/ac-app-basico-001`), conferindo o resultado do CI oficial no GitHub Actions (especialmente o item 3 com `pillow`/`ffmpeg`).
-2. Aplicar `supabase/migrations/003_metricas_sem_zero.sql` no Supabase (SQL Editor do projeto `oczbekngpvutbjwdcwvf`) — **só depois do merge**.
+1. **Antes do merge:** aplicar `supabase/migrations/003_metricas_sem_zero.sql` no Supabase (SQL Editor do projeto `oczbekngpvutbjwdcwvf`) e conferir que as colunas `views`, `likes` e `replies` de `agent_content.insight_days` e `views`, `likes`, `comments` e `reposts` de `agent_content.insight_posts` aceitam `NULL` (sem `NOT NULL`/`DEFAULT 0`). O app novo grava campo vazio como `NULL`; sem a `003` o banco recusa e o salvamento falha. O app antigo continua funcionando com a `003` aplicada porque grava `0` explícito em `views`, `likes` e `replies`; a `003` só relaxa `NOT NULL`/`DEFAULT` e não apaga dados nem converte zeros antigos.
+2. Revisar e mergear a PR A (`fix/ac-app-basico-001`), conferindo o resultado do CI oficial no GitHub Actions (especialmente o item 3 com `pillow`/`ffmpeg`).
 3. Decidir quando iniciar a PR B (`fix/ac-acesso-banco-001`: `004_acesso_no_banco.sql`, `hasAccess()` com `free_until` e unificação da skill `domain-check`).
 
 ## Riscos
