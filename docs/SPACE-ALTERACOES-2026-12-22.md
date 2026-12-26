@@ -2,7 +2,7 @@
 
 Registro retroativo das alterações feitas no Space `agent-content-deniss-tech`
 (aba Vender > Leads) em 22/12/2026, a pedido do Denis. Regra definida por ele
-neste dia: toda alteração no Space também vira PR no GitHub; Antônio é o
+neste dia: toda alteração no Space também vira PR no GitHub; a decisão é do
 Human Gate. Este documento é só registro — nenhum código do repo foi alterado.
 
 ## 1. Aba Leads em colunas (kanban), filtros e importação
@@ -17,10 +17,11 @@ Human Gate. Este documento é só registro — nenhum código do repo foi altera
   combináveis, com contagem e "Limpar filtros"); últimos importados sempre
   primeiro em cada coluna e na lista, 30 cards por coluna com "Carregar mais";
   botão grande "Importar leads" no topo da aba.
-- **Verificação:** 14.593 leads intactos; busca "Fila 22/12 V2" retornou os 40
-  leads da fila do dia na coluna Novo; mover um lead de estágio atualizou as
-  colunas com confirmação; limpar filtros restaurou os 14.593 com o lote de
-  22/12 no topo; filtro de lote 21/12 retornou 300 leads.
+- **Verificação:** os leads existentes ficaram intactos; a busca pela fila do
+  dia retornou os leads da fila na coluna Novo; mover um lead de estágio
+  atualizou as colunas com confirmação; limpar filtros restaurou todos os
+  leads com o lote mais recente no topo; o filtro pelo lote anterior retornou
+  os leads daquele lote.
 - **Ressalva:** o gesto físico de arrastar não foi executado na sessão de
   teste (a ferramenta não tem gesto de drag); ele usa o mesmo caminho de
   mudança de estágio verificado pelo seletor do card.
@@ -54,7 +55,7 @@ Human Gate. Este documento é só registro — nenhum código do repo foi altera
 - **Verificação:** criar coluna, renomear para "Aguardando retorno", reordenar,
   arquivar/desarquivar, excluir coluna vazia com confirmação, mover lead para
   a nova coluna e excluir movendo o lead de volta ("1 lead movido"). Leads
-  intactos: 14.593 antes e depois.
+  intactos antes e depois.
 
 ## 4. Links de WhatsApp reusando a mesma aba
 
@@ -71,6 +72,6 @@ Human Gate. Este documento é só registro — nenhum código do repo foi altera
 ## Guardrails mantidos
 
 - Nenhuma mensagem enviada a lead nenhum em nenhuma das alterações.
-- Dados preservados: 14.593 leads, notas, objeções, Oportunidades e demais
+- Dados preservados: todos os leads, notas, objeções, Oportunidades e demais
   abas.
-- Nada mergeado ou fechado por esta PR; Antônio decide no Human Gate.
+- Nada mergeado ou fechado por esta PR; a decisão é do Human Gate.
