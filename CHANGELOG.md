@@ -3,6 +3,23 @@
 Regra: toda atualização tem data, descrição do que mudou e o que foi mexido.
 Registro oficial a partir de 07/12/2026.
 
+## 16/12/2026
+
+- **Métricas vazias sem zero no banco (`003_metricas_sem_zero.sql`):** `views`,
+  `likes`, `replies`, `comments` e `reposts` em `insight_days` e `insight_posts`
+  passaram a aceitar `NULL` e perderam `DEFAULT 0`. Zeros históricos não foram
+  alterados porque não há como distinguir zero real de campo vazio.
+- **Relatórios manuais gravando `null` (`site/app/app.js`):** removidos os
+  fallbacks `?? 0` de `views`, `likes` e `replies` em `renderRelatorios`. Campo
+  em branco grava `null` e exibe `—`; `0` digitado continua sendo gravado como
+  `0`.
+- **Limpeza do `AGENTS.md`:** removidas as duas sobras de merge
+  (`docs/local-quality-gate-20261214` e ` main`).
+- **README atualizado para o estado real (`README.md`):** seção Status
+  reflete o app v1 em `site/app/` (8 telas funcionando e restante como "em
+  breve"), Stack separa o que existe hoje da arquitetura-alvo (Next.js marcado
+  como alvo, não decidido) e Estrutura de pastas mostra a árvore real do repo.
+
 ## 09/12/2026
 
 - **Roadmap 2027 dos 7 pilares** (`docs/roadmap/AC-ROADMAP-2027.md`): meta de
