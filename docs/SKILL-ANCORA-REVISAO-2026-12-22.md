@@ -1,11 +1,11 @@
 # Revisão da skill de conteúdo — post âncora das 06:00 (2026-12-22)
 
 Pedido do Denis em 2026-12-22 22:39, após a análise da primeira âncora
-(22/12, palavra-chave FUNIL): **13 visualizações e zero interação** em
-~14,5h, contra ~81 views na primeira hora do post típico dele, mesmo com
-avaliador pré-post Excelente (distribuição 80 / cliente 86). O preparo não
-registrou leitura da skill `conteudo-social` e a ressalva do avaliador
-(dois pedidos competindo) foi anotada e ignorada.
+(22/12, palavra-chave FUNIL): **baixo alcance e zero interação** nas
+primeiras horas, abaixo do desempenho habitual do post típico dele, mesmo
+com avaliador pré-post Excelente. O preparo não registrou leitura da skill
+`conteudo-social` e a ressalva do avaliador (dois pedidos competindo) foi
+anotada e ignorada.
 
 ## O que mudou na skill (conteudo-social v1.1.0 → v1.2.0)
 
@@ -43,9 +43,9 @@ no corpo. Reescrito com um pedido só e produto fora:
 > Quantos orçamentos teus estão parados hoje esperando um "e aí,
 > fechamos?" — e de que tipo de negócio?
 
-Avaliador refeito: distribuição 77 / cliente 65 (Bom, sem bandeiras).
+Avaliador refeito: conceito Bom, sem bandeiras.
 Ressalva da 1ª avaliação ("CTA só recolhe quantidade") foi ajustada na
 pergunta e reavaliada, conforme a regra 2. Teste do estranho refeito.
 Aguardando aprovação do Denis; nada publicado.
 
-Antônio fecha no Human Gate.
+A decisão é do Human Gate.
