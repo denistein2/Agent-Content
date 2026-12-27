@@ -5,11 +5,10 @@
 - Arquive cópias das entregas (artefatos e imagens) na estrutura existente do Google Drive do Agent Content. Verifique a cópia e registre bloqueios; não altere compartilhamento sem autorização.
 - Não trate especificações como funcionalidades implementadas. Não invente métricas, depoimentos, execução ou aprovação.
 
-docs/local-quality-gate-20261214
-- Local Quality Gate: antes de consumir minutos do CI oficial em mudanças técnicas, consulte `.agents/skills/bateria-ci-local/SKILL.md` e execute a bateria local aplicável no SHA candidato. Declare bloqueios e preserve os gates vigentes; sem publicação automática.
+- Local Quality Gate (candidato a piloto, não política vigente): em missão que autorize o piloto, consulte `.agents/skills/bateria-ci-local/SKILL.md` e aplique a validação local pertinente. Não altera gates, publicação ou autoriza execução; promoção exige nova decisão humana.
+
 ## Vídeos em Criar → Edição de vídeo
 
 - Para vídeo mudo, cortes, repetições ou extensões de uma mesma tomada, comece por `.agents/skills/agent-content-video-diagnostico/SKILL.md`.
 - Para remontar uma sessão, reparar frases, editar uma apresentação, sincronizar imagem e voz ou preparar legendas, siga `.agents/skills/agent-content-video-montagem/SKILL.md`. Recupere primeiro o roteiro, as referências autorizadas e o diagnóstico.
 - Antes de entregar um vídeo, aplique `.agents/skills/agent-content-video-revisao/SKILL.md`. Separe medições de revisão humana. Preserve os originais e mantenha brutos e falas privadas fora do Git.
- main
