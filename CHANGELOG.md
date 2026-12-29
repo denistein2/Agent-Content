@@ -3,6 +3,17 @@
 Regra: toda atualização tem data, descrição do que mudou e o que foi mexido.
 Registro oficial a partir de 07/12/2026.
 
+## 29/12/2026
+
+- **Vídeos verticais com arte 2D e economia de tokens**
+  (`.agents/skills/videos-verticais-com-arte-2d/SKILL.md` e
+  `.agents/skills/economia-de-tokens-em-video/SKILL.md`): entram o método
+  local para vídeo 9:16 com arte oficial 2D, HTML/CSS/JS, preview, render
+  parcial, áudio, montagem, QA e entrega, e a skill de contexto para registrar
+  estado, reaproveitar quadros por intervalo e retomar sem reler logs ou
+  imagens já aprovados. A segunda inclui modelo de estado, script de
+  inventário somente leitura e testes locais. Índice de skills atualizado.
+
 ## 09/12/2026
 
 - **Roadmap 2027 dos 7 pilares** (`docs/roadmap/AC-ROADMAP-2027.md`): meta de
