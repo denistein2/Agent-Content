@@ -17,3 +17,16 @@
 
 - PR aberta com status `merge: conflicting` pode ser fechada automaticamente, sem pedir o sim do Denis.
 - Ao fechar: manter o branch preservado, registrar no fechamento que o motivo é o conflito e, se o conteúdo útil já tiver sido preservado em outra PR, citar qual.
+
+## Testes locais antes do GitHub Actions (decisão de Denis, 23/12/2026)
+
+1. Antes de cada push, rode localmente as validações que o projeto já tem (lint, tipos, testes, build).
+2. Em commits intermediários, escreva `[skip ci]` na mensagem, para o push e a PR não dispararem workflows.
+3. Use o GitHub Actions (minutos pagos) só para fechar a auditoria: com o local verde no SHA candidato, faça o commit final sem `[skip ci]` (pode ser vazio).
+4. O que não der para rodar localmente é `NOT_RUN` ou `BLOCKED`, nunca `PASS`.
+5. Esta regra não muda gates, checks obrigatórios, revisão independente nem quem faz merge.
+
+## Encaminhamento ao QA (decisão do Denis, 01/01/2027)
+
+- Sempre que houver necessidade de revisão independente de requisitos, elaboração de planos de teste ou análise de PRs, encaminhe a demanda ao QA. Informe o tópico e, quando houver, o repositório, a PR e o SHA. Reaproveite a análise existente se o escopo e a versão forem os mesmos.
+- O parecer do QA preserva a revisão e o voto próprios dos responsáveis. Não autoriza merge, deploy nem execução fora do escopo aprovado.
