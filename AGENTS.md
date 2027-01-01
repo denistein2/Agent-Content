@@ -12,3 +12,8 @@
 - Para vídeo mudo, cortes, repetições ou extensões de uma mesma tomada, comece por `.agents/skills/agent-content-video-diagnostico/SKILL.md`.
 - Para remontar uma sessão, reparar frases, editar uma apresentação, sincronizar imagem e voz ou preparar legendas, siga `.agents/skills/agent-content-video-montagem/SKILL.md`. Recupere primeiro o roteiro, as referências autorizadas e o diagnóstico.
 - Antes de entregar um vídeo, aplique `.agents/skills/agent-content-video-revisao/SKILL.md`. Separe medições de revisão humana. Preserve os originais e mantenha brutos e falas privadas fora do Git.
+
+## PR com conflito pode ser fechada automaticamente (decisão do Denis, 01/01/2027)
+
+- PR aberta com status `merge: conflicting` pode ser fechada automaticamente, sem pedir o sim do Denis.
+- Ao fechar: manter o branch preservado, registrar no fechamento que o motivo é o conflito e, se o conteúdo útil já tiver sido preservado em outra PR, citar qual.
