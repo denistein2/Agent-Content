@@ -30,3 +30,19 @@
 
 - Sempre que houver necessidade de revisão independente de requisitos, elaboração de planos de teste ou análise de PRs, encaminhe a demanda ao QA. Informe o tópico e, quando houver, o repositório, a PR e o SHA. Reaproveite a análise existente se o escopo e a versão forem os mesmos.
 - O parecer do QA preserva a revisão e o voto próprios dos responsáveis. Não autoriza merge, deploy nem execução fora do escopo aprovado.
+
+## Correção de falhas de processo (§ 4.1)
+
+1. Registre o esperado, o observado, o impacto e a evidência. Procure uma tarefa equivalente antes de abrir outra.
+2. Na mesma interação, encaminhe a falha ao executor ou responsável da área pelo canal autorizado. Informe escopo, prova esperada, critério de aceite e próxima conferência. Registre responsável, referência do envio e estado. Uma mensagem na fila ainda aguarda aceite.
+3. O executor devolve o resultado com prova ou indica o bloqueio e a próxima ação. A coordenação confere a entrega, cobra pendências na próxima rodada e, se faltar resultado, reencaminha ou redistribui a tarefa e registra a causa. Decisões reservadas cabem ao titular.
+4. Preserve a revisão independente. Em PRs, o QA avalia cada versão em cópia própria. Registre repositório, PR, SHA, base, condições e parecer. Reaproveite provas do mesmo escopo, versão e condições. Identifique o responsável e a próxima ação de cada pendência.
+5. Encerre a ocorrência somente com a correção comprovada. Na próxima execução comparável, verifique e registre se a falha voltou.
+
+## Distribuição de mudanças de fluxo (§ 4.3)
+
+- Ao criar ou alterar um fluxo, avise a coordenação pelo canal autorizado. Ela registra a mudança e atualiza as instruções de todos os agentes, respeitando funções, permissões e desativações.
+- Distribua a regra somente nos 12 repositórios da lista expressamente autorizada pelo titular. Confirme cada destino na lista vigente. Não inclua novos projetos automaticamente. Encaminhe os demais para avaliação individual de portfólio, sem publicar material privado.
+- Preserve as regras locais. Confira os guias equivalentes e crie AGENTS.md se faltar. Teste localmente antes de enviar ao GitHub. Reutilize uma PR compatível ou abra um rascunho no próprio repositório. Não altere a origem de um fork nem desarquive projetos.
+- Envie cada PR e SHA ao QA. A coordenação confere por destino a versão, a prova, o estado, o responsável e a próxima ação. Distinga edição local, PR aberta e integração na base. Reconcilie o inventário na rodada seguinte e trate omissões, divergências e bloqueios pelo § 4.1.
+- Mantenha os requisitos de CI, revisão, votos e autorização do titular. Este fluxo não autoriza merge, publicação ou deploy.
