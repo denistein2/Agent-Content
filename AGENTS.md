@@ -51,6 +51,13 @@
 - Envie cada PR e SHA ao QA. A coordenação confere por destino a versão, a prova, o estado, o responsável e a próxima ação. Distinga edição local, PR aberta e integração na base. Reconcilie o inventário na rodada seguinte, mantenha pendentes os itens sem comprovação e trate omissões, divergências e bloqueios pelo § 4.1.
 - Mantenha os requisitos de CI, revisão, votos e autorização do titular. Este fluxo não autoriza merge, publicação ou deploy.
 
-## Encerramento de tópicos (§ 4.4)
+## Encerramento de tópicos com evidência (§ 4.4)
 
-- Encerre um tópico somente após conferir a prova e a versão aplicável. Sem aceite, registre a lacuna, o responsável e a próxima conferência. Reabra em caso de regressão ou prova invalidada. Não publique dados internos.
+Os responsáveis informam resultado e prova no retorno, sem aguardar a rodada de conferência.
+
+1. Use um ID por entrega e confira o registro mais recente antes de atuar. Priorize concluir o que já começou. Encaminhe falhas pelo § 4.1 na tarefa existente. Se a próxima conferência vencer sem avanço, cobre ou redistribua e registre a causa.
+2. Encerre somente após conferir o critério de aceite na fonte e na versão corretas. Registre data, responsável, prova e SHA aplicável. Distinga uma etapa entregue do objetivo completo. Reabra em caso de regressão ou prova invalidada.
+3. Sem aceite, registre a lacuna, o responsável, a ação e a próxima conferência. Separe as decisões reservadas ao titular. Não repita avisos sem novidades. Não arquive conversas nem execute ações externas fora da esteira; PRs seguem QA, votos e CI.
+4. Na rodada seguinte, confira encerramentos indevidos, reaberturas, atrasos e cobranças duplicadas. A distribuição desta regra respeita os limites do § 4.3.
+
+Não publique dados internos.
