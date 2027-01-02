@@ -506,7 +506,7 @@ async function renderRelatorios() {
         ${rows.length ? rows.map((r) => `<tr><td>${fmtDate(r.day)}</td><td>${esc(r.channel)}</td><td>${dash(r.views)}</td><td>${dash(r.likes)}</td><td>${dash(r.replies)}</td><td>${dash(r.followers)}</td><td>${dash(r.accounts_reached)}</td><td>${dash(r.link_clicks)}</td></tr>`).join("") : `<tr><td colspan="8" class="muted">Nenhum dia registrado.</td></tr>`}</table></div></div>`);
     $("#rSave").onclick = async () => {
       const n = (id) => ($(id).value === "" ? null : Number($(id).value));
-      const row = { user_id: state.me.id, day: $("#rDay").value, channel: $("#rCh").value, views: n("#rViews") ?? 0, likes: n("#rLikes") ?? 0, replies: n("#rReplies") ?? 0, followers: n("#rFollowers"), accounts_reached: n("#rReached"), link_clicks: n("#rClicks") };
+      const row = { user_id: state.me.id, day: $("#rDay").value, channel: $("#rCh").value, views: n("#rViews"), likes: n("#rLikes"), replies: n("#rReplies"), followers: n("#rFollowers"), accounts_reached: n("#rReached"), link_clicks: n("#rClicks") };
       try { await q(sb.from("insight_days").upsert(row, { onConflict: "user_id,day,channel" })); toast("Dia registrado."); renderRelatorios(); } catch (e) { $("#rMsg").innerHTML = `<div class="err-box">${esc(friendlyError(e))}</div>`; }
     };
   } catch (e) { errorShell("relatorios", e); }

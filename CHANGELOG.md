@@ -13,6 +13,20 @@ Registro oficial a partir de 07/12/2026.
   estado, reaproveitar quadros por intervalo e retomar sem reler logs ou
   imagens já aprovados. A segunda inclui modelo de estado, script de
   inventário somente leitura e testes locais. Índice de skills atualizado.
+## 16/12/2026
+
+- **Métricas vazias sem zero no banco (`003_metricas_sem_zero.sql`):** `views`,
+  `likes`, `replies`, `comments` e `reposts` em `insight_days` e `insight_posts`
+  passaram a aceitar `NULL` e perderam `DEFAULT 0`. Zeros históricos não foram
+  alterados porque não há como distinguir zero real de campo vazio.
+- **Relatórios manuais gravando `null` (`site/app/app.js`):** removidos os
+  fallbacks `?? 0` de `views`, `likes` e `replies` em `renderRelatorios`. Campo
+  em branco grava `null` e exibe `—`; `0` digitado continua sendo gravado como
+  `0`.
+- **README atualizado para o estado real (`README.md`):** seção Status,
+  Stack (incluindo ordem de aplicação da `003_metricas_sem_zero.sql` antes do
+  app) e Estrutura de pastas.
+
 ## 15/12/2026
 
 - **Peça de conversão (AC-VENDA-INTEGRATION-001)**, só skills e docs:
