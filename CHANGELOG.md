@@ -13,6 +13,15 @@ Registro oficial a partir de 07/12/2026.
   estado, reaproveitar quadros por intervalo e retomar sem reler logs ou
   imagens já aprovados. A segunda inclui modelo de estado, script de
   inventário somente leitura e testes locais. Índice de skills atualizado.
+## 23/12/2026
+
+- **Skill `arte-marca-stein`** (`.agents/skills/arte-marca-stein/`): método da
+  arte "o que eu faço, o que eu vendo", com logo, cores, posição e textos do
+  padrão que o Denis aprovou. Inclui 5 cenas em SVG, 2 exemplos, script que
+  monta o PNG 1080×1350 e reprova texto cortado, selo sobre o desenho e falta
+  de contraste, e 14 testes. `AGENTS.md` aponta para ela. Aceita desenho ou print
+  real do sistema (`tela`), este só na arte de um produto.
+
 ## 15/12/2026
 
 - **Peça de conversão (AC-VENDA-INTEGRATION-001)**, só skills e docs:
