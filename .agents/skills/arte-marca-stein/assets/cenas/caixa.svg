@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 474 206">
+<g fill="#0B4A23"><rect x="38" y="86" width="82" height="82" rx="12"></rect><rect x="132" y="86" width="82" height="82" rx="12"></rect><rect x="38" y="180" width="82" height="82" rx="12"></rect><rect x="132" y="180" width="82" height="82" rx="12"></rect></g>
+<path d="M58 118 h42 l-6 34 h-30 Z" fill="#FDE68A"></path><path d="M56 118 a23 20 0 0 1 46 0 Z" fill="#F472B6"></path>
+<circle cx="173" cy="127" r="25" fill="#D9925B"></circle><circle cx="173" cy="127" r="9" fill="#0B4A23"></circle>
+<path d="M256 34 H428 V214 H256 Z" fill="#FFFFFF"></path>
+<g fill="#C3CEC7"><rect x="276" y="56" width="78" height="11" rx="5"></rect><rect x="276" y="80" width="92" height="11" rx="5"></rect><rect x="276" y="104" width="64" height="11" rx="5"></rect><rect x="384" y="56" width="26" height="11" rx="5"></rect><rect x="384" y="80" width="26" height="11" rx="5"></rect><rect x="384" y="104" width="26" height="11" rx="5"></rect></g>
+<path d="M276 130 H410" stroke="#8FA398" stroke-width="3" stroke-dasharray="7 6"></path>
+<text x="276" y="175" font-family="Inter, sans-serif" font-size="28" font-weight="700" fill="#14532D">{{pagamento}}</text><circle cx="394" cy="165" r="17" fill="#15803D"></circle><path d="M386 165 l6 7 l11 -13" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
