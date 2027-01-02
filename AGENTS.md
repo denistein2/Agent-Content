@@ -31,6 +31,10 @@
 - Sempre que houver necessidade de revisão independente de requisitos, elaboração de planos de teste ou análise de PRs, encaminhe a demanda ao QA. Informe o tópico e, quando houver, o repositório, a PR e o SHA. Reaproveite a análise existente se o escopo e a versão forem os mesmos.
 - O parecer do QA preserva a revisão e o voto próprios dos responsáveis. Não autoriza merge, deploy nem execução fora do escopo aprovado.
 
+## Ambiente de testes do QA (§ 2, item 2)
+
+- Antes de testar, o QA cria um clone ou worktree próprio do repositório ou solicita e aguarda uma cópia. O QA confere a versão e testa apenas na própria cópia. A pasta de trabalho de outro agente serve apenas como origem da cópia.
+
 ## Correção de falhas de processo (§ 4.1)
 
 1. Registre o esperado, o observado, o impacto e a evidência. Procure uma tarefa equivalente antes de abrir outra.
@@ -46,3 +50,7 @@
 - Preserve as regras locais. Confira os guias equivalentes e crie AGENTS.md se faltar. Teste localmente antes de enviar ao GitHub. Reutilize uma PR compatível ou abra um rascunho no próprio repositório. Não altere a origem de um fork nem desarquive projetos.
 - Envie cada PR e SHA ao QA. A coordenação confere por destino a versão, a prova, o estado, o responsável e a próxima ação. Distinga edição local, PR aberta e integração na base. Reconcilie o inventário na rodada seguinte, mantenha pendentes os itens sem comprovação e trate omissões, divergências e bloqueios pelo § 4.1.
 - Mantenha os requisitos de CI, revisão, votos e autorização do titular. Este fluxo não autoriza merge, publicação ou deploy.
+
+## Encerramento de tópicos (§ 4.4)
+
+- Encerre um tópico somente após conferir a prova e a versão aplicável. Sem aceite, registre a lacuna, o responsável e a próxima conferência. Reabra em caso de regressão ou prova invalidada. Não publique dados internos.
